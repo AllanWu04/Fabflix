@@ -53,21 +53,28 @@ public class MovieListServlet extends HttpServlet {
             String query =
                 "SELECT m.id, m.title, m.`year`, m.director, r.rating, " +
 
-                    "(SELECT GROUP_CONCAT(g.`name` SEPARATOR ', ') " +
-                    "FROM genres g " +
-                    "JOIN genres_in_movies gm ON g.id = gm.genreId " +
-                    "WHERE gm.movieId = m.id " +
-                    "LIMIT 3 " +
-                    ") AS genres," +
+                    "(SELECT GROUP_CONCAT(lim_g.`name` SEPARATOR ', ') " +
+                    "FROM ( " +
+                        "SELECT g.`name` " +
+                        "FROM genres g " +
+                        "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                        "WHERE gm.movieId = m.id " +
+                        "LIMIT 3" +
+                        ") AS lim_g " +
+                    ") as genres, " +
 
-                    "(SELECT GROUP_CONCAT(CONCAT(s.id, ':', s.`name`) SEPARATOR ', ')" +
-                    "FROM stars s " +
-                    "JOIN stars_in_movies sm ON s.id = sm.starId " +
-                    "WHERE sm.movieId = m.id " +
-                    "LIMIT 3) AS stars " +
+                    "(SELECT GROUP_CONCAT(CONCAT(lim_s.id, ':', lim_s.`name`) SEPARATOR ', ')" +
+                    "FROM (" +
+                        "SELECT s.id, s.`name` " +
+                        "FROM stars s " +
+                        "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                        "WHERE sm.movieId = m.id " +
+                        "LIMIT 3" +
+                        ") AS lim_s " +
+                    ") as stars " +
 
                 "FROM movies m " +
-                "JOIN ratings r ON m.id = r.movieId "  +
+                "LEFT JOIN ratings r ON m.id = r.movieId "  +
                 "ORDER BY r.rating DESC " +
                 "LIMIT 20";
 
@@ -103,21 +110,19 @@ public class MovieListServlet extends HttpServlet {
                 // if results are NULL
                 if (movieGenres == null) movieGenres = "N/A";
                 if (movieStars == null) movieStars = "N/A";
+                if(movieRating == null) movieRating = "N/A";
 
                 out.println("<tr>");
-                out.println("<td><a href='movie-list/movie?id=" + movieId + "'>" + movieTitle + "</a></td>");
+                out.println("<td><a href=" + request.getContextPath() + "/movie-list/movie?id=" + movieId + ">" + movieTitle + "</a></td>");
                 out.println("<td>" + movieYear + "</td>");
                 out.println("<td>" + movieDirector + "</td>");
                 out.println("<td>" + movieGenres + "</td>");
 
                 String starLinks = Arrays.stream(movieStars.split(", ")) // split to get all separate stars
                         .map(star -> { // for each star get the id and name
-                            int sepIdx = star.indexOf(':'); // find index of separator ':'
+                            String[] starTokens = star.split(":"); // split star string into [0] id and [1] name
 
-                            String starId = star.substring(0, sepIdx); // first token is starId
-                            String starName = star.substring(sepIdx + 1); // second token is starName
-
-                            return "<a href='movie-list/star?id=" + starId + "'>" + starName + "</a>"; // hyperlink name with id
+                            return "<a href=" + request.getContextPath() + "/movie-list/star?id=" + starTokens[0] + ">" + starTokens[1] + "</a>"; // hyperlink name with id
                         })
                         .collect(Collectors.joining(", ")); // join into one string separated by ", "
                 out.println("<td>" + starLinks + "</td>");

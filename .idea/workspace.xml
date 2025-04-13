@@ -11,20 +11,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets.">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11/storage_v2/_src_/schema/information_schema.FNRwLQ.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11/storage_v2/_src_/schema/moviedb.rj8hSg.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11/storage_v2/_src_/schema/performance_schema.kIw0nw.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/SingleMovieServlet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/log.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/MovieListServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MovieListServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SingleMovieServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SingleMovieServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.jsp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/MovieListServlet.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -239,7 +231,7 @@
       <updated>1744448880739</updated>
       <workItem from="1744448882364" duration="21964000" />
       <workItem from="1744530418853" duration="232000" />
-      <workItem from="1744530668997" duration="6891000" />
+      <workItem from="1744530668997" duration="12611000" />
     </task>
     <task id="LOCAL-00001" summary="Changed .gitignore to the Canvas sample. Added a log.txt file for Tomcat.">
       <option name="closed" value="true" />
@@ -281,7 +273,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744532389627</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets.">
+      <option name="closed" value="true" />
+      <created>1744539397816</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1744539397816</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
