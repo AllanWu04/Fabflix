@@ -1,8 +1,8 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Fablix</title>
+    <title>Fabflix</title>
 </head>
 <%
     response.sendRedirect("movie-list");  // "hello" is your servlet mapping

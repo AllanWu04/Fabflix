@@ -10,24 +10,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="Created the MovieListServlet and successfully connected. Setup index.jsp to default to the MovieListServlet. Queried the moviedb for top 20 rated movies and displayed info on page.">
-      <change afterPath="$PROJECT_DIR$/.idea/2025-spring-cs-122b-fabflix-and-chill.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/MovieListServlet.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/META-INF/MANIFEST.MF" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/lib/json-20090211.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/web.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.jsp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/MovieListServlet.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/WEB-INF/web.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/index.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
+    <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets.">
+      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11/storage_v2/_src_/schema/information_schema.FNRwLQ.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11/storage_v2/_src_/schema/moviedb.rj8hSg.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/dataSources/a5fd09e7-b1a6-4910-ac2f-75fe13fead11/storage_v2/_src_/schema/performance_schema.kIw0nw.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/webContexts.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/SingleMovieServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/log.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/MovieListServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MovieListServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/MovieListServlet.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -241,7 +239,7 @@
       <updated>1744448880739</updated>
       <workItem from="1744448882364" duration="21964000" />
       <workItem from="1744530418853" duration="232000" />
-      <workItem from="1744530668997" duration="1666000" />
+      <workItem from="1744530668997" duration="6891000" />
     </task>
     <task id="LOCAL-00001" summary="Changed .gitignore to the Canvas sample. Added a log.txt file for Tomcat.">
       <option name="closed" value="true" />
@@ -275,7 +273,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744508969772</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Created the MovieListServlet and successfully connected. Setup index.jsp to default to the MovieListServlet. Queried the moviedb for top 20 rated movies and displayed info on page.">
+      <option name="closed" value="true" />
+      <created>1744532389626</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1744532389627</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -313,7 +319,8 @@
     <MESSAGE value="Changed .gitignore to the Canvas sample. Added a log.txt file for Tomcat." />
     <MESSAGE value="Added the pom.xml file from project1-star-example. Also, added moviedb.sql, connected to mysql server, ran script to make moviedb, and populated moviedb with move-data.sql." />
     <MESSAGE value="Created the MovieListServlet and successfully connected. Setup index.jsp to default to the MovieListServlet. Queried the moviedb for top 20 rated movies and displayed info on page." />
-    <option name="LAST_COMMIT_MESSAGE" value="Created the MovieListServlet and successfully connected. Setup index.jsp to default to the MovieListServlet. Queried the moviedb for top 20 rated movies and displayed info on page." />
+    <MESSAGE value="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets." />
+    <option name="LAST_COMMIT_MESSAGE" value="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
