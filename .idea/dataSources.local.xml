@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="dataSourceStorageLocal" created-in="IU-243.26053.27">
+    <data-source name="moviedb@localhost" uuid="a5fd09e7-b1a6-4910-ac2f-75fe13fead11">
+      <database-info product="" version="" jdbc-version="" driver-name="" driver-version="" dbms="MYSQL" />
+      <secret-storage>master_key</secret-storage>
+      <user-name>intellij_user</user-name>
+      <schema-mapping />
+    </data-source>
+  </component>
+</project>
