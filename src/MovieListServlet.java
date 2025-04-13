@@ -9,6 +9,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 @WebServlet("/movie-list")
 public class MovieListServlet extends HttpServlet {
@@ -48,16 +50,26 @@ public class MovieListServlet extends HttpServlet {
                 Statement statement = connection.createStatement()) { // create database connection and statement
 
             // prepare query for top 20 movies and relating data as well as id data for hyperlink queries
-            String query = "SELECT m.id, m.title, m.year, m.director, GROUP_CONCAT(DISTINCT g.name SEPARATOR ', ') AS genres, GROUP_CONCAT(DISTINCT CONCAT(s.id, ':', s.name) SEPARATOR ', ') AS stars, r.rating " +
-                    "FROM movies m " +
-                    "INNER JOIN ratings r ON m.id = r.movieID " +
-                    "LEFT JOIN genres_in_movies gm ON m.id = gm.movieID " +
-                    "LEFT JOIN genres g ON gm.genreID = g.id " +
-                    "LEFT JOIN stars_in_movies sm ON m.id = sm.movieId " +
-                    "LEFT JOIN  stars s ON sm.starID = s.id " +
-                    "GROUP BY m.id, m.title, m.year, m.director, r.rating " +
-                    "ORDER BY r.rating " +
-                    "DESC LIMIT 20";
+            String query =
+                "SELECT m.id, m.title, m.`year`, m.director, r.rating, " +
+
+                    "(SELECT GROUP_CONCAT(g.`name` SEPARATOR ', ') " +
+                    "FROM genres g " +
+                    "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                    "WHERE gm.movieId = m.id " +
+                    "LIMIT 3 " +
+                    ") AS genres," +
+
+                    "(SELECT GROUP_CONCAT(CONCAT(s.id, ':', s.`name`) SEPARATOR ', ')" +
+                    "FROM stars s " +
+                    "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                    "WHERE sm.movieId = m.id " +
+                    "LIMIT 3) AS stars " +
+
+                "FROM movies m " +
+                "JOIN ratings r ON m.id = r.movieId "  +
+                "ORDER BY r.rating DESC " +
+                "LIMIT 20";
 
             // execute query
             ResultSet resultSet = statement.executeQuery(query);
@@ -97,7 +109,19 @@ public class MovieListServlet extends HttpServlet {
                 out.println("<td>" + movieYear + "</td>");
                 out.println("<td>" + movieDirector + "</td>");
                 out.println("<td>" + movieGenres + "</td>");
-                out.println("<td>" + movieStars + "</td>");
+
+                String starLinks = Arrays.stream(movieStars.split(", ")) // split to get all separate stars
+                        .map(star -> { // for each star get the id and name
+                            int sepIdx = star.indexOf(':'); // find index of separator ':'
+
+                            String starId = star.substring(0, sepIdx); // first token is starId
+                            String starName = star.substring(sepIdx + 1); // second token is starName
+
+                            return "<a href='movie-list/star?id=" + starId + "'>" + starName + "</a>"; // hyperlink name with id
+                        })
+                        .collect(Collectors.joining(", ")); // join into one string separated by ", "
+                out.println("<td>" + starLinks + "</td>");
+
                 out.println("<td>" + movieRating + "</td>");
                 out.println("</tr>");
             }
