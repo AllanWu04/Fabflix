@@ -39,8 +39,8 @@ public class SingleMovieServlet extends HttpServlet {
 
             // prepare query for a single movie and hyperlinking the stars in the movie
             String query = "SELECT m.title, m.year, m.director, r.rating, " +
-                    "GROUP_CONCAT(DISTINCT g.name SEPARATOR ',') AS genres, " +
-                    "GROUP_CONCAT(DISTINCT CONCAT(s.id, ':', s.name) SEPARATOR ', ') AS stars " +
+                    "GROUP_CONCAT(DISTINCT g.name SEPARATOR ', ') AS genres, " +
+                    "GROUP_CONCAT(DISTINCT CONCAT(s.id, '~~', s.name) SEPARATOR ',,') AS stars " +
 
                     "FROM movies m " +
 
@@ -59,31 +59,40 @@ public class SingleMovieServlet extends HttpServlet {
 
                 // perform the query
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                    String movieTitle = resultSet.getString("m.title");
-                    String movieYear = resultSet.getString("m.year");
-                    String movieDirector = resultSet.getString("m.director");
-                    String movieGenres = resultSet.getString("genres");
-                    String movieStars = resultSet.getString("stars");
-                    String movieRating = resultSet.getString("r.rating");
+                    if(resultSet.next()) {
+                        String movieTitle = resultSet.getString("m.title");
+                        String movieYear = resultSet.getString("m.year");
+                        String movieDirector = resultSet.getString("m.director");
+                        String movieGenres = resultSet.getString("genres");
+                        String movieStars = resultSet.getString("stars");
+                        String movieRating = resultSet.getString("r.rating");
 
-                    // Create a JsonObject based on the data we retrieve from resultSet
-                    JsonObject jsonObject = new JsonObject();
+                        // Create a JsonObject based on the data we retrieve from resultSet
+                        JsonObject jsonObject = new JsonObject();
 
-                    jsonObject.addProperty("movieTitle", movieTitle);
-                    jsonObject.addProperty("movieYear", movieYear);
-                    jsonObject.addProperty("movieDirector", movieDirector);
-                    jsonObject.addProperty("movieGenres", movieGenres);
-                    jsonObject.addProperty("movieStars", movieStars);
-                    jsonObject.addProperty("movieRating", movieRating);
+                        jsonObject.addProperty("movieTitle", movieTitle);
+                        jsonObject.addProperty("movieYear", movieYear);
+                        jsonObject.addProperty("movieDirector", movieDirector);
+                        jsonObject.addProperty("movieGenres", movieGenres);
+                        jsonObject.addProperty("movieStars", movieStars);
+                        jsonObject.addProperty("movieRating", movieRating);
 
-                    // Log to localhost log
-                    request.getServletContext().log("getting " + jsonObject.size() + " results");
+                        // Log to localhost log
+                        request.getServletContext().log("getting " + jsonObject.size() + " results");
 
-                    // Write JSON string to output
-                    out.write(jsonObject.toString());
+                        // Write JSON string to output
+                        out.write(jsonObject.toString());
 
-                    // Set response status to 200 (OK)
-                    response.setStatus(200);
+                        // Set response status to 200 (OK)
+                        response.setStatus(200);
+                    }
+
+                    else {
+                        JsonObject jsonObject = new JsonObject();
+                        jsonObject.addProperty("errorMessage", "Movie not found");
+                        out.write(jsonObject.toString());
+                        response.setStatus(404);
+                    }
                 }
                 catch (SQLException e) {
                     // Handle SQL errors
