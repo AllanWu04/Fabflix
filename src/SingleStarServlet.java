@@ -50,7 +50,7 @@ public class SingleStarServlet extends HttpServlet{
 
             // prepare query for single star and hyperlinking movies the star is in
             String query = "SELECT s.name, s.birthYear, "+
-                    "GROUP_CONCAT(DISTINCT CONCAT(m.id, ':', m.title) SEPARATOR ', ') AS movies " +
+                    "GROUP_CONCAT(DISTINCT CONCAT(m.id, ':', m.title) SEPARATOR ',') AS movies " +
 
                     "FROM stars s " +
 
@@ -92,7 +92,7 @@ public class SingleStarServlet extends HttpServlet{
                     out.println("<tr>");
 
                     // add table data
-                    String movieLinks = Arrays.stream(movies.split(", ")) // split to get all separate movies
+                    String movieLinks = Arrays.stream(movies.split(",")) // split to get all separate movies
                             .map(movie -> { // for each movie get the id and title
                                 String[] movieTokens = movie.split(":"); // split movie string into [0] id and [1] title
 
@@ -113,7 +113,7 @@ public class SingleStarServlet extends HttpServlet{
                     out.println("<p>Star not found!</p>");
                 }
             } catch (SQLException e) {
-                // Handle SQL errors
+                // SQL Error
                 out.println("<p>Error fetching star: " + e.getMessage() + "</p>");
             }
 
