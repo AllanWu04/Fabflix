@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="2025-spring-cs-122b-fabflix-and-chill:war" />
+      <artifact name="2025-spring-cs-122b-fabflix-and-chill:war exploded" />
+    </artifacts-to-build>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="All pages and hyperlinks work. Fixed query concatenation." />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Jsp File" />
+        <option value="Class" />
+        <option value="JavaScript File" />
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;22yeek&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill.git",
+    "accountId": "30013f1d-b6ab-48a8-8ff8-a3f16eb0b918"
+  },
+  "recentNewPullRequestHead": {
+    "server": {
+      "useHttp": false,
+      "host": "github.com",
+      "port": null,
+      "suffix": null
+    },
+    "owner": "uci-jherold2-2025spring-cs122b",
+    "repository": "2025-spring-cs-122b-fabflix-and-chill"
+  }
+}]]></component>
+  <component name="LogFilters">
+    <option name="FILTER_ERRORS" value="false" />
+    <option name="FILTER_WARNINGS" value="false" />
+    <option name="FILTER_INFO" value="true" />
+    <option name="FILTER_DEBUG" value="true" />
+    <option name="CUSTOM_FILTER" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2vcedwOYING1ioB1fAGG5ulmCMZ" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "Downloaded.Files.Path.Enabled": "false",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Tomcat Server.Tomcat 10.1.40.executor": "Run",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/kyleyee/IdeaProjects/2025-spring-cs-122b-fabflix-and-chill/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "configurable.group.language",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
+    ],
+    "com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect": [
+      "MySQL"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF" />
+      <recent name="$PROJECT_DIR$" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/web" />
+      <recent name="$PROJECT_DIR$" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Tomcat 10.1.40" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.40" ALTERNATIVE_JRE_ENABLED="false" nameIsGenerated="true">
+      <option name="UPDATING_POLICY" value="restart-server" />
+      <deployment>
+        <artifact name="2025-spring-cs-122b-fabflix-and-chill:war">
+          <settings>
+            <option name="CONTEXT_PATH" value="/2025_spring_cs_122b_fabflix_and_chill_war" />
+          </settings>
+        </artifact>
+        <artifact name="2025-spring-cs-122b-fabflix-and-chill:war exploded">
+          <settings>
+            <option name="CONTEXT_PATH" value="/2025_spring_cs_122b_fabflix_and_chill_war_exploded" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="543be8a9-1a85-4938-87f3-499fe68e9e53" />
+      </server-settings>
+      <output_file path="$PROJECT_DIR$/log.txt" is_save="true" />
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <RunnerSettings RunnerId="Debug">
+        <option name="DEBUG_PORT" value="57158" />
+      </RunnerSettings>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Profile">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="2025-spring-cs-122b-fabflix-and-chill:war" />
+          <artifact name="2025-spring-cs-122b-fabflix-and-chill:war exploded" />
+        </option>
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-a94e463ab2e7-intellij.indexing.shared.core-IU-243.26053.27" />
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.26053.27" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="" />
+      <created>1744448880739</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1744448880739</updated>
+      <workItem from="1744448882364" duration="21964000" />
+      <workItem from="1744530418853" duration="232000" />
+      <workItem from="1744530668997" duration="30341000" />
+      <workItem from="1744600884624" duration="8085000" />
+    </task>
+    <task id="LOCAL-00001" summary="Changed .gitignore to the Canvas sample. Added a log.txt file for Tomcat.">
+      <option name="closed" value="true" />
+      <created>1744480676631</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1744480676632</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Added the pom.xml file from project1-star-example. Also, added moviedb.sql, connected to mysql server, ran script to make moviedb, and populated moviedb with move-data.sql.">
+      <option name="closed" value="true" />
+      <created>1744508896040</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1744508896040</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Added the pom.xml file from project1-star-example. Also, added moviedb.sql, connected to mysql server, ran script to make moviedb, and populated moviedb with move-data.sql.">
+      <option name="closed" value="true" />
+      <created>1744508960538</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1744508960538</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Added the pom.xml file from project1-star-example. Also, added moviedb.sql, connected to mysql server, ran script to make moviedb, and populated moviedb with move-data.sql.">
+      <option name="closed" value="true" />
+      <created>1744508969772</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1744508969772</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Created the MovieListServlet and successfully connected. Setup index.jsp to default to the MovieListServlet. Queried the moviedb for top 20 rated movies and displayed info on page.">
+      <option name="closed" value="true" />
+      <created>1744532389626</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1744532389627</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets.">
+      <option name="closed" value="true" />
+      <created>1744539397816</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1744539397816</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Created the SingleStarServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleStarServlet using the starID from the previous page to get movie info. Can also jump back and forth between SingleMovieServlet and SingleStarServlet. Also, fixed some queries and handles NULL results to default to N/A. Completed base requirements of project 1.">
+      <option name="closed" value="true" />
+      <created>1744580889216</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1744580889216</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Created the SingleStarServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleStarServlet using the starID from the previous page to get movie info. Can also jump back and forth between SingleMovieServlet and SingleStarServlet. Also, fixed some queries and handles NULL results to default to N/A. Completed base requirements of project 1.">
+      <option name="closed" value="true" />
+      <created>1744581160864</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1744581160864</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Started separating frontend and backend. Added DataSource and index files. Completed the MovieListServlet separation.">
+      <option name="closed" value="true" />
+      <created>1744596209128</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1744596209128</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work.">
+      <option name="closed" value="true" />
+      <created>1744601889410</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1744601889411</updated>
+    </task>
+    <task id="LOCAL-00011" summary="All pages and hyperlinks work. Fixed query concatenation.">
+      <option name="closed" value="true" />
+      <created>1744609471950</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1744609471950</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="true" />
+                </map>
+              </option>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="project1" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Changed .gitignore to the Canvas sample. Added a log.txt file for Tomcat." />
+    <MESSAGE value="Added the pom.xml file from project1-star-example. Also, added moviedb.sql, connected to mysql server, ran script to make moviedb, and populated moviedb with move-data.sql." />
+    <MESSAGE value="Created the MovieListServlet and successfully connected. Setup index.jsp to default to the MovieListServlet. Queried the moviedb for top 20 rated movies and displayed info on page." />
+    <MESSAGE value="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets." />
+    <MESSAGE value="Created the SingleStarServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleStarServlet using the starID from the previous page to get movie info. Can also jump back and forth between SingleMovieServlet and SingleStarServlet. Also, fixed some queries and handles NULL results to default to N/A. Completed base requirements of project 1." />
+    <MESSAGE value="Started separating frontend and backend. Added DataSource and index files. Completed the MovieListServlet separation." />
+    <MESSAGE value="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work." />
+    <MESSAGE value="All pages and hyperlinks work. Fixed query concatenation." />
+    <option name="LAST_COMMIT_MESSAGE" value="All pages and hyperlinks work. Fixed query concatenation." />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
