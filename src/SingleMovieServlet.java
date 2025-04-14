@@ -1,4 +1,3 @@
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
@@ -11,13 +10,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.sql.*;
 
-import java.sql.SQLException;
-
-@WebServlet(name = "MovieServlet", urlPatterns = "/movie-list/movie")
+@WebServlet(name = "SingleMovieServlet", urlPatterns = "/movie-list/single-movie")
 public class SingleMovieServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
@@ -33,9 +28,8 @@ public class SingleMovieServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String movieId = request.getParameter("id"); // Get movieId from previous servlet
-
         response.setContentType("application/json"); // Response mime type
+        String movieId = request.getParameter("id");
 
         // Output stream to STDOUT
         PrintWriter out = response.getWriter();
@@ -63,42 +57,35 @@ public class SingleMovieServlet extends HttpServlet {
                 // parameter for WHERE clause
                 preparedStatement.setString(1, movieId);
 
-                JsonArray jsonArray = new JsonArray();
                 // perform the query
-                try(ResultSet resultSet = preparedStatement.executeQuery()) {
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    String movieTitle = resultSet.getString("m.title");
+                    String movieYear = resultSet.getString("m.year");
+                    String movieDirector = resultSet.getString("m.director");
+                    String movieGenres = resultSet.getString("genres");
+                    String movieStars = resultSet.getString("stars");
+                    String movieRating = resultSet.getString("r.rating");
 
-                    // Iterate through each row of resultSet
-                    while (resultSet.next()) {
-                        String movieTitle = resultSet.getString("m.title");
-                        String movieYear = resultSet.getString("m.year");
-                        String movieDirector = resultSet.getString("m.director");
-                        String movieGenres = resultSet.getString("genres");
-                        String movieStars = resultSet.getString("stars");
-                        String movieRating = resultSet.getString("r.rating");
+                    // Create a JsonObject based on the data we retrieve from resultSet
+                    JsonObject jsonObject = new JsonObject();
 
-                        // Create a JsonObject based on the data we retrieve from resultSet
-                        JsonObject jsonObject = new JsonObject();
-
-                        jsonObject.addProperty("movieTitle", movieTitle);
-                        jsonObject.addProperty("movieYear", movieYear);
-                        jsonObject.addProperty("movieDirector", movieDirector);
-                        jsonObject.addProperty("movieGenres", movieGenres);
-                        jsonObject.addProperty("movieStars", movieStars);
-                        jsonObject.addProperty("movieRating", movieRating);
-
-                        jsonArray.add(jsonObject);
-                    }
+                    jsonObject.addProperty("movieTitle", movieTitle);
+                    jsonObject.addProperty("movieYear", movieYear);
+                    jsonObject.addProperty("movieDirector", movieDirector);
+                    jsonObject.addProperty("movieGenres", movieGenres);
+                    jsonObject.addProperty("movieStars", movieStars);
+                    jsonObject.addProperty("movieRating", movieRating);
 
                     // Log to localhost log
-                    request.getServletContext().log("getting " + jsonArray.size() + " results");
+                    request.getServletContext().log("getting " + jsonObject.size() + " results");
 
                     // Write JSON string to output
-                    out.write(jsonArray.toString());
+                    out.write(jsonObject.toString());
 
                     // Set response status to 200 (OK)
                     response.setStatus(200);
-
-                } catch (SQLException e) {
+                }
+                catch (SQLException e) {
                     // Handle SQL errors
                     // Write error message JSON object to output
                     JsonObject jsonObject = new JsonObject();
@@ -108,8 +95,8 @@ public class SingleMovieServlet extends HttpServlet {
                     // Set response status to 500 (Internal Server Error)
                     response.setStatus(500);
                 }
-            }
-            catch (SQLException e){
+
+            } catch (SQLException e) {
                 // Handle SQL errors
                 // Write error message JSON object to output
                 JsonObject jsonObject = new JsonObject();
@@ -121,7 +108,6 @@ public class SingleMovieServlet extends HttpServlet {
             }
 
         } catch (Exception e) {
-
             // Write error message JSON object to output
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());

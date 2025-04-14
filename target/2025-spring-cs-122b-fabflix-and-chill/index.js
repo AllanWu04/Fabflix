@@ -27,7 +27,7 @@ function handleMovieListResult(resultData) {
         rowHTML += "<tr>";
 
         // get column data
-        rowHTML += `<th><a href="/movie-list/movie?id=${resultData[i]['movieId']}">${resultData[i]['movieTitle']}</a></th>`;
+        rowHTML += `<th><a href=/movie-list/single-movie.html?id=${resultData[i]['movieId']}>${resultData[i]['movieTitle']}</a></th>`;
         rowHTML += `<th>${resultData[i]['movieYear']}</th>`;
         rowHTML += `<th>${resultData[i]['movieDirector']}</th>`;
         rowHTML += `<th>${resultData[i]['movieGenres']}</th>`;
@@ -44,7 +44,7 @@ function handleMovieListResult(resultData) {
             // for each star split into id and name and create hyperlink
             let starLinks = starsArray.map(star => {
                 let [starId, starName] = star.trim().split(':'); // split each "id:name" pair
-                return `<a href="/movie-list/star?id=${starId}">${starName}</a>`;
+                return `<a href=/movie-list/single-star.html?id=${starId}>${starName}</a>`;
             });
 
             // Join the starLinks with ", " separator and insert it into the table cell
@@ -77,5 +77,5 @@ jQuery.ajax({
     dataType: "json", // Setting return data type
     method: "GET", // Setting request method
     url: "movie-list", // Setting request url, which is mapped by MovieListServlet in MovieListServlet.java
-    success: (resultData) => handleMovieListResult(resultData) // Setting callback function to handle data returned successfully by the StarsServlet
+    success: (resultData) => handleMovieListResult(resultData) // Setting callback function to handle data returned successfully by the MovieListServlet
 });
