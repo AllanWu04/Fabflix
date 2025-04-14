@@ -27,7 +27,7 @@ function handleMovieListResult(resultData) {
         rowHTML += "<tr>";
 
         // get column data
-        rowHTML += `<th><a href=/movie-list/single-movie.html?id=${resultData[i]['movieId']}>${resultData[i]['movieTitle']}</a></th>`;
+        rowHTML += `<th><a href=single-movie.html?id=${resultData[i]['movieId']}>${resultData[i]['movieTitle']}</a></th>`;
         rowHTML += `<th>${resultData[i]['movieYear']}</th>`;
         rowHTML += `<th>${resultData[i]['movieDirector']}</th>`;
         rowHTML += `<th>${resultData[i]['movieGenres']}</th>`;
@@ -39,12 +39,12 @@ function handleMovieListResult(resultData) {
 
         else {
             // split the string into an array of "id:name" pairs
-            let starsArray = resultData[i]['movieStars'].split(',');
+            let starsArray = resultData[i]['movieStars'].split(',,');
 
             // for each star split into id and name and create hyperlink
             let starLinks = starsArray.map(star => {
-                let [starId, starName] = star.trim().split(':'); // split each "id:name" pair
-                return `<a href=/movie-list/single-star.html?id=${starId}>${starName}</a>`;
+                let [starId, starName] = star.trim().split(':'); // split each "idname" pair
+                return `<a href=single-star.html?id=${starId}>${starName}</a>`;
             });
 
             // Join the starLinks with ", " separator and insert it into the table cell

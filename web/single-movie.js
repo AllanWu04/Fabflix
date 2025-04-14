@@ -16,6 +16,19 @@
 function handleSingleMovieResult(resultData) {
     console.log("handleSingleMovieResult: populating single_movie table from resultData");
 
+    // Back to movie list hyperlink
+    jQuery(document).ready(function() {
+        let link = jQuery('<a>', {
+            text: 'Back to Movie List',
+            class: 'btn btn-link',
+            href: 'index.html'
+        });
+
+        jQuery("#MovieListButton").append(link);
+    });
+
+
+
     let single_movieHeader = jQuery("#movieTitle_header");
     single_movieHeader.text(resultData['movieTitle']);
 
@@ -40,12 +53,12 @@ function handleSingleMovieResult(resultData) {
 
     else {
         // split the string into an array of "id:name" pairs
-        let starsArray = resultData['movieStars'].split(',');
+        let starsArray = resultData['movieStars'].split(',,');
 
         // for each star split into id and name and create hyperlink
         let starLinks = starsArray.map(star => {
-            let [starId, starName] = star.trim().split(':'); // split each "id:name" pair
-            return `<a href="/movie-list/single-star?id=${starId}">${starName}</a>`;
+            let [starId, starName] = star.trim().split('~~'); // split each "id:name" pair
+            return `<a href=single-star.html?id=${starId}>${starName}</a>`;
         });
 
         // Join the starLinks with ", " separator and insert it into the table cell

@@ -46,7 +46,7 @@ public class MovieListServlet extends HttpServlet {
             String query =
                     "SELECT m.id, m.title, m.`year`, m.director, r.rating, " +
 
-                        "(SELECT GROUP_CONCAT(lim_g.`name` SEPARATOR ',') " +
+                        "(SELECT GROUP_CONCAT(lim_g.`name` SEPARATOR ', ') " +
                         "FROM ( " +
                             "SELECT g.`name` " +
                             "FROM genres g " +
@@ -56,7 +56,7 @@ public class MovieListServlet extends HttpServlet {
                             ") AS lim_g " +
                         ") as genres, " +
 
-                        "(SELECT GROUP_CONCAT(CONCAT(lim_s.id, ':', lim_s.`name`) SEPARATOR ',')" +
+                        "(SELECT GROUP_CONCAT(CONCAT(lim_s.id, ':', lim_s.`name`) SEPARATOR ',,')" +
                         "FROM (" +
                             "SELECT s.id, s.`name` " +
                             "FROM stars s " +

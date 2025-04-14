@@ -39,7 +39,7 @@ public class SingleStarServlet extends HttpServlet {
 
             // prepare query for single star and hyperlinking movies the star is in
             String query = "SELECT s.name, s.birthYear, "+
-                    "GROUP_CONCAT(DISTINCT CONCAT(m.id, ':', m.title) SEPARATOR ',') AS movies " +
+                    "GROUP_CONCAT(DISTINCT CONCAT(m.id, '~~', m.title, '~~', m.year, '~~', m.director) SEPARATOR ',,') AS movies " +
 
                     "FROM stars s " +
 
@@ -56,25 +56,33 @@ public class SingleStarServlet extends HttpServlet {
 
                 // perform the query
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                    String starName = resultSet.getString("s.name");
-                    String starBirthYear = resultSet.getString("s.birthYear");
-                    String starMovies = resultSet.getString("movies");
+                    if(resultSet.next()) {
+                        String starName = resultSet.getString("s.name");
+                        String starBirthYear = resultSet.getString("s.birthYear");
+                        String starMovies = resultSet.getString("movies");
 
-                    // Create a JsonObject based on the data we retrieve from resultSet
-                    JsonObject jsonObject = new JsonObject();
+                        // Create a JsonObject based on the data we retrieve from resultSet
+                        JsonObject jsonObject = new JsonObject();
 
-                    jsonObject.addProperty("starName", starName);
-                    jsonObject.addProperty("starBirthYear", starBirthYear);
-                    jsonObject.addProperty("starMovies", starMovies);
+                        jsonObject.addProperty("starName", starName);
+                        jsonObject.addProperty("starBirthYear", starBirthYear);
+                        jsonObject.addProperty("starMovies", starMovies);
 
-                    // Log to localhost log
-                    request.getServletContext().log("getting " + jsonObject.size() + " results");
+                        // Log to localhost log
+                        request.getServletContext().log("getting " + jsonObject.size() + " results");
 
-                    // Write JSON string to output
-                    out.write(jsonObject.toString());
+                        // Write JSON string to output
+                        out.write(jsonObject.toString());
 
-                    // Set response status to 200 (OK)
-                    response.setStatus(200);
+                        // Set response status to 200 (OK)
+                        response.setStatus(200);
+                    }
+                    else {
+                        JsonObject jsonObject = new JsonObject();
+                        jsonObject.addProperty("errorMessage", "Movie not found");
+                        out.write(jsonObject.toString());
+                        response.setStatus(404);
+                    }
                 }
                 catch (SQLException e) {
                     // Handle SQL errors

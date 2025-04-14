@@ -10,19 +10,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="Started separating frontend and backend. Added DataSource and index files. Completed the MovieListServlet separation.">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+    <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/log.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/MovieListServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MovieListServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/SingleMovieServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SingleMovieServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/SingleStarServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SingleStarServlet.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/META-INF/MANIFEST.MF" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/META-INF/MANIFEST.MF" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleMovieServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleMovieServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleStarServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleStarServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.js" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/MovieListServlet.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/SingleMovieServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/SingleMovieServlet.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/web/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/SingleStarServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/SingleStarServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/META-INF/MANIFEST.MF" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/web/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/web/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/single-movie.html" beforeDir="false" afterPath="$PROJECT_DIR$/web/single-movie.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/single-movie.js" beforeDir="false" afterPath="$PROJECT_DIR$/web/single-movie.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,8 +43,8 @@
       <list>
         <option value="Jsp File" />
         <option value="Class" />
-        <option value="HTML File" />
         <option value="JavaScript File" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -241,7 +250,7 @@
       <workItem from="1744448882364" duration="21964000" />
       <workItem from="1744530418853" duration="232000" />
       <workItem from="1744530668997" duration="30341000" />
-      <workItem from="1744600884624" duration="886000" />
+      <workItem from="1744600884624" duration="7650000" />
     </task>
     <task id="LOCAL-00001" summary="Changed .gitignore to the Canvas sample. Added a log.txt file for Tomcat.">
       <option name="closed" value="true" />
@@ -315,7 +324,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744596209128</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work.">
+      <option name="closed" value="true" />
+      <created>1744601889410</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1744601889411</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -356,7 +373,8 @@
     <MESSAGE value="Created the SingleMovieServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleMovieServlet using the movieID from the previous page to get movie info. Setup hyper links for movies and stars for current servlets." />
     <MESSAGE value="Created the SingleStarServlet and can successfully jump back and forth to MovieListServlet. Queried the moviedb in SingleStarServlet using the starID from the previous page to get movie info. Can also jump back and forth between SingleMovieServlet and SingleStarServlet. Also, fixed some queries and handles NULL results to default to N/A. Completed base requirements of project 1." />
     <MESSAGE value="Started separating frontend and backend. Added DataSource and index files. Completed the MovieListServlet separation." />
-    <option name="LAST_COMMIT_MESSAGE" value="Started separating frontend and backend. Added DataSource and index files. Completed the MovieListServlet separation." />
+    <MESSAGE value="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work." />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
