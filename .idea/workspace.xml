@@ -10,6 +10,29 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+    <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work.">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/log.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/MovieListServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MovieListServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SingleMovieServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SingleMovieServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SingleStarServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SingleStarServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill.war" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/META-INF/MANIFEST.MF" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/META-INF/MANIFEST.MF" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/MovieListServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleMovieServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleMovieServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleStarServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF/classes/SingleStarServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.js" beforeDir="false" afterPath="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/single-movie.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/MovieListServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/MovieListServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/SingleMovieServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/SingleMovieServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/SingleStarServlet.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/SingleStarServlet.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/META-INF/MANIFEST.MF" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/web/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/single-movie.html" beforeDir="false" afterPath="$PROJECT_DIR$/web/single-movie.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/single-movie.js" beforeDir="false" afterPath="$PROJECT_DIR$/web/single-movie.js" afterDir="false" />
+    </list>
     <list default="true" id="16451897-12e0-4513-b883-5581a98c6d89" name="Changes" comment="All pages and hyperlinks work. Fixed query concatenation." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,6 +63,10 @@
     &quot;assignee&quot;: &quot;22yeek&quot;
   }
 }</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill.git&quot;,
+    &quot;accountId&quot;: &quot;30013f1d-b6ab-48a8-8ff8-a3f16eb0b918&quot;
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
     "url": "https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill.git",
@@ -55,6 +82,7 @@
     "owner": "uci-jherold2-2025spring-cs122b",
     "repository": "2025-spring-cs-122b-fabflix-and-chill"
   }
+}</component>
 }]]></component>
   <component name="LogFilters">
     <option name="FILTER_ERRORS" value="false" />
@@ -77,6 +105,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Tomcat Server.Tomcat 10.1.40.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;project1&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/kyleyee/IdeaProjects/2025-spring-cs-122b-fabflix-and-chill/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.language&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "DefaultHtmlFileTemplate": "HTML File",
@@ -104,12 +155,18 @@
   "keyToStringList": {
     "DatabaseDriversLRU": [
       "mysql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
     ],
     "com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect": [
       "MySQL"
+    &quot;com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect&quot;: [
+      &quot;MySQL&quot;
     ]
   }
 }]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/target/2025-spring-cs-122b-fabflix-and-chill/WEB-INF" />
@@ -239,6 +296,7 @@
       <workItem from="1744530418853" duration="232000" />
       <workItem from="1744530668997" duration="30341000" />
       <workItem from="1744600884624" duration="8085000" />
+      <workItem from="1744600884624" duration="7650000" />
     </task>
     <task id="LOCAL-00001" summary="Changed .gitignore to the Canvas sample. Added a log.txt file for Tomcat.">
       <option name="closed" value="true" />
@@ -320,6 +378,7 @@
       <option name="project" value="LOCAL" />
       <updated>1744601889411</updated>
     </task>
+    <option name="localTasksCounter" value="11" />
     <task id="LOCAL-00011" summary="All pages and hyperlinks work. Fixed query concatenation.">
       <option name="closed" value="true" />
       <created>1744609471950</created>
@@ -372,6 +431,7 @@
     <MESSAGE value="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work." />
     <MESSAGE value="All pages and hyperlinks work. Fixed query concatenation." />
     <option name="LAST_COMMIT_MESSAGE" value="All pages and hyperlinks work. Fixed query concatenation." />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed single servlets to separate frontend and backend. Added the single-movie.js and single-movie.html. Currently, hyperlinks from movie list page do not work." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
