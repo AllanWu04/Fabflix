@@ -1,57 +1,51 @@
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
+import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.*;
-import java.util.Arrays;
-import java.util.stream.Collectors;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
-@WebServlet("/movie-list/movie")
+import java.sql.SQLException;
+
+@WebServlet(name = "MovieServlet", urlPatterns = "/movie-list/movie")
 public class SingleMovieServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
+
+    // Create a dataSource which registered in web.
+    private DataSource dataSource;
+
+    public void init(ServletConfig config) {
+        try {
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+        } catch (NamingException e) {
+            e.printStackTrace();
+        }
+    }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String movieId = request.getParameter("id"); // Get movieId from previous servlet
 
-        // server user and pw
-        String loginUser = "mytestuser";
-        String loginPasswd = "My6$Password";
-        String loginUrl = "jdbc:mysql://localhost:3306/moviedb";
+        response.setContentType("application/json"); // Response mime type
 
-        // Set response mime type
-        response.setContentType("text/html");
-
-        // Get the PrintWriter for writing response
+        // Output stream to STDOUT
         PrintWriter out = response.getWriter();
 
-        out.println("<html>");
-        out.println("<head><title>Fabflix</title></head>");
-
-        out.println("<br><a href=" + request.getContextPath() + "/movie-list>Back to Movie List</a>");
-
-
-        try {
-            Class.forName("com.mysql.jdbc.Driver").newInstance();
-        }
-        catch (Exception e) {
-            request.getServletContext().log("Error: ", e);
-
-            out.println("<body>");
-            out.println("<p>");
-            out.println("Exception in doGet: " + e.getMessage());
-            out.println("</p>");
-            out.print("</body>");
-        }
-
-        try (
-                Connection connection = DriverManager.getConnection(loginUrl, loginUser, loginPasswd)) {
+        // Get a connection from dataSource and let resource manager close the connection after usage.
+        try (Connection connection = dataSource.getConnection()) {
 
             // prepare query for a single movie and hyperlinking the stars in the movie
             String query = "SELECT m.title, m.year, m.director, r.rating, " +
-                    "GROUP_CONCAT(DISTINCT g.name SEPARATOR ', ') AS genres, " +
+                    "GROUP_CONCAT(DISTINCT g.name SEPARATOR ',') AS genres, " +
                     "GROUP_CONCAT(DISTINCT CONCAT(s.id, ':', s.name) SEPARATOR ', ') AS stars " +
 
                     "FROM movies m " +
@@ -65,94 +59,78 @@ public class SingleMovieServlet extends HttpServlet {
                     "WHERE m.id = ?" +
                     "GROUP BY m.title, m.year, m.director, r.rating";
 
-
             try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
                 // parameter for WHERE clause
                 preparedStatement.setString(1, movieId);
 
-                // execute query
-                ResultSet resultSet = preparedStatement.executeQuery();
+                JsonArray jsonArray = new JsonArray();
+                // perform the query
+                try(ResultSet resultSet = preparedStatement.executeQuery()) {
 
-                // Process the result set
-                if (resultSet.next()) { // if there is a movie result
-                    String movieTitle = resultSet.getString("m.title");
-                    String movieYear = resultSet.getString("m.year");
-                    String movieDirector = resultSet.getString("m.director");
-                    String movieGenres = resultSet.getString("genres");
-                    String movieStars = resultSet.getString("stars");
-                    String movieRating = resultSet.getString("r.rating");
+                    // Iterate through each row of resultSet
+                    while (resultSet.next()) {
+                        String movieTitle = resultSet.getString("m.title");
+                        String movieYear = resultSet.getString("m.year");
+                        String movieDirector = resultSet.getString("m.director");
+                        String movieGenres = resultSet.getString("genres");
+                        String movieStars = resultSet.getString("stars");
+                        String movieRating = resultSet.getString("r.rating");
 
-                    // if results are NULL
-                    if (movieGenres == null) movieGenres = "N/A";
-                    if (movieStars == null) movieStars = "N/A";
-                    if(movieRating == null) movieRating = "N/A";
+                        // Create a JsonObject based on the data we retrieve from resultSet
+                        JsonObject jsonObject = new JsonObject();
 
-                    // title of page
-                    out.println("<body>");
-                    out.println("<h1>" + movieTitle + " (" + movieYear + ")</h1>");
+                        jsonObject.addProperty("movieTitle", movieTitle);
+                        jsonObject.addProperty("movieYear", movieYear);
+                        jsonObject.addProperty("movieDirector", movieDirector);
+                        jsonObject.addProperty("movieGenres", movieGenres);
+                        jsonObject.addProperty("movieStars", movieStars);
+                        jsonObject.addProperty("movieRating", movieRating);
 
-                    out.println("<table border>");
+                        jsonArray.add(jsonObject);
+                    }
 
-                    // Add table header row
-                    out.println("<tr>");
+                    // Log to localhost log
+                    request.getServletContext().log("getting " + jsonArray.size() + " results");
 
-                    out.println("<td>Director</td>");
-                    out.println("<td>Genres</td>");
-                    out.println("<td>Stars</td>");
-                    out.println("<td>Rating</td>");
+                    // Write JSON string to output
+                    out.write(jsonArray.toString());
 
-                    out.println("<tr>");
+                    // Set response status to 200 (OK)
+                    response.setStatus(200);
 
-                    // add table data
-                    out.println("<td>" + movieDirector + "</td>");
-                    out.println("<td>" + movieGenres + "</td>");
+                } catch (SQLException e) {
+                    // Handle SQL errors
+                    // Write error message JSON object to output
+                    JsonObject jsonObject = new JsonObject();
+                    jsonObject.addProperty("errorMessage", e.getMessage());
+                    out.write(jsonObject.toString());
 
-                    String starLinks = Arrays.stream(movieStars.split(", ")) // split to get all separate stars
-                            .map(star -> { // for each star get the id and name
-                                String[] starTokens = star.split(":"); // split star string into [0] id and [1] name
-
-                                return "<a href=" + request.getContextPath() + "/movie-list/star?id=" + starTokens[0] + ">" + starTokens[1] + "</a>"; // hyperlink name with id
-                            })
-                            .collect(Collectors.joining(", ")); // join into one string separated by ", "
-                    out.println("<td>" + starLinks + "</td>");
-
-                    out.println("<td>" + movieRating + "</td>");
-                    out.println("</tr>");
-
-
-                    out.println("</table>");
-                    out.println("</body>");
-
-                    resultSet.close();
-
-                } else {
-                    out.println("<p>Movie not found!</p>");
+                    // Set response status to 500 (Internal Server Error)
+                    response.setStatus(500);
                 }
-            } catch (SQLException e) {
+            }
+            catch (SQLException e){
                 // Handle SQL errors
-                out.println("<p>Error fetching movie: " + e.getMessage() + "</p>");
+                // Write error message JSON object to output
+                JsonObject jsonObject = new JsonObject();
+                jsonObject.addProperty("errorMessage", e.getMessage());
+                out.write(jsonObject.toString());
+
+                // Set response status to 500 (Internal Server Error)
+                response.setStatus(500);
             }
 
         } catch (Exception e) {
-            /*
-             * After you deploy the WAR file through tomcat manager webpage,
-             *   there's no console to see the print messages.
-             * Tomcat append all the print messages to the file: tomcat_directory/logs/catalina.out
-             *
-             * To view the last n lines (for example, 100 lines) of messages you can use:
-             *   tail -100 catalina.out
-             * This can help you debug your program after deploying it on AWS.
-             */
-            request.getServletContext().log("Error: ", e);
 
-            out.println("<body>");
-            out.println("<p>");
-            out.println("Exception in doGet: " + e.getMessage());
-            out.println("</p>");
-            out.print("</body>");
+            // Write error message JSON object to output
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("errorMessage", e.getMessage());
+            out.write(jsonObject.toString());
+
+            // Set response status to 500 (Internal Server Error)
+            response.setStatus(500);
+        } finally {
+            out.close();
         }
-
-        out.println("</html>");
-        out.close();
     }
 }
