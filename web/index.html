@@ -13,7 +13,51 @@
     <title>Fabflix</title>
 </head>
 <body>
+<style>
+    body {
+        background-color: #141414;
+        color: #ffffff;
+        font-family: 'Lucida Console', monospace;
+        margin: 20px;
+    }
 
+    h1 {
+        color: #c688ff;
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    tr{
+        color: #c688ff;
+        background-color: #212121;
+    }
+
+    tbody{
+        background-color: #212121;
+        color: #5a22a6;
+        padding: 12px;
+        text-align: left;
+        font-size: 1.1em;
+    }
+
+    a {
+        color: #68cd6d;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+</style>
 
 <h1>Top 20 Rated Movies</h1>
 
@@ -23,12 +67,12 @@
     <thead>
     <tr>
         <!-- Titles of each column-->
-        <th>Title</th>
-        <th>Release Year</th>
-        <th>Director</th>
-        <th>Genres</th>
-        <th>Stars</th>
-        <th>Rating</th>
+        <th style="text-decoration: underline; background-color: #141414;">Title</th>
+        <th style="text-decoration: underline; background-color: #141414;">Release Year</th>
+        <th style="text-decoration: underline; background-color: #141414;">Director</th>
+        <th style="text-decoration: underline; background-color: #141414;">Genres</th>
+        <th style="text-decoration: underline; background-color: #141414;">Stars</th>
+        <th style="text-decoration: underline; background-color: #141414;">Rating</th>
     </tr>
     </thead>
     <!-- Table body is left empty here, will be populated with the data retrieved with index.js -->
