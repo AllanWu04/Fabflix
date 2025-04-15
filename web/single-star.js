@@ -43,7 +43,6 @@ function handleSingleStarResult(resultData) {
 
     // Concatenate the html tags with resultData jsonObject
     let rowHTML = "";
-    rowHTML += "<tr>"
 
     if (resultData['starMovies'] == null) {
         rowHTML += "<th>N/A</th>";
@@ -59,15 +58,13 @@ function handleSingleStarResult(resultData) {
         // for each movie split into id and name and create hyperlink
         let movieLinks = moviesArray.map(movie => {
             let [movieId, movieTitle, movieYear, movieDirector] = movie.trim().split('~~'); // split each "id:name" pair
-            return `<a href=single-movie.html?id=${movieId}>${movieTitle}</a><th>${movieYear}</th><th>${movieDirector}</th>`;
+            return `<tr><td><a href=single-movie.html?id=${movieId}>${movieTitle}</a></td><td>${movieYear}</td><td>${movieDirector}</td></tr>`;
         });
 
         // Join the movieLinks with ", " separator and insert it into the table cell
         let movieLinksString = movieLinks.join();
-        rowHTML += `<th>${movieLinksString}</th>`;
+        rowHTML += `${movieLinksString}`;
     }
-
-    rowHTML += "</tr>";
 
     // Append the row created to the table body, which will refresh the page
     single_starTableBody.append(rowHTML);
