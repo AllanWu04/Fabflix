@@ -2,22 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+          integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <title>Fabflix-Login</title>
+    <style>
+
+    </style>
 </head>
 <body>
 <h1>
-  FabFlix Login
+  Fabflix
 </h1>
-<form action="/Fabflix_Login.html" method="post">
+<form id="login" action="/Fabflix_Login.html" method="post">
   <div class="user_info">
-      <input type="text" placeholder="Username/Email" name="admin" required>
+      <input type="text" placeholder="Username/Email" required>
   </div>
     <div class="password_info">
-        <input type="text" placeholder="Password" name="123" required>
+        <input type="password" placeholder="Password" required>
     </div>
     <div class="login_button">
         <button type="submit">Login</button>
     </div>
 </form>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+<script src="login.js"></script>
 </body>
 </html>
