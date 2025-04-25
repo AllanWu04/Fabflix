@@ -29,17 +29,16 @@ public class LoginServlet extends HttpServlet {
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String username = request.getParameter("username");
-        String password = request.getParameter("password");
+        String username = request.getParameter("username"); //Null
+        String password = request.getParameter("password"); //Null
 
         /* This example only allows username/password to be test/test
         /  in the real project, you should talk to the database to verify username/password
         */
-
         JsonObject responseJsonObject = new JsonObject();
         if (username.equals("anteater") && password.equals("123456")) {
             // Login success:
-
+            System.out.println("Login successful");
             // set this user into the session
             request.getSession().setAttribute("user", new User(username));
 

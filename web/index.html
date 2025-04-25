@@ -10,75 +10,73 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
           integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
+    <style>
+        body {
+            background-color: #212121;
+            font-family: 'Lucida Console', monospace;
+        }
+
+        h1 {
+            font-weight: bold;
+            color: #162439;
+        }
+
+        #movie_list_table {
+            border: 2px solid #000000;
+        }
+
+        #movie_list_table thead {
+            background-color: #8094ac;
+        }
+
+        #movie_list_table th, #movie_list_table td {
+            border: 2px solid #000000;
+        }
+
+        #movie_list_table tbody tr:nth-child(odd) {
+            background-color: #8fb2d1;
+        }
+
+        #movie_list_table tbody tr:nth-child(even) {
+            background-color: #9aacc3;
+        }
+
+    </style>
+
     <title>Fabflix</title>
 </head>
 <body>
-<style>
-    body {
-        background-color: #141414;
-        color: #ffffff;
-        font-family: 'Lucida Console', monospace;
-        margin: 20px;
-    }
 
-    h1 {
-        color: #c688ff;
-        font-size: 2.5em;
-        font-weight: bold;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    tr{
-        color: #c688ff;
-        background-color: #212121;
-    }
-
-    tbody{
-        background-color: #212121;
-        color: #5a22a6;
-        padding: 12px;
-        text-align: left;
-        font-size: 1.1em;
-    }
-
-    a {
-        color: #68cd6d;
-        text-decoration: none;
-        font-weight: bold;
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
-
-</style>
-
-<h1>Top 20 Rated Movies</h1>
+<div class="d-flex justify-content-center align-items-center m-5">
+    <div class="p-3" style="background-color: #8094ac; border: #000000 2px solid;">
+        <h1>Top 20 Rated Movies</h1>
+    </div>
+</div>
 
 <!-- Id "movie_list_table" is useful for jQuery to find the html element with id, class here is mapping to Bootstrap defined class CSS -->
-<table id=movie_list_table class="table table-striped">
-    <!-- Create a table header -->
-    <thead>
-    <tr>
-        <!-- Titles of each column-->
-        <th style="text-decoration: underline; background-color: #141414;">Title</th>
-        <th style="text-decoration: underline; background-color: #141414;">Release Year</th>
-        <th style="text-decoration: underline; background-color: #141414;">Director</th>
-        <th style="text-decoration: underline; background-color: #141414;">Genres</th>
-        <th style="text-decoration: underline; background-color: #141414;">Stars</th>
-        <th style="text-decoration: underline; background-color: #141414;">Rating</th>
-    </tr>
-    </thead>
-    <!-- Table body is left empty here, will be populated with the data retrieved with index.js -->
-    <!-- Again, id "movie_list_table_body" is useful for jQuery to find this html element -->
-    <tbody id=movie_list_table_body></tbody>
-</table>
+<div class="d-flex justify-content-center align-items-center m-5">
+    <table id=movie_list_table class="table table-striped table-bordered">
+        <!-- Create a table header -->
+        <thead>
+        <tr>
+            <!-- Titles of each column-->
+            <th style="text-decoration: underline;">Title</th>
+            <th style="text-decoration: underline;">Release Year</th>
+            <th style="text-decoration: underline;">Director</th>
+            <th style="text-decoration: underline;">Genres</th>
+            <th style="text-decoration: underline;">Stars</th>
+            <th style="text-decoration: underline;">Rating</th>
+        </tr>
+        </thead>
+        <!-- Table body is left empty here, will be populated with the data retrieved with index.js -->
+        <!-- Again, id "movie_list_table_body" is useful for jQuery to find this html element -->
+        <tbody id=movie_list_table_body></tbody>
+    </table>
+</div>
+
+<footer class="text-center p-3 small" style="color: #9aacc3">
+    Created by Allan Wu and Kyle Yee
+</footer>
 
 <!-- Load jQuery and Bootstrap JS -->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
