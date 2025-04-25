@@ -55,16 +55,15 @@ function handleSingleStarResult(resultData) {
     {
         // split the string into an array of "id:name" pairs
         let moviesArray = resultData['starMovies'].split(',,');
+        moviesArray.forEach(movie => {
+            let [movieId, movieTitle, movieYear, movieDirector] = movie.trim().split('~~');
 
-        // for each movie split into id and name and create hyperlink
-        let movieLinks = moviesArray.map(movie => {
-            let [movieId, movieTitle, movieYear, movieDirector] = movie.trim().split('~~'); // split each "id:name" pair
-            return `<a href=single-movie.html?id=${movieId}>${movieTitle}</a><th>${movieYear}</th><th>${movieDirector}</th>`;
+            rowHTML += `<tr>
+        <td><a href="single-movie.html?id=${movieId}">${movieTitle}</a></td>
+        <td>${movieYear}</td>
+        <td>${movieDirector}</td>
+    </tr>`;
         });
-
-        // Join the movieLinks with ", " separator and insert it into the table cell
-        let movieLinksString = movieLinks.join();
-        rowHTML += `<th>${movieLinksString}</th>`;
     }
 
     rowHTML += "</tr>";

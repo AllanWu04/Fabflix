@@ -6,14 +6,13 @@
           integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <title>Fabflix-Login</title>
     <style>
-
     </style>
 </head>
 <body>
 <h1>
   Fabflix
 </h1>
-<form id="login" action="/Fabflix_Login.html" method="post">
+<form id="login_form" method="POST">
   <div class="user_info">
       <input type="text" placeholder="Username/Email" required>
   </div>
@@ -23,10 +22,11 @@
     <div class="login_button">
         <button type="submit">Login</button>
     </div>
+    <div id="login_error_message"></div>
 </form>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-<script src="login.js"></script>
+<script src="./login.js"></script>
 </body>
 </html>

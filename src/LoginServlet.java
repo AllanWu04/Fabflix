@@ -41,7 +41,7 @@ public class LoginServlet extends HttpServlet {
             // Login success:
 
             // set this user into the session
-            request.getSession().setAttribute("user", username);
+            request.getSession().setAttribute("user", new User(username));
 
             responseJsonObject.addProperty("status", "success");
             responseJsonObject.addProperty("message", "success");
