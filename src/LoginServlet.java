@@ -66,6 +66,7 @@ public class LoginServlet extends HttpServlet {
                 responseJsonObject.addProperty("message", "Invalid username/password");
             }
             out.write(responseJsonObject.toString());
+            //Ok status
             response.setStatus(200);
         } catch (SQLException e){
             // Handle SQL errors
@@ -77,30 +78,5 @@ public class LoginServlet extends HttpServlet {
             response.setStatus(500);
         }
 
-        /*
-        EXAMPLE CODE
-        if (username.equals("anteater") && password.equals("123456")) {
-            // Login success:
-            System.out.println("Login successful");
-            // set this user into the session
-            request.getSession().setAttribute("user", new User(username));
-
-            responseJsonObject.addProperty("status", "success");
-            responseJsonObject.addProperty("message", "success");
-
-        } else {
-            // Login fail
-            responseJsonObject.addProperty("status", "fail");
-            // Log to localhost log
-            request.getServletContext().log("Login failed");
-            // sample error messages. in practice, it is not a good idea to tell user which one is incorrect/not exist.
-            if (!username.equals("anteater")) {
-                responseJsonObject.addProperty("message", "user " + username + " doesn't exist");
-            } else {
-                responseJsonObject.addProperty("message", "incorrect password");
-            }
-        }
-        response.getWriter().write(responseJsonObject.toString());
-         */
     }
 }
