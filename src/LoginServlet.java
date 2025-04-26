@@ -11,11 +11,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.Statement;
-import java.sql.ResultSet;
+import java.sql.*;
 
-import java.sql.SQLException;
 import com.google.gson.JsonObject;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -49,7 +46,28 @@ public class LoginServlet extends HttpServlet {
         try (Connection connection = dataSource.getConnection();
              Statement Statement = connection.createStatement()){
             String query = "SELECT * FROM customers WHERE email = ?;";
-
+            PreparedStatement prepStatement = connection.prepareStatement(query);
+            prepStatement.setString(1, username);
+            ResultSet resultSet = prepStatement.executeQuery();
+            boolean success = false; //Check if passwords are the same
+            String customerId = "";
+            if (resultSet.next()) {
+                customerId = resultSet.getString("id");
+                String customerName = resultSet.getString("email");
+                String customerPassword = resultSet.getString("password");
+                success = (customerPassword.equals(password) && customerName.equals(username));
+            }
+            if (success) {
+                request.getSession().setAttribute("user", new User(customerId));
+                responseJsonObject.addProperty("status", "success");
+                responseJsonObject.addProperty("message", "success");
+            }else{
+                responseJsonObject.addProperty("status", "failed");
+                responseJsonObject.addProperty("message", "Invalid username/password");
+            }
+            JsonObject jsonObject = new JsonObject();
+            out.write(jsonObject.toString());
+            response.setStatus(200);
         } catch (SQLException e){
             // Handle SQL errors
             // Write error message JSON object to output
