@@ -65,8 +65,7 @@ public class LoginServlet extends HttpServlet {
                 responseJsonObject.addProperty("status", "failed");
                 responseJsonObject.addProperty("message", "Invalid username/password");
             }
-            JsonObject jsonObject = new JsonObject();
-            out.write(jsonObject.toString());
+            out.write(responseJsonObject.toString());
             response.setStatus(200);
         } catch (SQLException e){
             // Handle SQL errors
@@ -74,7 +73,6 @@ public class LoginServlet extends HttpServlet {
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());
-
             // Set response status to 500 (Internal Server Error)
             response.setStatus(500);
         }
