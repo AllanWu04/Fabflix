@@ -19,6 +19,65 @@ import java.sql.SQLException;
 
 @WebServlet(name = "MovieListServlet", urlPatterns = "/movie-list")
 public class MovieListServlet extends HttpServlet {
+
+    private static String getMoviesQuery(String priority, String title, String rating, int rows, int page) {
+        String orderInner = "ORDER BY ";
+        String orderOuter = "ORDER BY ";
+
+        if(priority.compareTo("rating") == 0) {
+            orderInner += "r.rating " + "DESC" + ", m.title " + "ASC";
+            orderOuter += "m.rating " + "DESC" + ", m.title " + "ASC";
+
+            //orderInner += "r.rating " + rating + ", m.title " + title;
+            //orderOuter += "m.rating " + rating + ", m.title " + title;
+        }
+
+        else if (priority.compareTo("title") == 0) {
+            orderInner += "m.title " + title + ", r.rating " + rating;
+            orderOuter += "m.title " + title + ", m.rating " + rating;
+        }
+
+        String limit = " LIMIT " + rows;
+        String offset = " OFFSET "+ ((page - 1) * rows);
+
+        return "SELECT m.id, m.title, m.`year`, m.director, rating, " +
+                "(" +
+                    "SELECT GROUP_CONCAT(lim_g.`name` SEPARATOR ',,')   " +
+                    "FROM (" +
+                        "SELECT g.`name`, g.id " +
+                        "FROM genres g " +
+                        "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                        "WHERE gm.movieId = m.id " +
+                        "ORDER BY g.`name` ASC " +
+                        "LIMIT 3 " +
+                    ") AS lim_g " +
+                ") as genres, " +
+                "(" +
+                    "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) SEPARATOR ',,') " +
+                    "FROM ( " +
+                        "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
+                        "FROM stars s " +
+                        "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                        "WHERE s.id IN ( " +
+                            "SELECT sm.starId " +
+                            "FROM stars_in_movies sm " +
+                            "WHERE sm.movieId = m.id " +
+                        ") " +
+                        "GROUP BY s.id, s.name " +
+                        "ORDER BY appearances DESC, s.`name` ASC " +
+                        "LIMIT 3 " +
+                    ") AS s " +
+                ") AS stars " +
+                "FROM ( " +
+                    "SELECT m.id, m.title, m.year, m.director, IFNULL(r.rating, 0) as rating " +
+                    "FROM movies m " +
+                    "LEFT JOIN ratings r ON m.id = r.movieId " +
+                    orderInner +
+                    limit + offset +
+                ") AS m " +
+                orderOuter + ";";
+    }
+
     private static final long serialVersionUID = 1L;
 
     // Create a dataSource which registered in web.
@@ -42,39 +101,10 @@ public class MovieListServlet extends HttpServlet {
         try (Connection connection = dataSource.getConnection();
             Statement Statement = connection.createStatement()) {
 
-            // prepare query for top 20 movies and relating data as well as id data for hyperlink queries
-            String query =
-                    "SELECT m.id, m.title, m.`year`, m.director, r.rating, " +
-
-                        "(SELECT GROUP_CONCAT(lim_g.`name` SEPARATOR ', ') " +
-                        "FROM ( " +
-                            "SELECT g.`name` " +
-                            "FROM genres g " +
-                            "JOIN genres_in_movies gm ON g.id = gm.genreId " +
-                            "WHERE gm.movieId = m.id " +
-                            "LIMIT 3" +
-                            ") AS lim_g " +
-                        ") as genres, " +
-
-                        "(SELECT GROUP_CONCAT(CONCAT(lim_s.id, ':', lim_s.`name`) SEPARATOR ',,')" +
-                        "FROM (" +
-                            "SELECT s.id, s.`name` " +
-                            "FROM stars s " +
-                            "JOIN stars_in_movies sm ON s.id = sm.starId " +
-                            "WHERE sm.movieId = m.id " +
-                            "LIMIT 3" +
-                            ") AS lim_s " +
-                        ") as stars " +
-
-                    "FROM movies m " +
-                    "LEFT JOIN ratings r ON m.id = r.movieId "  +
-                    "ORDER BY r.rating DESC " +
-                    "LIMIT 20";
-
             JsonArray jsonArray = new JsonArray();
 
-            // perform the query
-            try (ResultSet resultSet = Statement.executeQuery(query)) {
+            // get query and perform the query
+            try (ResultSet resultSet = Statement.executeQuery(getMoviesQuery("rating", "ASC", "ASC", 20, 1))) {
 
                 // Iterate through each row of resultSet
                 while (resultSet.next()) {
@@ -84,7 +114,7 @@ public class MovieListServlet extends HttpServlet {
                     String movieDirector = resultSet.getString("m.director");
                     String movieGenres = resultSet.getString("genres");
                     String movieStars = resultSet.getString("stars");
-                    String movieRating = resultSet.getString("r.rating");
+                    String movieRating = resultSet.getString("m.rating");
 
                     // Create a JsonObject based on the data we retrieve from resultSet
                     JsonObject jsonObject = new JsonObject();

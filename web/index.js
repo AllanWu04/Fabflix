@@ -25,25 +25,43 @@ function handleMovieListResult(resultData) {
         // Concatenate the html tags with resultData jsonObject
         let rowHTML = "";
         rowHTML += "<tr>";
-
+        rowHTML += `<th>${i + 1}</th>`;
         // get column data
         rowHTML += `<th><a href=single-movie.html?id=${resultData[i]['movieId']}>${resultData[i]['movieTitle']}</a></th>`;
         rowHTML += `<th>${resultData[i]['movieYear']}</th>`;
         rowHTML += `<th>${resultData[i]['movieDirector']}</th>`;
-        rowHTML += `<th>${resultData[i]['movieGenres']}</th>`;
 
-        // get all stars
+        // get genres
+        if(resultData[i]['movieGenres'] == null) {
+            rowHTML += "<th>N/A</th>";
+        }
+
+        else {
+            // split the string into an array of genres
+            let genresArray = resultData[i]['movieGenres'].split(',,');
+
+            // for each genre create hyperlink
+            let genreLinks = genresArray.map(genre => {
+                return `<a href=movies.html?genre=${genre}>${genre}</a>`;
+            });
+
+            // Join the genreLinks with ", " separator and insert it into the table cell
+            let genreLinksString = genreLinks.join(', ');
+            rowHTML += `<th>${genreLinksString}</th>`;
+        }
+
+        // get stars
         if(resultData[i]['movieStars'] == null) {
             rowHTML += "<th>N/A</th>";
         }
 
         else {
-            // split the string into an array of "id:name" pairs
+            // split the string into an array of "id::name" pairs separated by ",,"
             let starsArray = resultData[i]['movieStars'].split(',,');
 
             // for each star split into id and name and create hyperlink
             let starLinks = starsArray.map(star => {
-                let [starId, starName] = star.trim().split(':'); // split each "idname" pair
+                let [starId, starName] = star.trim().split('::'); // split each "id::name" pair
                 return `<a href=single-star.html?id=${starId}>${starName}</a>`;
             });
 
