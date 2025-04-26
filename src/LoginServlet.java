@@ -28,14 +28,41 @@ public class LoginServlet extends HttpServlet {
     /**
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
+    private DataSource dataSource;
+
+    public void init(ServletConfig config) {
+        try {
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+        } catch (NamingException e) {
+            e.printStackTrace();
+        }
+    }
+
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String username = request.getParameter("username"); //Null
         String password = request.getParameter("password"); //Null
-
+        PrintWriter out = response.getWriter();
         /* This example only allows username/password to be test/test
         /  in the real project, you should talk to the database to verify username/password
         */
         JsonObject responseJsonObject = new JsonObject();
+        try (Connection connection = dataSource.getConnection();
+             Statement Statement = connection.createStatement()){
+            String query = "SELECT * FROM customers WHERE email = ?;";
+
+        } catch (SQLException e){
+            // Handle SQL errors
+            // Write error message JSON object to output
+            JsonObject jsonObject = new JsonObject();
+            jsonObject.addProperty("errorMessage", e.getMessage());
+            out.write(jsonObject.toString());
+
+            // Set response status to 500 (Internal Server Error)
+            response.setStatus(500);
+        }
+
+        /*
+        EXAMPLE CODE
         if (username.equals("anteater") && password.equals("123456")) {
             // Login success:
             System.out.println("Login successful");
@@ -58,5 +85,6 @@ public class LoginServlet extends HttpServlet {
             }
         }
         response.getWriter().write(responseJsonObject.toString());
+         */
     }
 }
