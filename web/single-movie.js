@@ -23,7 +23,6 @@ function handleSingleMovieResult(resultData) {
             class: 'btn btn-link',
             href: 'index.html'
         });
-
         jQuery("#MovieListButton").append(link);
     });
 
