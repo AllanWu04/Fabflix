@@ -1,4 +1,3 @@
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
@@ -12,13 +11,6 @@ import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
-
-import com.google.gson.JsonObject;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
 
 @WebServlet(name = "LoginServlet", urlPatterns = "/api/login")
 public class LoginServlet extends HttpServlet {
@@ -59,6 +51,13 @@ public class LoginServlet extends HttpServlet {
             }
             if (success) {
                 request.getSession().setAttribute("user", new User(customerId));
+
+                request.getSession().setAttribute("page", 1);
+                request.getSession().setAttribute("numRows", 20);
+                request.getSession().setAttribute("titleSort", "ASC");
+                request.getSession().setAttribute("ratingSort", "DESC");
+                request.getSession().setAttribute("sortPriority", "rating");
+
                 responseJsonObject.addProperty("status", "success");
                 responseJsonObject.addProperty("message", "success");
             }else{

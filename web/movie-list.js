@@ -16,6 +16,17 @@
 function handleMovieListResult(resultData) {
     console.log("handleMovieListResult: populating movie_list table from resultData");
 
+    // Back to home hyperlink
+    jQuery(document).ready(function() {
+        let link1 = jQuery('<a>', {
+            text: 'Home',
+            class: 'btn btn-link',
+            href: 'home.html'
+        });
+
+        jQuery("#HomeButton").append(link1);
+    });
+
     // Populate the movie_list table
     // Find the empty table body by id "movie_list_table_body"
     let movie_listTableBodyElement = jQuery("#movie_list_table_body");
@@ -94,6 +105,6 @@ function handleMovieListResult(resultData) {
 jQuery.ajax({
     dataType: "json", // Setting return data type
     method: "GET", // Setting request method
-    url: "movie-list", // Setting request url, which is mapped by MovieListServlet in MovieListServlet.java
+    url: "movie-list?genre=2", // Setting request url, which is mapped by MovieListServlet in MovieListServlet.java
     success: (resultData) => handleMovieListResult(resultData) // Setting callback function to handle data returned successfully by the MovieListServlet
 });

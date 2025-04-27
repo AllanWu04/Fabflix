@@ -12,9 +12,9 @@ function handleLoginResult(resultDataString) {
     console.log(resultDataJson);
     console.log(resultDataJson["status"]);
 
-    // If login succeeds, it will redirect the user to index.html
+    // If login succeeds, it will redirect the user to home.html
     if (resultDataJson["status"] === "success") {
-        window.location.replace("movie-home.html");
+        window.location.replace("home.html");
     } else {
         // If login fails, the web page will display
         // error messages on <div> with id "login_error_message"

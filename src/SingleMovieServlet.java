@@ -28,16 +28,13 @@ public class SingleMovieServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        response.setContentType("application/json"); // Response mime type
+        response.setContentType("application/json");
         String movieId = request.getParameter("id");
 
-        // Output stream to STDOUT
         PrintWriter out = response.getWriter();
 
-        // Get a connection from dataSource and let resource manager close the connection after usage.
         try (Connection connection = dataSource.getConnection()) {
 
-            // prepare query for a single movie and hyperlinking the stars in the movie
             String query = "SELECT m.title, m.year, m.director, r.rating, " +
                     "GROUP_CONCAT(DISTINCT g.name SEPARATOR ', ') AS genres, " +
                     "GROUP_CONCAT(DISTINCT CONCAT(s.id, '~~', s.name) SEPARATOR ',,') AS stars " +

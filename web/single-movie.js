@@ -16,18 +16,27 @@
 function handleSingleMovieResult(resultData) {
     console.log("handleSingleMovieResult: populating single_movie table from resultData");
 
-    // Back to movie list hyperlink
+    // Back to home hyperlink
     jQuery(document).ready(function() {
-        let link = jQuery('<a>', {
-            text: 'Back to Movie List',
+        let link1 = jQuery('<a>', {
+            text: 'Home',
             class: 'btn btn-link',
-            href: 'index.html'
+            href: 'home.html'
         });
 
-        jQuery("#MovieListButton").append(link);
+        jQuery("#HomeButton").append(link1);
     });
 
+    // Back to movie list hyperlink
+    jQuery(document).ready(function () {
+        let link2 = jQuery('<a>', {
+            text: 'Back to Movie List',
+            class: 'btn btn-link',
+            href: 'movie-list.html'
+        });
 
+        jQuery("#MovieListButton").append(link2);
+    });
 
     let single_movieHeader = jQuery("#movieTitle_header");
     single_movieHeader.text(resultData['movieTitle']);
