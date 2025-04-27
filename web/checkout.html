@@ -50,7 +50,7 @@
 <nav class="navbar justify-content-center">
     <a href="movie-home.html" style="margin-right: 20px;">Home</a>
     <a href="index.html" style="margin-right: 20px;">Top20</a>
-    <a href="#" style="margin-right: 20px;">Checkout</a>
+    <a href="checkout.html" style="margin-right: 20px;">Checkout</a>
     <form id="search-form" method="GET">
         <input type="text" id="search-title" name="Title" placeholder="Title">
         <input type="text" id="search-year" name="Year" placeholder="Year">
@@ -66,7 +66,7 @@
     </div>
 </div>
 
-<div class="d-flex justify-content-center align-items-center m-5">
+<div style="text-align: center;" class="d-flex flex-column align-items-center m-5">
     <table id=checkout class="table table-striped table-bordered">
         <!-- Create a table header -->
         <thead>
@@ -82,7 +82,11 @@
         <!-- Table body is left empty here, will be populated with the data retrieved with checkout.js -->
         <tbody id=cart></tbody>
     </table>
+    <br>
+    <p id="totalCost">Total: </p>
+    <button id="purchase">Proceed to Payment</button>
 </div>
+
 
 <!-- Footer -->
 <footer class="text-center p-3 small" style="color: #9aacc3">
