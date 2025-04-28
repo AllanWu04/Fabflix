@@ -4,9 +4,19 @@ function handleGenreResult(resultData) {
     let genreLinks = $("#genres"); // grab the div where you want to insert links
 
     resultData.forEach(genre => {
-        let glink = `<a href="movie-list.html?genre=${genre['genreId']}" >${genre['genreName']}</a>`;
+        let glink = `<a href="movie-list.html?genre=${genre['genreId']}&prefix=&title=&year=&director=&star=&page=1&numRows=10&ratingSort=DESC&titleSort=ASC&sortPriority=rating" style="margin-right: 10px;">${genre['genreName']}</a>`;
         genreLinks.append(glink);
     });
+}
+
+function createTitleResult(){
+    let titleLinks = jQuery("#titles");
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*"
+    for (let i = 0; i < chars.length; i++){
+        let char = chars[i];
+        let link = `<a href="movie-list.html?genre=&prefix=${char}&title=&year=&director=&star=&page=1&numRows=10&ratingSort=DESC&titleSort=ASC&sortPriority=rating" style="margin-right: 10px;"> ${char}</a>`;
+        titleLinks.append(link);
+    }
 }
 
 function submitSearchForm(formSubmitEvent) {
@@ -14,7 +24,7 @@ function submitSearchForm(formSubmitEvent) {
     formSubmitEvent.preventDefault(); // Stop normal form submission
 
     var queryString = $("#search_form").serialize();
-    window.location.href = "movie-list.html?" + queryString;
+    window.location.href = "movie-list.html?genre=&prefix=&" + queryString + "&page=1&numRows=10&ratingSort=DESC&titleSort=ASC&sortPriority=rating";
 }
 
 /**
@@ -28,4 +38,5 @@ jQuery.ajax({
     success: (resultData) => handleGenreResult(resultData)// Setting callback function to handle data returned successfully by the HomeServlet
 });
 
+createTitleResult();
 search_form.submit(submitSearchForm);

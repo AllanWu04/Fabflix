@@ -41,6 +41,22 @@
             background-color: #9aacc3;
         }
 
+        #pagination-controls {
+            background-color: #8094ac;
+            padding: 10px;
+            border: 2px solid #000000;
+            border-radius: 5px;
+        }
+
+        #pagination-controls input[type="number"] {
+            width: 70px;
+            margin: 0 10px;
+        }
+
+        #pagination-controls button {
+            margin: 0 5px;
+        }
+
     </style>
 
     <title>Fabflix</title>
@@ -53,6 +69,8 @@
         <h1>Movie Results</h1>
     </div>
 </div>
+
+<div id="messageContainer" style="display: none; text-align: center;"></div>
 
 <!-- Id "movie_list_table" is useful for jQuery to find the html element with id, class here is mapping to Bootstrap defined class CSS -->
 <div class="d-flex justify-content-center align-items-center m-5">
@@ -68,12 +86,32 @@
             <th style="text-decoration: underline;">Genres</th>
             <th style="text-decoration: underline;">Stars</th>
             <th style="text-decoration: underline;">Rating</th>
+            <th style="text-decoration: underline;">Add to Cart</th>
         </tr>
         </thead>
         <!-- Table body is left empty here, will be populated with the data retrieved with movie-list.js -->
         <!-- Again, id "movie_list_table_body" is useful for jQuery to find this html element -->
         <tbody id=movie_list_table_body></tbody>
     </table>
+</div>
+
+<div class="d-flex justify-content-center align-items-center m-3">
+    <div class="pagination-controls text-center">
+        <button id="prevPage" class="btn btn-dark">Prev</button>
+
+        <label for="pageNumber" class="mx-2">Page:</label>
+        <input type="number" id="pageNumber" min="1" value="1">
+
+        <button id="nextPage" class="btn btn-dark">Next</button>
+
+        <div class="mt-3">
+            <span>Results per page:</span>
+            <button class="btn btn-secondary mx-1 result-size" data-size="10">10</button>
+            <button class="btn btn-secondary mx-1 result-size" data-size="20">25</button>
+            <button class="btn btn-secondary mx-1 result-size" data-size="50">50</button>
+            <button class="btn btn-secondary mx-1 result-size" data-size="50">100</button>
+        </div>
+    </div>
 </div>
 
 <footer class="text-center p-3 small" style="color: #9aacc3">

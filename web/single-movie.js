@@ -103,10 +103,54 @@ function handleSingleMovieResult(resultData) {
         rowHTML += `<th>${resultData['movieRating']}</th>`;
     }
 
+    if(resultData.length === 0) {
+        rowHTML += "<th>N/A</th>";
+    }
+
+    else {
+        rowHTML += `<th><button class="AddToCartButton" data-id="${resultData['movieId']}" data-title="${resultData['movieTitle']}">Add</button></th>`;
+    }
+
     rowHTML += "</tr>";
 
     // Append the row created to the table body, which will refresh the page
     single_movieTableBody.append(rowHTML);
+}
+
+$(document).on('click', '.AddToCartButton', function() {
+    let movieId = $(this).data('id');
+    let movieTitle = $(this).data('title');
+
+    $.ajax({
+        type: "POST",
+        url: "api/checkout",
+        data: {
+            movieId: movieId,
+            modify: "add"
+        },
+        success: function() {
+            let successMessage = "\"" + movieTitle + "\" added to cart.";
+            displayMessage(successMessage, "success");
+        },
+        error: function() {
+            let errorMessage = "Failed to add \"" + movieTitle + "\" to cart.";
+            displayMessage(errorMessage, "error");
+        }
+    });
+});
+
+function displayMessage(message, type) {
+    let messageContainer = $("#messageContainer");
+
+    messageContainer.text(message);
+
+    if (type === "success") {
+        messageContainer.css("color", "green");
+    } else {
+        messageContainer.css("color", "red");
+    }
+
+    messageContainer.fadeIn(500).delay(3000).fadeOut(500);
 }
 
 /**

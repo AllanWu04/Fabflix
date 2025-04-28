@@ -25,30 +25,30 @@ public class MovieListServlet extends HttpServlet {
     private static String getMoviesQuery(HttpSession session) {
         String where = "";
 
-        if (session.getAttribute("prefix") != null) {
+        if (session.getAttribute("prefix") != null && !((String)(session.getAttribute("prefix"))).isEmpty()) {
             where += "m.title COLLATE utf8mb4_general_ci LIKE '" + session.getAttribute("prefix") + "%' ";
         }
 
         else {
-            if (session.getAttribute("title") != null) {
+            if (session.getAttribute("title") != null && !((String)(session.getAttribute("title"))).isEmpty()) {
                 where += "m.title COLLATE utf8mb4_general_ci LIKE '%" + session.getAttribute("title") + "%' ";
             }
         }
 
-        if (session.getAttribute("year") != null) {
+        if (session.getAttribute("year") != null && !((String)(session.getAttribute("year"))).isEmpty()) {
             if(! where.isEmpty()) {
                 where += "AND ";
             }
             where += "m.year = " + session.getAttribute("year") + " ";
         }
 
-        if (session.getAttribute("director") != null) {
+        if (session.getAttribute("director")  != null && !((String)(session.getAttribute("director"))).isEmpty()) {
             if(! where.isEmpty()) {
                 where += "AND ";
             }
             where += "m.director COLLATE utf8mb4_general_ci LIKE '%" + session.getAttribute("director") + "%' ";
         }
-        if(session.getAttribute("star") != null) {
+        if(session.getAttribute("star") != null && !((String)(session.getAttribute("star"))).isEmpty()) {
             if(! where.isEmpty()) {
                 where += "AND ";
             }
@@ -63,6 +63,10 @@ public class MovieListServlet extends HttpServlet {
             where = "WHERE " + where;
         }
 
+        if (session.getAttribute("prefix") != null && ((String) (session.getAttribute("prefix"))).compareTo("*") == 0) {
+            where = "WHERE m.title REGEXP '^[^a-zA-Z0-9]' ";
+        }
+
         String orderInner = "ORDER BY ";
         String orderOuter = "ORDER BY ";
 
@@ -70,27 +74,26 @@ public class MovieListServlet extends HttpServlet {
         String ratingSort = ((String) session.getAttribute("ratingSort"));
         String titleSort = ((String) session.getAttribute("titleSort"));
 
-        if(sortPriority.compareTo("rating") == 0) {
-            orderInner += "r.rating " + ratingSort + ", m.title " + titleSort;
-            orderOuter += "m.rating " + ratingSort + ", m.title " + titleSort;
-        }
-
-        else if (sortPriority.compareTo("title") == 0) {
+        if (sortPriority.compareTo("title") == 0) {
             orderInner += "m.title " + titleSort + ", r.rating " + ratingSort;
             orderOuter += "m.title " + titleSort + ", m.rating " + ratingSort;
         }
 
+        else {
+            orderInner += "r.rating " + ratingSort + ", m.title " + titleSort;
+            orderOuter += "m.rating " + ratingSort + ", m.title " + titleSort;
+        }
 
-        int numRows = (Integer) (session.getAttribute("numRows"));
-        int page = (Integer) session.getAttribute("page");
+        int numRows = Integer.parseInt((String)(session.getAttribute("numRows")));
+        int page = Integer.parseInt((String)(session.getAttribute("page")));
 
         String limit = " LIMIT " + numRows;
-        String offset = " OFFSET "+ ((page - 1) * numRows);
+        String offset = " OFFSET " + ((page - 1) * numRows);
 
-        if (session.getAttribute("genre") != null) {
+        if (session.getAttribute("genre") != null && !((String)(session.getAttribute("genre"))).isEmpty()) {
             return "SELECT m.id, m.title, m.`year`, m.director, rating, " +
                     "(" +
-                    "SELECT GROUP_CONCAT(DISTINCT CONCAT(lim_g.id, '::', lim_g.`name`) SEPARATOR ',,')   " +
+                    "SELECT GROUP_CONCAT(DISTINCT CONCAT(lim_g.id, '::', lim_g.`name`) ORDER BY lim_g.`name` ASC SEPARATOR ',,')   " +
                     "FROM (" +
                     "SELECT g.`name`, g.id " +
                     "FROM genres g " +
@@ -101,7 +104,7 @@ public class MovieListServlet extends HttpServlet {
                     ") AS lim_g " +
                     ") as genres, " +
                     "(" +
-                    "SELECT GROUP_CONCAT(DISTINCT CONCAT(s.id, '::', s.name) SEPARATOR ',,') " +
+                    "SELECT GROUP_CONCAT(DISTINCT CONCAT(s.id, '::', s.name) ORDER BY s.appearances DESC, s.`name` ASC SEPARATOR ',,') " +
                     "FROM ( " +
                     "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
                     "FROM stars s " +
@@ -184,7 +187,7 @@ public class MovieListServlet extends HttpServlet {
         response.setContentType("application/json"); // Response mime type
 
         HttpSession session = request.getSession();
-        if (request.getParameter("genre") != null) {
+        if (request.getParameter("genre") != null && !request.getParameter("genre").isEmpty()) {
             session.setAttribute("genre", request.getParameter("genre"));
 
             session.setAttribute("prefix", null);
@@ -193,7 +196,8 @@ public class MovieListServlet extends HttpServlet {
             session.setAttribute("director", null);
             session.setAttribute("star", null);
         }
-        else if (request.getParameter("prefix") != null) {
+
+        else if (request.getParameter("prefix") != null && !request.getParameter("prefix").isEmpty()) {
             session.setAttribute("prefix", request.getParameter("prefix"));
 
             session.setAttribute("genre", null);
@@ -224,24 +228,50 @@ public class MovieListServlet extends HttpServlet {
             session.setAttribute("prefix", null);
         }
 
-        if (session.getAttribute("ratingSort") == null) {
-            session.setAttribute("ratingSort", "DESC");
+        if (session.getAttribute("ratingSort") == null || ((String)(session.getAttribute("ratingSort"))).isEmpty()) {
+            if(request.getParameter("ratingSort") == null || request.getParameter("ratingSort").isEmpty()) {
+                session.setAttribute("ratingSort", "DESC");
+            }
+            else {
+                session.setAttribute("ratingSort", request.getParameter("ratingSort"));
+            }
         }
 
-        if (session.getAttribute("titleSort") == null) {
-            session.setAttribute("titleSort", "ASC");
+        if (session.getAttribute("titleSort") == null || ((String)(session.getAttribute("titleSort"))).isEmpty()) {
+            if (request.getParameter("titleSort") == null || request.getParameter("titleSort").isEmpty()) {
+                session.setAttribute("titleSort", "ASC");
+            }
+            else {
+                session.setAttribute("titleSort", request.getParameter("titleSort"));
+            }
         }
 
-        if (session.getAttribute("sortPriority") == null) {
-            session.setAttribute("sortPriority", "rating");
+        if (session.getAttribute("sortPriority") == null || ((String)(session.getAttribute("sortPriority"))).isEmpty()) {
+            if (request.getParameter("sortPriority") == null || request.getParameter("sortPriority").isEmpty()) {
+                session.setAttribute("sortPriority", "rating");
+            }
+
+            else {
+                session.setAttribute("sortPriority", request.getParameter("sortPriority"));
+            }
         }
 
-        if (session.getAttribute("numRows") == null) {
-            session.setAttribute("numRows", 20);
+        if (session.getAttribute("page") == null || ((String)(session.getAttribute("page"))).isEmpty()) {
+            if (request.getParameter("page") == null || request.getParameter("page").isEmpty()) {
+                session.setAttribute("page", 1);
+            }
+            else {
+                session.setAttribute("page", request.getParameter("page"));
+            }
         }
 
-        if (session.getAttribute("page") == null) {
-            session.setAttribute("page", 1);
+        if (session.getAttribute("numRows") == null || ((String)(session.getAttribute("numRows"))).isEmpty()) {
+            if (request.getParameter("numRows") == null || request.getParameter("numRows").isEmpty()) {
+                session.setAttribute("numRows", 10);
+            }
+            else {
+                session.setAttribute("numRows", request.getParameter("numRows"));
+            }
         }
 
         // Output stream to STDOUT

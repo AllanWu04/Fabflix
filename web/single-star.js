@@ -59,6 +59,7 @@ function handleSingleStarResult(resultData) {
         rowHTML += "<th>N/A</th>";
         rowHTML += "<th>N/A</th>";
         rowHTML += "<th>N/A</th>";
+        rowHTML += "<th>N/A</th>";
     }
 
     else
@@ -69,7 +70,7 @@ function handleSingleStarResult(resultData) {
         // for each movie split into id and name and create hyperlink
         let movieLinks = moviesArray.map(movie => {
             let [movieId, movieTitle, movieYear, movieDirector] = movie.trim().split('::'); // split each "id:name" pair
-            return `<tr><td><a href=single-movie.html?id=${movieId}>${movieTitle}</a></td><td>${movieYear}</td><td>${movieDirector}</td></tr>`;
+            return `<tr><td><a href=single-movie.html?id=${movieId}>${movieTitle}</a></td><td>${movieYear}</td><td>${movieDirector}</td>rowHTML += \`<td><button class="AddToCartButton" data-id="${movieId}" data-title="${movieTitle}">Add</button></td>\`;</tr>`;
         });
 
         // Join the movieLinks with ", " separator and insert it into the table cell
@@ -79,6 +80,42 @@ function handleSingleStarResult(resultData) {
 
     // Append the row created to the table body, which will refresh the page
     single_starTableBody.append(rowHTML);
+}
+
+$(document).on('click', '.AddToCartButton', function() {
+    let movieId = $(this).data('id');
+    let movieTitle = $(this).data('title');
+
+    $.ajax({
+        type: "POST",
+        url: "api/checkout",
+        data: {
+            movieId: movieId,
+            modify: "add"
+        },
+        success: function() {
+            let successMessage = "\"" + movieTitle + "\" added to cart.";
+            displayMessage(successMessage, "success");
+        },
+        error: function() {
+            let errorMessage = "Failed to add \"" + movieTitle + "\" to cart.";
+            displayMessage(errorMessage, "error");
+        }
+    });
+});
+
+function displayMessage(message, type) {
+    let messageContainer = $("#messageContainer");
+
+    messageContainer.text(message);
+
+    if (type === "success") {
+        messageContainer.css("color", "green");
+    } else {
+        messageContainer.css("color", "red");
+    }
+
+    messageContainer.fadeIn(500).delay(3000).fadeOut(500);
 }
 
 /**

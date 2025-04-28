@@ -31,8 +31,8 @@ function handleMovieListResult(resultData) {
     // Find the empty table body by id "movie_list_table_body"
     let movie_listTableBodyElement = jQuery("#movie_list_table_body");
 
-    // Iterate through resultData, no more than 20 entries
-    for (let i = 0; i < Math.min(20, resultData.length); i++) {
+    // Iterate through resultData
+    for (let i = 0; i < resultData.length; i++) {
         // Concatenate the html tags with resultData jsonObject
         let rowHTML = "";
         rowHTML += "<tr>";
@@ -43,11 +43,9 @@ function handleMovieListResult(resultData) {
         rowHTML += `<th>${resultData[i]['movieDirector']}</th>`;
 
         // get genres
-        if(resultData[i]['movieGenres'] == null) {
+        if (resultData[i]['movieGenres'] == null) {
             rowHTML += "<th>N/A</th>";
-        }
-
-        else {
+        } else {
             // split the string into an array of genres
             let genresArray = resultData[i]['movieGenres'].split(',,');
 
@@ -63,11 +61,9 @@ function handleMovieListResult(resultData) {
         }
 
         // get stars
-        if(resultData[i]['movieStars'] == null) {
+        if (resultData[i]['movieStars'] == null) {
             rowHTML += "<th>N/A</th>";
-        }
-
-        else {
+        } else {
             // split the string into an array of "id::name" pairs separated by ",,"
             let starsArray = resultData[i]['movieStars'].split(',,');
 
@@ -85,10 +81,16 @@ function handleMovieListResult(resultData) {
         // get rating
         if (resultData[i]['movieRating'] == null) {
             rowHTML += "<th>N/A</th>";
+        } else {
+            rowHTML += `<th>${resultData[i]['movieRating']}</th>`;
         }
 
+        if(resultData.length === 0) {
+            rowHTML += "<th>N/A</th>";
+        }
         else {
-            rowHTML += `<th>${resultData[i]['movieRating']}</th>`;
+            console.log(resultData[i]['movieTitle']);
+            rowHTML += `<th><button class="AddToCartButton" data-id="${resultData[i]['movieId']}" data-title="${resultData[i]['movieTitle']}">Add</button></th>`;
         }
 
         rowHTML += "</tr>";
@@ -96,31 +98,109 @@ function handleMovieListResult(resultData) {
         // Append the row created to the table body, which will refresh the page
         movie_listTableBodyElement.append(rowHTML);
     }
+
+    if (resultData.length === 0) {
+        movie_listTableBodyElement.append("<tr><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th></tr>");
+    }
+}
+
+$(document).on('click', '.AddToCartButton', function() {
+    let movieId = $(this).data('id');
+    let movieTitle = $(this).data('title');
+
+    $.ajax({
+        type: "POST",
+        url: "api/checkout",
+        data: {
+            movieId: movieId,
+            modify: "add"
+        },
+        success: function() {
+            let successMessage = "\"" + movieTitle + "\" added to cart.";
+            displayMessage(successMessage, "success");
+        },
+        error: function() {
+            let errorMessage = "Failed to add \"" + movieTitle + "\" to cart.";
+            displayMessage(errorMessage, "error");
+        }
+    });
+});
+
+function displayMessage(message, type) {
+    let messageContainer = $("#messageContainer");
+
+    messageContainer.text(message);
+
+    if (type === "success") {
+        messageContainer.css("color", "green");
+    } else {
+        messageContainer.css("color", "red");
+    }
+
+    messageContainer.fadeIn(500).delay(3000).fadeOut(500);
 }
 
 const urlParams = new URLSearchParams(window.location.search);
+let page = urlParams.get('page');
+if (page == null || page < 1) {page = 1}
 
-if (urlParams.has('genre')) {
-    jQuery.ajax({
-        dataType: "json",
-        method: "GET",
-        url: "movie-list?genre=" + urlParams.get('genre'),
-        success: (resultData) => handleMovieListResult(resultData)
-    });
-} else if (urlParams.has('prefix')) {
-    jQuery.ajax({
-        dataType: "json",
-        method: "GET",
-        url: "movie-list?prefix=" + urlParams.get('prefix'),
-        success: (resultData) => handleMovieListResult(resultData)
-    });
-}
+let numRows = urlParams.get('numRows');
+if (numRows == null || numRows < 1) {numRows = 10}
 
-else {
+jQuery.ajax({
+    dataType: "json",
+    method: "GET",
+    url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
+    success: (resultData) => handleMovieListResult(resultData)
+});
+
+$("#prevPage").click(function () {
+    if (page > 1) {
+        page--;
+        $("#pageNumber").val(page);
+
+        jQuery.ajax({
+            dataType: "json",
+            method: "GET",
+            url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
+            success: (resultData) => handleMovieListResult(resultData)
+        });
+    }
+});
+
+$("#nextPage").click(function () {
+    page++;
+    $("#pageNumber").val(page);
+
     jQuery.ajax({
         dataType: "json",
         method: "GET",
-        url: "movie-list?title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star'),
+        url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
         success: (resultData) => handleMovieListResult(resultData)
     });
-}
+});
+
+$("#pageNumber").change(function () {
+    page = parseInt($(this).val());
+    if (page < 1) page = 1;
+
+    jQuery.ajax({
+        dataType: "json",
+        method: "GET",
+        url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
+        success: (resultData) => handleMovieListResult(resultData)
+    });
+});
+
+$(".result-size").click(function () {
+    numRows = parseInt($(this).data("size"));
+    page = 1;
+    $("#pageNumber").val(page);
+
+    jQuery.ajax({
+        dataType: "json",
+        method: "GET",
+        url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
+        success: (resultData) => handleMovieListResult(resultData)
+    });
+});
