@@ -1,11 +1,15 @@
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
@@ -14,6 +18,16 @@ import java.util.Map;
 
 @WebServlet(name = "CheckoutServlet", urlPatterns = "/api/checkout")
 public class CheckoutServlet extends HttpServlet {
+    // Create a dataSource which registered in web.
+    private DataSource dataSource;
+
+    public void init(ServletConfig config) {
+        try {
+            dataSource = (DataSource) new InitialContext().lookup("java:comp/env/jdbc/moviedb");
+        } catch (NamingException e) {
+            e.printStackTrace();
+        }
+    }
 
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         response.setContentType("application/json");
@@ -21,16 +35,17 @@ public class CheckoutServlet extends HttpServlet {
         JsonObject jsonResponse = new JsonObject();
         PrintWriter out = response.getWriter();
         JsonArray totalItems = new JsonArray();
-        ArrayList<Map<String, String>> sessionItems = (ArrayList<Map<String, String>>) session.getAttribute("sessionItems");
+        Map<String, Integer> sessionItems = (HashMap<String, Integer>) session.getAttribute("sessionItems");
         if (sessionItems == null) {
-            sessionItems = new ArrayList<Map<String, String>>();
+            sessionItems = new HashMap<String, Integer>();
         }
         //Log to localhost log
         request.getServletContext().log("getting" + sessionItems.size() + " items");
-        for (Map<String, String> item : sessionItems) {
+        for (Map.Entry<String, Integer> item : sessionItems.entrySet()) {
             JsonObject itemJson = new JsonObject();
-            itemJson.addProperty("id", item.get("id"));
-            itemJson.addProperty("name", item.get("name"));
+            itemJson.addProperty("movieId", item.getKey());
+            itemJson.addProperty("quant", item.getValue());
+            itemJson.addProperty("price", 15); //Price of each movie
             totalItems.add(itemJson);
         }
         jsonResponse.add("items", totalItems);
@@ -40,47 +55,41 @@ public class CheckoutServlet extends HttpServlet {
     }
 
     public void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String id = request.getParameter("id");
-        String title = request.getParameter("title");
-        String remove = request.getParameter("remove");
-        String operation = request.getParameter("operation");
-        String decrement = "decrement";
         response.setContentType("application/json");
         HttpSession session = request.getSession();
+        String movieId = request.getParameter("movieId");
+        String modify = request.getParameter("modify"); //Possible actions are add/delete/update
         PrintWriter out = response.getWriter();
         JsonObject jsonResponse = new JsonObject();
         JsonArray totalItems = new JsonArray();
-        ArrayList<Map<String, String>> sessionItems = (ArrayList<Map<String, String>>) session.getAttribute("sessionItems");
+        Map<String, Integer> sessionItems = (HashMap<String, Integer>) session.getAttribute("sessionItems");
         if (sessionItems == null) {
-            sessionItems = new ArrayList<Map<String, String>>();
+            sessionItems = new HashMap<String, Integer>();
+            session.setAttribute("sessionItems", sessionItems);
         }
-        if (remove != null) {//Delete Item
-            for (Map<String, String> item : sessionItems) {
-                if (id.equals(item.get("id"))) {
-                    sessionItems.remove(item);
+        synchronized (sessionItems) {
+            int quant = Integer.parseInt(request.getParameter("quant"));
+            if (modify.equals("add")){ //Add Movie to The Cart First Time
+                sessionItems.put(movieId, sessionItems.getOrDefault(movieId, 0) + 1);
+            }else if (modify.equals("delete")){//Clicked Delete Button
+                sessionItems.remove(movieId);
+            }else if (modify.equals("update")){//Clicked + or - button
+                if (quant == 0){
+                    sessionItems.remove(movieId);
+                }else{
+                    sessionItems.put(movieId, quant);
                 }
             }
-        }else if (decrement.equals(operation)) { //Decrement Item
-            for (Map<String, String> item : sessionItems) {
-                if (id.equals(item.get("id"))) {
-                    sessionItems.remove(item);
-                    break;
-                }
-            }
-        }else{//Add Item to Cart
-            synchronized (sessionItems) {
-                sessionItems.add(Map.of("id", id, "name", title));
-            }
         }
-        session.setAttribute("sessionItems", sessionItems);
-
         request.getServletContext().log("getting" + sessionItems.size() + " items");
-        for (Map<String, String> item : sessionItems) {
+        for (Map.Entry<String, Integer> item : sessionItems.entrySet()) {
             JsonObject itemJson = new JsonObject();
-            itemJson.addProperty("id", item.get("id"));
-            itemJson.addProperty("name", item.get("name"));
+            itemJson.addProperty("movieId", item.getKey());
+            itemJson.addProperty("quant", item.getValue());
+            itemJson.addProperty("price", 15); //Price of each movie
             totalItems.add(itemJson);
         }
+
         jsonResponse.add("items", totalItems);
         out.write(jsonResponse.toString());
         out.close();
