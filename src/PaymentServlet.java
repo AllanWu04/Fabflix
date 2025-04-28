@@ -44,7 +44,6 @@ public class PaymentServlet extends HttpServlet {
         String lastName = request.getParameter("lastName");
         String expirationDate = request.getParameter("expiration");
         HttpSession session = request.getSession();
-        int customerId = Integer.parseInt(request.getParameter("customerId"));
         Map<String, Integer> cartItems = (HashMap<String, Integer>) session.getAttribute("sessionItems");
         JsonObject responseJsonObject = new JsonObject();
         try (Connection connection = dataSource.getConnection();
@@ -57,7 +56,7 @@ public class PaymentServlet extends HttpServlet {
             prepStatement.setString(4, expirationDate);
             ResultSet resultSet = prepStatement.executeQuery();
             boolean success = false; //Check if credit card exist
-            if (resultSet.next()) {//Crdit card valid, insert to sales
+            if (resultSet.next()) {//There is an entry in the table; valid credit card info
                 String sale_query = "INSERT INTO sales (customerId, movieId, saleDate) VALUES (?, ?, CURDATE());";
                 PreparedStatement insertSale = connection.prepareStatement(sale_query);
                 User currentUser = (User) session.getAttribute("user");
@@ -68,7 +67,7 @@ public class PaymentServlet extends HttpServlet {
                     insertSale.setString(1, movieId);
                 }
                 insertSale.executeUpdate();
-                session.setAttribute("sessionItems", new HashMap<String, Integer>());
+                session.setAttribute("sessionItems", new HashMap<String, Integer>()); //After successful payment, clear cart
                 success = true;
             }
             if (success){
