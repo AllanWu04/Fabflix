@@ -28,19 +28,39 @@ public class SingleMovieServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        response.setContentType("application/json"); // Response mime type
+        response.setContentType("application/json");
         String movieId = request.getParameter("id");
 
-        // Output stream to STDOUT
         PrintWriter out = response.getWriter();
 
-        // Get a connection from dataSource and let resource manager close the connection after usage.
         try (Connection connection = dataSource.getConnection()) {
 
-            // prepare query for a single movie and hyperlinking the stars in the movie
             String query = "SELECT m.title, m.year, m.director, r.rating, " +
-                    "GROUP_CONCAT(DISTINCT g.name SEPARATOR ', ') AS genres, " +
-                    "GROUP_CONCAT(DISTINCT CONCAT(s.id, '~~', s.name) SEPARATOR ',,') AS stars " +
+                    "(" +
+                    "SELECT GROUP_CONCAT(CONCAT(lim_g.id, '::', lim_g.`name`) ORDER BY lim_g.`name` ASC SEPARATOR ',,') " +
+                    "FROM ( " +
+                        "SELECT g.id, g.`name` " +
+                        "FROM genres g " +
+                        "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                        "WHERE gm.movieId = m.id " +
+                        ") AS lim_g " +
+                    ") as genres, " +
+
+                    "(" +
+                    "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) ORDER BY s.appearances DESC, s.name ASC SEPARATOR ',,') " +
+                    "FROM ( " +
+                        "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
+                        "FROM stars s " +
+                        "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                        "WHERE s.id IN ( " +
+                            "SELECT sm.starId " +
+                            "FROM stars_in_movies sm " +
+                            "WHERE sm.movieId = m.id " +
+                            ") " +
+                        "GROUP BY s.id, s.name " +
+                        "ORDER BY appearances DESC, s.`name` ASC " +
+                        ") AS s " +
+                    ") AS stars " +
 
                     "FROM movies m " +
 
@@ -51,7 +71,7 @@ public class SingleMovieServlet extends HttpServlet {
                     "LEFT JOIN stars s ON sm.starID = s.id " +
 
                     "WHERE m.id = ?" +
-                    "GROUP BY m.title, m.year, m.director, r.rating";
+                    "GROUP BY m.title, m.year, m.director, r.rating; ";
 
             try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
                 // parameter for WHERE clause

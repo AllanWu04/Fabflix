@@ -1,3 +1,4 @@
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -8,6 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -19,6 +21,155 @@ import java.sql.SQLException;
 
 @WebServlet(name = "MovieListServlet", urlPatterns = "/movie-list")
 public class MovieListServlet extends HttpServlet {
+
+    private static String getMoviesQuery(HttpSession session) {
+        String where = "";
+
+        if (session.getAttribute("prefix") != null && !((String)(session.getAttribute("prefix"))).isEmpty()) {
+            where += "m.title COLLATE utf8mb4_general_ci LIKE '" + session.getAttribute("prefix") + "%' ";
+        }
+
+        else {
+            if (session.getAttribute("title") != null && !((String)(session.getAttribute("title"))).isEmpty()) {
+                where += "m.title COLLATE utf8mb4_general_ci LIKE '%" + session.getAttribute("title") + "%' ";
+            }
+        }
+
+        if (session.getAttribute("year") != null && !((String)(session.getAttribute("year"))).isEmpty()) {
+            if(! where.isEmpty()) {
+                where += "AND ";
+            }
+            where += "m.year = " + session.getAttribute("year") + " ";
+        }
+
+        if (session.getAttribute("director")  != null && !((String)(session.getAttribute("director"))).isEmpty()) {
+            if(! where.isEmpty()) {
+                where += "AND ";
+            }
+            where += "m.director COLLATE utf8mb4_general_ci LIKE '%" + session.getAttribute("director") + "%' ";
+        }
+        if(session.getAttribute("star") != null && !((String)(session.getAttribute("star"))).isEmpty()) {
+            if(! where.isEmpty()) {
+                where += "AND ";
+            }
+            where += "m.id IN ( " +
+                    "SELECT sm.movieId " +
+                    "FROM stars_in_movies sm " +
+                    "INNER JOIN stars s ON sm.starId = s.id " +
+                    "WHERE s.name COLLATE utf8mb4_general_ci LIKE '%" + session.getAttribute("star") +"%') ";
+        }
+
+        if (!where.isEmpty()) {
+            where = "WHERE " + where;
+        }
+
+        if (session.getAttribute("prefix") != null && ((String) (session.getAttribute("prefix"))).compareTo("*") == 0) {
+            where = "WHERE m.title REGEXP '^[^a-zA-Z0-9]' ";
+        }
+
+        String orderInner = "ORDER BY ";
+        String orderOuter = "ORDER BY ";
+
+        String sortPriority = ((String) session.getAttribute("sortPriority"));
+        String ratingSort = ((String) session.getAttribute("ratingSort"));
+        String titleSort = ((String) session.getAttribute("titleSort"));
+
+        if (sortPriority.compareTo("title") == 0) {
+            orderInner += "m.title " + titleSort + ", r.rating " + ratingSort;
+            orderOuter += "m.title " + titleSort + ", m.rating " + ratingSort;
+        }
+
+        else {
+            orderInner += "r.rating " + ratingSort + ", m.title " + titleSort;
+            orderOuter += "m.rating " + ratingSort + ", m.title " + titleSort;
+        }
+
+        int numRows = (Integer)(session.getAttribute("numRows"));
+        int page = (Integer)(session.getAttribute("page"));
+
+        String limit = " LIMIT " + numRows;
+        String offset = " OFFSET " + ((page - 1) * numRows);
+
+        if (session.getAttribute("genre") != null && !((String)(session.getAttribute("genre"))).isEmpty()) {
+            return "SELECT m.id, m.title, m.`year`, m.director, rating, " +
+                    "(" +
+                    "SELECT GROUP_CONCAT(DISTINCT CONCAT(lim_g.id, '::', lim_g.`name`) ORDER BY lim_g.`name` ASC SEPARATOR ',,')   " +
+                    "FROM (" +
+                    "SELECT g.`name`, g.id " +
+                    "FROM genres g " +
+                    "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                    "WHERE gm.movieId = m.id " +
+                    "ORDER BY g.`name` ASC " +
+                    "LIMIT 3 " +
+                    ") AS lim_g " +
+                    ") as genres, " +
+                    "(" +
+                    "SELECT GROUP_CONCAT(DISTINCT CONCAT(s.id, '::', s.name) ORDER BY s.appearances DESC, s.`name` ASC SEPARATOR ',,') " +
+                    "FROM ( " +
+                    "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
+                    "FROM stars s " +
+                    "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                    "WHERE s.id IN ( " +
+                    "SELECT sm.starId " +
+                    "FROM stars_in_movies sm " +
+                    "WHERE sm.movieId = m.id " +
+                    ") " +
+                    "GROUP BY s.id, s.name " +
+                    "ORDER BY appearances DESC, s.`name` ASC " +
+                    "LIMIT 3 " +
+                    ") AS s " +
+                    ") AS stars " +
+                    "FROM ( " +
+                    "SELECT m.id, m.title, m.`year`, m.director, IFNULL(r.rating, 0) as rating " +
+                    "FROM movies m " +
+                    "INNER JOIN genres_in_movies gm ON m.id = gm.movieId " +
+                    "LEFT JOIN ratings r ON m.id = r.movieId " +
+                    "WHERE gm.genreId = " + session.getAttribute("genre") + " " +
+                    orderInner +
+                    limit + offset +
+                    ") AS m " +
+                    orderOuter + ";";
+        }
+
+        return "SELECT m.id, m.title, m.`year`, m.director, rating, " +
+                "(" +
+                "SELECT GROUP_CONCAT(CONCAT(lim_g.id, '::', lim_g.`name`) ORDER BY lim_g.`name` ASC SEPARATOR ',,') " +
+                "FROM (" +
+                "SELECT g.id, g.`name` " +
+                "FROM genres g " +
+                "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                "WHERE gm.movieId = m.id " +
+                "ORDER BY g.`name` ASC " +
+                "LIMIT 3 " +
+                ") AS lim_g " +
+                ") as genres, " +
+                "(" +
+                "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) ORDER BY s.appearances DESC, s.`name` ASC SEPARATOR ',,') " +
+                "FROM ( " +
+                "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
+                "FROM stars s " +
+                "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                "WHERE s.id IN ( " +
+                "SELECT sm.starId " +
+                "FROM stars_in_movies sm " +
+                "WHERE sm.movieId = m.id " +
+                ") " +
+                "GROUP BY s.id, s.name " +
+                "ORDER BY appearances DESC, s.`name` ASC " +
+                "LIMIT 3 " +
+                ") AS s " +
+                ") AS stars " +
+                "FROM ( " +
+                "SELECT m.id, m.title, m.year, m.director, IFNULL(r.rating, 0) as rating " +
+                "FROM movies m " +
+                "LEFT JOIN ratings r ON m.id = r.movieId " +
+                where +
+                orderInner +
+                limit + offset +
+                ") AS m " +
+                orderOuter + ";";
+    }
+
     private static final long serialVersionUID = 1L;
 
     // Create a dataSource which registered in web.
@@ -35,46 +186,116 @@ public class MovieListServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         response.setContentType("application/json"); // Response mime type
 
+        HttpSession session = request.getSession();
+        if (request.getParameter("genre") != null && !request.getParameter("genre").isEmpty()) {
+            session.setAttribute("genre", request.getParameter("genre"));
+
+            session.setAttribute("prefix", null);
+            session.setAttribute("title", null);
+            session.setAttribute("year", null);
+            session.setAttribute("director", null);
+            session.setAttribute("star", null);
+        }
+
+        else if (request.getParameter("prefix") != null && !request.getParameter("prefix").isEmpty()) {
+            session.setAttribute("prefix", request.getParameter("prefix"));
+
+            session.setAttribute("genre", null);
+            session.setAttribute("title", null);
+            session.setAttribute("year", null);
+            session.setAttribute("director", null);
+            session.setAttribute("star", null);
+        }
+
+        else {
+            boolean search = false;
+            if (request.getParameter("title") != null && !request.getParameter("title").isEmpty()) {
+                session.setAttribute("title", request.getParameter("title"));
+                search = true;
+            }
+
+            if (request.getParameter("year") != null && !request.getParameter("year").isEmpty()) {
+                session.setAttribute("year", request.getParameter("year"));
+                search = true;
+            }
+
+            if (request.getParameter("director") != null && !request.getParameter("director").isEmpty()) {
+                session.setAttribute("director", request.getParameter("director"));
+                search = true;
+            }
+
+            if (request.getParameter("star") != null && !request.getParameter("star").isEmpty()) {
+                session.setAttribute("star", request.getParameter("star"));
+                search = true;
+            }
+
+            if(search) {
+                session.setAttribute("genre", null);
+                session.setAttribute("prefix", null);
+            }
+        }
+
+        if (request.getParameter("ratingSort") != null && !request.getParameter("ratingSort").isEmpty()) {
+            session.setAttribute("ratingSort", request.getParameter("ratingSort"));
+        }
+        else if (session.getAttribute("ratingSort") == null || session.getAttribute("ratingSort").toString().isEmpty()) {
+            session.setAttribute("ratingSort", "DESC");
+        }
+
+        if (request.getParameter("titleSort") != null && !request.getParameter("titleSort").isEmpty()) {
+            session.setAttribute("titleSort", request.getParameter("titleSort"));
+        }
+        else if (session.getAttribute("titleSort") == null || session.getAttribute("titleSort").toString().isEmpty()) {
+            session.setAttribute("titleSort", "ASC");
+        }
+
+        if (request.getParameter("sortPriority") != null && !request.getParameter("sortPriority").isEmpty()) {
+            session.setAttribute("sortPriority", request.getParameter("sortPriority"));
+        }
+        else if (session.getAttribute("sortPriority") == null || session.getAttribute("sortPriority").toString().isEmpty()) {
+            session.setAttribute("sortPriority", "rating");
+        }
+
+        if (request.getParameter("page") != null && !request.getParameter("page").isEmpty()) {
+            try {
+                int page = Integer.parseInt(request.getParameter("page"));
+                session.setAttribute("page", page);
+            }
+
+            catch (NumberFormatException e) {
+                session.setAttribute("page", 1);
+            }
+
+        }
+        else if (session.getAttribute("page") == null || session.getAttribute("page").toString().isEmpty()) {
+            session.setAttribute("page", 1);
+        }
+
+        if (request.getParameter("numRows") != null && !request.getParameter("numRows").isEmpty()) {
+            try {
+                int numRows = Integer.parseInt(request.getParameter("numRows"));
+                session.setAttribute("numRows", numRows);
+            }
+
+            catch (NumberFormatException e) {
+                session.setAttribute("numRows", 10);
+            }
+        }
+        else if (session.getAttribute("numRows") == null || session.getAttribute("numRows").toString().isEmpty()) {
+            session.setAttribute("numRows", 10);
+        }
+
         // Output stream to STDOUT
         PrintWriter out = response.getWriter();
 
         // Get a connection from dataSource and let resource manager close the connection after usage.
         try (Connection connection = dataSource.getConnection();
-            Statement Statement = connection.createStatement()) {
-
-            // prepare query for top 20 movies and relating data as well as id data for hyperlink queries
-            String query =
-                    "SELECT m.id, m.title, m.`year`, m.director, r.rating, " +
-
-                        "(SELECT GROUP_CONCAT(lim_g.`name` SEPARATOR ', ') " +
-                        "FROM ( " +
-                            "SELECT g.`name` " +
-                            "FROM genres g " +
-                            "JOIN genres_in_movies gm ON g.id = gm.genreId " +
-                            "WHERE gm.movieId = m.id " +
-                            "LIMIT 3" +
-                            ") AS lim_g " +
-                        ") as genres, " +
-
-                        "(SELECT GROUP_CONCAT(CONCAT(lim_s.id, ':', lim_s.`name`) SEPARATOR ',,')" +
-                        "FROM (" +
-                            "SELECT s.id, s.`name` " +
-                            "FROM stars s " +
-                            "JOIN stars_in_movies sm ON s.id = sm.starId " +
-                            "WHERE sm.movieId = m.id " +
-                            "LIMIT 3" +
-                            ") AS lim_s " +
-                        ") as stars " +
-
-                    "FROM movies m " +
-                    "LEFT JOIN ratings r ON m.id = r.movieId "  +
-                    "ORDER BY r.rating DESC " +
-                    "LIMIT 20";
+             Statement Statement = connection.createStatement()) {
 
             JsonArray jsonArray = new JsonArray();
 
-            // perform the query
-            try (ResultSet resultSet = Statement.executeQuery(query)) {
+            // get query and perform the query
+            try (ResultSet resultSet = Statement.executeQuery(getMoviesQuery(session))) {
 
                 // Iterate through each row of resultSet
                 while (resultSet.next()) {
@@ -84,7 +305,7 @@ public class MovieListServlet extends HttpServlet {
                     String movieDirector = resultSet.getString("m.director");
                     String movieGenres = resultSet.getString("genres");
                     String movieStars = resultSet.getString("stars");
-                    String movieRating = resultSet.getString("r.rating");
+                    String movieRating = resultSet.getString("m.rating");
 
                     // Create a JsonObject based on the data we retrieve from resultSet
                     JsonObject jsonObject = new JsonObject();

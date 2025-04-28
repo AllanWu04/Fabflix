@@ -153,6 +153,9 @@ hs_err_pid*
 ## ignoring target file
 target/
 
+## moviedb script
+createtable.sql
+
 ### Maven ###
 pom.xml.tag
 pom.xml.releaseBackup

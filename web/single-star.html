@@ -29,6 +29,7 @@
         }
 
         #single_star_table th, #single_star_table td {
+            font-weight: bold;
             border: 2px solid #000000;
         }
 
@@ -43,7 +44,8 @@
     </style>
 
     <title>Fabflix</title>
-    <div id="MovieListButton"></div>
+    <div id="HomeButton"></div>
+    <div id="MovieListButton" class="btn btn-link">Movie List</div>
 </head>
 <body>
 
@@ -52,6 +54,8 @@
         <h1 id="starName_header"></h1>
     </div>
 </div>
+
+<div id="messageContainer" style="display: none; text-align: center;"></div>
 
 <!-- Id "single_star_table" is useful for jQuery to find the html element with id, class here is mapping to Bootstrap defined class CSS -->
 <div class="d-flex justify-content-center align-items-center m-5">
@@ -63,10 +67,11 @@
             <th style="text-decoration: underline;">Movie Title</th>
             <th style="text-decoration: underline;">Release Year</th>
             <th style="text-decoration: underline;">Director</th>
+            <th style="text-decoration: underline;">Add to Cart</th>
         </tr>
         </thead>
 
-        <!-- Table body is left empty here, will be populated with the data retrieved with index.js -->
+        <!-- Table body is left empty here, will be populated with the data retrieved with single-star.js -->
         <!-- Again, id "single_star_table_body" is useful for jQuery to find this html element -->
         <tbody id=single_star_table_body></tbody>
     </table>

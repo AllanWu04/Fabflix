@@ -38,17 +38,13 @@ public class SingleStarServlet extends HttpServlet {
         try (Connection connection = dataSource.getConnection()) {
 
             // prepare query for single star and hyperlinking movies the star is in
-            String query = "SELECT s.name, s.birthYear, "+
-                    "GROUP_CONCAT(DISTINCT CONCAT(m.id, '~~', m.title, '~~', m.year, '~~', m.director) SEPARATOR ',,') AS movies " +
-
+            String query = "SELECT s.name, s.birthYear, " +
+                    "(SELECT GROUP_CONCAT(DISTINCT CONCAT(m.id, '::', m.title, '::', m.year, '::', m.director) ORDER BY m.year DESC, m.title ASC SEPARATOR ',,') " +
+                    "FROM stars_in_movies sm, movies m " +
+                    "WHERE sm.movieId = m.id AND s.id = sm.starId " +
+                    ") AS movies " +
                     "FROM stars s " +
-
-                    "LEFT JOIN stars_in_movies sm ON s.id = sm.starId " +
-                    "LEFT JOIN movies m ON m.id = sm.movieId " +
-
-                    "WHERE s.id = ?" +
-                    "GROUP BY s.name, s.birthYear";
-
+                    "WHERE s.id = ?; ";
 
             try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
                 // parameter for WHERE clause

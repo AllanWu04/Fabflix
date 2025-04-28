@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+          integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>Fabflix-Login</title>
+    <style>
+        body {
+            background-color: #212121;
+            font-family: 'Lucida Console', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            font-weight: bold;
+            color: #162439;
+        }
+
+        #title-container {
+            background-color: #8094ac;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #login_form {
+            background-color: #8094ac;
+            border: #000000 2px solid;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+        }
+
+        .user_info, .password_info {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #000000;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+
+        button[type="submit"] {
+            background-color: #162439;
+            color: white;
+            padding: 10px 20px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #4c5c6a;
+        }
+
+        #login_error_message {
+            color: red;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div>
+    <div id="title-container">
+        <h1>Fabflix</h1>
+    </div>
+    <form id="login_form" method="POST">
+        <div class="user_info">
+            <input name="username" type="text" placeholder="Username/Email" required>
+        </div>
+        <div class="password_info">
+            <input name="password" type="password" placeholder="Password" required>
+        </div>
+        <div class="login_button">
+            <button type="submit">Login</button>
+        </div>
+        <div id="login_error_message"></div>
+    </form>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+<script src="./login.js"></script>
+
+</body>
+</html>
