@@ -16,27 +16,21 @@
 function handleMovieListResult(resultData) {
     console.log("handleMovieListResult: populating movie_list table from resultData");
 
-    // Back to home hyperlink
-    jQuery(document).ready(function() {
-        let link1 = jQuery('<a>', {
-            text: 'Home',
-            class: 'btn btn-link',
-            href: 'home.html'
-        });
-
-        jQuery("#HomeButton").append(link1);
-    });
-
     // Populate the movie_list table
-    // Find the empty table body by id "movie_list_table_body"
     let movie_listTableBodyElement = jQuery("#movie_list_table_body");
+    movie_listTableBodyElement.empty();
 
     // Iterate through resultData
     for (let i = 0; i < resultData.length; i++) {
         // Concatenate the html tags with resultData jsonObject
         let rowHTML = "";
         rowHTML += "<tr>";
-        rowHTML += `<th>${i + 1}</th>`;
+
+        let urlParams = new URLSearchParams(window.location.search);
+        let page = parseInt(urlParams.get("page"));
+        let numRows = parseInt(urlParams.get("numRows"));
+        rowHTML += `<th>${i + 1 + (page - 1) * numRows}</th>`;
+
         // get column data
         rowHTML += `<th><a href=single-movie.html?id=${resultData[i]['movieId']}>${resultData[i]['movieTitle']}</a></th>`;
         rowHTML += `<th>${resultData[i]['movieYear']}</th>`;
@@ -52,7 +46,7 @@ function handleMovieListResult(resultData) {
             // for each genre create hyperlink
             let genreLinks = genresArray.map(genre => {
                 let [genreId, genreName] = genre.trim().split('::'); // split each "id::name" pair
-                return `<a href=movie-list.html?genre=${genreId}>${genreName}</a>`;
+                return `<a href=movie-list.html?genre=${genreId}&prefix=$&title=&year=&director=&star=&page=1&numRows=10&ratingSort=DESC&titleSort=ASC&sortPriority=rating>${genreName}</a>`;
             });
 
             // Join the genreLinks with ", " separator and insert it into the table cell
@@ -89,7 +83,6 @@ function handleMovieListResult(resultData) {
             rowHTML += "<th>N/A</th>";
         }
         else {
-            console.log(resultData[i]['movieTitle']);
             rowHTML += `<th><button class="AddToCartButton" data-id="${resultData[i]['movieId']}" data-title="${resultData[i]['movieTitle']}">Add</button></th>`;
         }
 
@@ -103,6 +96,16 @@ function handleMovieListResult(resultData) {
         movie_listTableBodyElement.append("<tr><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th></tr>");
     }
 }
+// Back to home hyperlink
+jQuery(document).ready(function() {
+    let link1 = jQuery('<a>', {
+        text: 'Home',
+        class: 'btn btn-link',
+        href: 'home.html'
+    });
+
+    jQuery("#HomeButton").append(link1);
+});
 
 $(document).on('click', '.AddToCartButton', function() {
     let movieId = $(this).data('id');
@@ -141,66 +144,120 @@ function displayMessage(message, type) {
 }
 
 const urlParams = new URLSearchParams(window.location.search);
-let page = urlParams.get('page');
+let page = parseInt(urlParams.get('page'));
 if (page == null || page < 1) {page = 1}
 
-let numRows = urlParams.get('numRows');
-if (numRows == null || numRows < 1) {numRows = 10}
+let numRows = parseInt(urlParams.get('numRows'));
+if (numRows == null || numRows < 1) {numRows = 1}
+
+$("#pageNumber").val(page)
 
 jQuery.ajax({
     dataType: "json",
     method: "GET",
     url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
-    success: (resultData) => handleMovieListResult(resultData)
+    success: (resultData) => handleMovieListResult(resultData),
+});
+
+$("#sortPriority, #ratingSort, #titleSort").change(function () {
+    const urlParams = new URLSearchParams(window.location.search);
+
+    let currentRows = parseInt(urlParams.get('numRows'));
+    if (currentRows == null || (currentRows !== 10 && currentRows !== 25 && currentRows !== 50 && currentRows !== 100)) {currentRows = 10}
+
+    urlParams.set('page', 1);
+    urlParams.set('numRows', currentRows);
+    urlParams.set('ratingSort', $("#ratingSort").val())
+    urlParams.set('titleSort', $("#titleSort").val())
+    urlParams.set('sortPriority', $("#sortPriority").val())
+
+    window.location.search = urlParams.toString();
+
+
 });
 
 $("#prevPage").click(function () {
-    if (page > 1) {
-        page--;
-        $("#pageNumber").val(page);
+    const urlParams = new URLSearchParams(window.location.search);
 
-        jQuery.ajax({
-            dataType: "json",
-            method: "GET",
-            url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
-            success: (resultData) => handleMovieListResult(resultData)
-        });
+    let currentRows = parseInt(urlParams.get('numRows'));
+    if (currentRows == null || (currentRows !== 10 && currentRows !== 25 && currentRows !== 50 && currentRows !== 100)) {currentRows = 10}
+
+    let currentPage = parseInt(urlParams.get('page'));
+    if (currentPage == null || currentPage < 1) {
+        currentPage = 1;
     }
+    else if (currentPage > 1) {
+        currentPage--;
+    }
+
+    urlParams.set('page', currentPage);
+    urlParams.set('numRows', currentRows);
+    window.location.search = urlParams.toString();
 });
 
 $("#nextPage").click(function () {
-    page++;
-    $("#pageNumber").val(page);
+    const urlParams = new URLSearchParams(window.location.search);
 
-    jQuery.ajax({
-        dataType: "json",
-        method: "GET",
-        url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
-        success: (resultData) => handleMovieListResult(resultData)
-    });
+    let currentRows = parseInt(urlParams.get('numRows'));
+    if (currentRows == null || (currentRows !== 10 && currentRows !== 25 && currentRows !== 50 && currentRows !== 100)) {currentRows = 10}
+
+    let currentPage = parseInt(urlParams.get('page'));
+    if (currentPage == null || currentPage < 1) {
+        currentPage = 1
+    }
+    else {
+        currentPage++;
+    }
+
+    urlParams.set('page', currentPage);
+    urlParams.set('numRows', currentRows);
+    window.location.search = urlParams.toString();
 });
 
 $("#pageNumber").change(function () {
-    page = parseInt($(this).val());
-    if (page < 1) page = 1;
+    const urlParams = new URLSearchParams(window.location.search);
 
-    jQuery.ajax({
-        dataType: "json",
-        method: "GET",
-        url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
-        success: (resultData) => handleMovieListResult(resultData)
-    });
+    let currentRows = parseInt(urlParams.get('numRows'));
+    if (currentRows == null || (currentRows !== 10 && currentRows !== 25 && currentRows !== 50 && currentRows !== 100)) {currentRows = 10}
+
+    let currentPage = parseInt($(this).val());
+    if (isNaN(currentPage) || currentPage < 1) currentPage = 1;
+
+    urlParams.set('page', currentPage);
+    urlParams.set('numRows', currentRows);
+    window.location.search = urlParams.toString();
 });
 
-$(".result-size").click(function () {
-    numRows = parseInt($(this).data("size"));
-    page = 1;
-    $("#pageNumber").val(page);
+$("#numRows-select").change(function () {
+    const urlParams = new URLSearchParams(window.location.search);
 
-    jQuery.ajax({
-        dataType: "json",
-        method: "GET",
-        url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
-        success: (resultData) => handleMovieListResult(resultData)
-    });
+    let currentRows = parseInt($("#numRows-select").val());
+
+    urlParams.set('page', 1);
+    urlParams.set('numRows', currentRows);
+    window.location.search = urlParams.toString();
+});
+
+$(document).ready(function() {
+    const urlParams = new URLSearchParams(window.location.search);
+
+    let sortPriority = urlParams.get('sortPriority');
+    if (sortPriority !== null) {
+        $("#sortPriority").val(sortPriority);
+    }
+
+    let ratingSort = urlParams.get('ratingSort');
+    if (ratingSort !== null) {
+        $("#ratingSort").val(ratingSort);
+    }
+
+    let titleSort = urlParams.get('titleSort');
+    if (titleSort !== null) {
+        $("#titleSort").val(titleSort);
+    }
+
+    let numRows = urlParams.get('numRows');
+    if (numRows !== null) {
+        $("#numRows-select").val(numRows);
+    }
 });

@@ -28,14 +28,17 @@ function handleSingleMovieResult(resultData) {
     });
 
     // Back to movie list hyperlink
-    jQuery(document).ready(function () {
-        let link2 = jQuery('<a>', {
-            text: 'Back to Movie List',
-            class: 'btn btn-link',
-            href: 'movie-list.html'
+    jQuery(document).ready(function() {
+        $.ajax({
+            url: 'param',
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                $('#MovieListButton').on('click', function() {
+                    window.location.href = response.url;
+                });
+            }
         });
-
-        jQuery("#MovieListButton").append(link2);
     });
 
     let single_movieHeader = jQuery("#movieTitle_header");
@@ -66,7 +69,7 @@ function handleSingleMovieResult(resultData) {
         // for each genre create hyperlink
         let genreLinks = genresArray.map(genre => {
             let [genreId, genreName] = genre.trim().split('::'); // split each "id::name" pair
-            return `<a href=movie-list.html?genre=${genreId}>${genreName}</a>`;
+            return `<a href=movie-list.html?genre=${genreId}&prefix=&title=&year=&director=&star=&page=1&numRows=10&ratingSort=DESC&titleSort=ASC&sortPriority=rating>${genreName}</a>`;
         });
 
         // Join the genreLinks with ", " separator and insert it into the table cell

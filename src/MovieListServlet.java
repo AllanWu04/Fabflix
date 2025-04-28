@@ -84,8 +84,8 @@ public class MovieListServlet extends HttpServlet {
             orderOuter += "m.rating " + ratingSort + ", m.title " + titleSort;
         }
 
-        int numRows = Integer.parseInt((String)(session.getAttribute("numRows")));
-        int page = Integer.parseInt((String)(session.getAttribute("page")));
+        int numRows = (Integer)(session.getAttribute("numRows"));
+        int page = (Integer)(session.getAttribute("page"));
 
         String limit = " LIMIT " + numRows;
         String offset = " OFFSET " + ((page - 1) * numRows);
@@ -208,70 +208,81 @@ public class MovieListServlet extends HttpServlet {
         }
 
         else {
+            boolean search = false;
             if (request.getParameter("title") != null && !request.getParameter("title").isEmpty()) {
                 session.setAttribute("title", request.getParameter("title"));
+                search = true;
             }
 
             if (request.getParameter("year") != null && !request.getParameter("year").isEmpty()) {
                 session.setAttribute("year", request.getParameter("year"));
+                search = true;
             }
 
             if (request.getParameter("director") != null && !request.getParameter("director").isEmpty()) {
                 session.setAttribute("director", request.getParameter("director"));
+                search = true;
             }
 
             if (request.getParameter("star") != null && !request.getParameter("star").isEmpty()) {
                 session.setAttribute("star", request.getParameter("star"));
+                search = true;
             }
 
-            session.setAttribute("genre", null);
-            session.setAttribute("prefix", null);
-        }
-
-        if (session.getAttribute("ratingSort") == null || ((String)(session.getAttribute("ratingSort"))).isEmpty()) {
-            if(request.getParameter("ratingSort") == null || request.getParameter("ratingSort").isEmpty()) {
-                session.setAttribute("ratingSort", "DESC");
-            }
-            else {
-                session.setAttribute("ratingSort", request.getParameter("ratingSort"));
+            if(search) {
+                session.setAttribute("genre", null);
+                session.setAttribute("prefix", null);
             }
         }
 
-        if (session.getAttribute("titleSort") == null || ((String)(session.getAttribute("titleSort"))).isEmpty()) {
-            if (request.getParameter("titleSort") == null || request.getParameter("titleSort").isEmpty()) {
-                session.setAttribute("titleSort", "ASC");
-            }
-            else {
-                session.setAttribute("titleSort", request.getParameter("titleSort"));
-            }
+        if (request.getParameter("ratingSort") != null && !request.getParameter("ratingSort").isEmpty()) {
+            session.setAttribute("ratingSort", request.getParameter("ratingSort"));
+        }
+        else if (session.getAttribute("ratingSort") == null || session.getAttribute("ratingSort").toString().isEmpty()) {
+            session.setAttribute("ratingSort", "DESC");
         }
 
-        if (session.getAttribute("sortPriority") == null || ((String)(session.getAttribute("sortPriority"))).isEmpty()) {
-            if (request.getParameter("sortPriority") == null || request.getParameter("sortPriority").isEmpty()) {
-                session.setAttribute("sortPriority", "rating");
-            }
-
-            else {
-                session.setAttribute("sortPriority", request.getParameter("sortPriority"));
-            }
+        if (request.getParameter("titleSort") != null && !request.getParameter("titleSort").isEmpty()) {
+            session.setAttribute("titleSort", request.getParameter("titleSort"));
+        }
+        else if (session.getAttribute("titleSort") == null || session.getAttribute("titleSort").toString().isEmpty()) {
+            session.setAttribute("titleSort", "ASC");
         }
 
-        if (session.getAttribute("page") == null || ((String)(session.getAttribute("page"))).isEmpty()) {
-            if (request.getParameter("page") == null || request.getParameter("page").isEmpty()) {
+        if (request.getParameter("sortPriority") != null && !request.getParameter("sortPriority").isEmpty()) {
+            session.setAttribute("sortPriority", request.getParameter("sortPriority"));
+        }
+        else if (session.getAttribute("sortPriority") == null || session.getAttribute("sortPriority").toString().isEmpty()) {
+            session.setAttribute("sortPriority", "rating");
+        }
+
+        if (request.getParameter("page") != null && !request.getParameter("page").isEmpty()) {
+            try {
+                int page = Integer.parseInt(request.getParameter("page"));
+                session.setAttribute("page", page);
+            }
+
+            catch (NumberFormatException e) {
                 session.setAttribute("page", 1);
             }
-            else {
-                session.setAttribute("page", request.getParameter("page"));
-            }
+
+        }
+        else if (session.getAttribute("page") == null || session.getAttribute("page").toString().isEmpty()) {
+            session.setAttribute("page", 1);
         }
 
-        if (session.getAttribute("numRows") == null || ((String)(session.getAttribute("numRows"))).isEmpty()) {
-            if (request.getParameter("numRows") == null || request.getParameter("numRows").isEmpty()) {
+        if (request.getParameter("numRows") != null && !request.getParameter("numRows").isEmpty()) {
+            try {
+                int numRows = Integer.parseInt(request.getParameter("numRows"));
+                session.setAttribute("numRows", numRows);
+            }
+
+            catch (NumberFormatException e) {
                 session.setAttribute("numRows", 10);
             }
-            else {
-                session.setAttribute("numRows", request.getParameter("numRows"));
-            }
+        }
+        else if (session.getAttribute("numRows") == null || session.getAttribute("numRows").toString().isEmpty()) {
+            session.setAttribute("numRows", 10);
         }
 
         // Output stream to STDOUT

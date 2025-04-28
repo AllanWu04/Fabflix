@@ -18,24 +18,27 @@ function handleSingleStarResult(resultData) {
 
     // Back to home hyperlink
     jQuery(document).ready(function() {
-        let link1 = jQuery('<a>', {
+        let link = jQuery('<a>', {
             text: 'Home',
             class: 'btn btn-link',
             href: 'home.html'
         });
 
-        jQuery("#HomeButton").append(link1);
+        jQuery("#HomeButton").append(link);
     });
 
     // Back to movie list hyperlink
-    jQuery(document).ready(function () {
-        let link2 = jQuery('<a>', {
-            text: 'Back to Movie List',
-            class: 'btn btn-link',
-            href: 'movie-list.html'
+    jQuery(document).ready(function() {
+        $.ajax({
+            url: 'param',
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                $('#MovieListButton').on('click', function() {
+                    window.location.href = response.url;
+                });
+            }
         });
-
-        jQuery("#MovieListButton").append(link2);
     });
 
 
