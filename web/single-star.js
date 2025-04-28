@@ -68,7 +68,7 @@ function handleSingleStarResult(resultData) {
 
         // for each movie split into id and name and create hyperlink
         let movieLinks = moviesArray.map(movie => {
-            let [movieId, movieTitle, movieYear, movieDirector] = movie.trim().split('~~'); // split each "id:name" pair
+            let [movieId, movieTitle, movieYear, movieDirector] = movie.trim().split('::'); // split each "id:name" pair
             return `<tr><td><a href=single-movie.html?id=${movieId}>${movieTitle}</a></td><td>${movieYear}</td><td>${movieDirector}</td></tr>`;
         });
 

@@ -39,7 +39,7 @@ public class SingleStarServlet extends HttpServlet {
 
             // prepare query for single star and hyperlinking movies the star is in
             String query = "SELECT s.name, s.birthYear, "+
-                    "GROUP_CONCAT(DISTINCT CONCAT(m.id, '~~', m.title, '~~', m.year, '~~', m.director) SEPARATOR ',,') AS movies " +
+                    "GROUP_CONCAT(CONCAT(m.id, '::', m.title, '::', m.year, '::', m.director) SEPARATOR ',,') AS movies " +
 
                     "FROM stars s " +
 

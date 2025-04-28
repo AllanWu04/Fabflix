@@ -53,7 +53,26 @@ function handleSingleMovieResult(resultData) {
     // get column data
     rowHTML += `<th>${resultData['movieYear']}</th>`;
     rowHTML += `<th>${resultData['movieDirector']}</th>`;
-    rowHTML += `<th>${resultData['movieGenres']}</th>`;
+
+    // get genres
+    if(resultData['movieGenres'] == null) {
+        rowHTML += "<th>N/A</th>";
+    }
+
+    else {
+        // split the string into an array of genres
+        let genresArray = resultData['movieGenres'].split(',,');
+
+        // for each genre create hyperlink
+        let genreLinks = genresArray.map(genre => {
+            let [genreId, genreName] = genre.trim().split('::'); // split each "id::name" pair
+            return `<a href=movie-list.html?genre=${genreId}>${genreName}</a>`;
+        });
+
+        // Join the genreLinks with ", " separator and insert it into the table cell
+        let genreLinksString = genreLinks.join(', ');
+        rowHTML += `<th>${genreLinksString}</th>`;
+    }
 
     // get all stars
     if(resultData['movieStars'] == null) {
@@ -66,7 +85,7 @@ function handleSingleMovieResult(resultData) {
 
         // for each star split into id and name and create hyperlink
         let starLinks = starsArray.map(star => {
-            let [starId, starName] = star.trim().split('~~'); // split each "id:name" pair
+            let [starId, starName] = star.trim().split('::'); // split each "id:name" pair
             return `<a href=single-star.html?id=${starId}>${starName}</a>`;
         });
 
