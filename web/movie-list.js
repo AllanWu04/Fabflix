@@ -53,7 +53,8 @@ function handleMovieListResult(resultData) {
 
             // for each genre create hyperlink
             let genreLinks = genresArray.map(genre => {
-                return `<a href=movies.html?genre=${genre}>${genre}</a>`;
+                let [genreId, genreName] = genre.trim().split('::'); // split each "id::name" pair
+                return `<a href=movie-list.html?genre=${genreId}>${genreName}</a>`;
             });
 
             // Join the genreLinks with ", " separator and insert it into the table cell
@@ -97,14 +98,29 @@ function handleMovieListResult(resultData) {
     }
 }
 
-/**
- * Once this .js is loaded, following scripts will be executed by the browser
- */
+const urlParams = new URLSearchParams(window.location.search);
 
-// Makes the HTTP GET request and registers on success callback function handleStarResult
-jQuery.ajax({
-    dataType: "json", // Setting return data type
-    method: "GET", // Setting request method
-    url: "movie-list?genre=2", // Setting request url, which is mapped by MovieListServlet in MovieListServlet.java
-    success: (resultData) => handleMovieListResult(resultData) // Setting callback function to handle data returned successfully by the MovieListServlet
-});
+if (urlParams.has('genre')) {
+    jQuery.ajax({
+        dataType: "json",
+        method: "GET",
+        url: "movie-list?genre=" + urlParams.get('genre'),
+        success: (resultData) => handleMovieListResult(resultData)
+    });
+} else if (urlParams.has('prefix')) {
+    jQuery.ajax({
+        dataType: "json",
+        method: "GET",
+        url: "movie-list?prefix=" + urlParams.get('prefix'),
+        success: (resultData) => handleMovieListResult(resultData)
+    });
+}
+
+else {
+    jQuery.ajax({
+        dataType: "json",
+        method: "GET",
+        url: "movie-list?title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star'),
+        success: (resultData) => handleMovieListResult(resultData)
+    });
+}

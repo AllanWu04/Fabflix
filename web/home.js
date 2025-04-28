@@ -1,5 +1,3 @@
-let search_form = $("#search_form");
-
 function handleGenreResult(resultData) {
     let genreLinks = $("#genres"); // grab the div where you want to insert links
 
@@ -13,17 +11,8 @@ function submitSearchForm(formSubmitEvent) {
     console.log("Submitting search form");
     formSubmitEvent.preventDefault(); // Stop normal form submission
 
-    $.ajax({
-        url: "movie-list.html",    // send params to movie-list
-        method: "POST",
-        data: search_form.serialize(), // grabs all fields in the form
-        success: function(response) {
-            console.log("Successfully submitted search form");
-        },
-        error: function(xhr, status, error) {
-            console.error("Error submitting search form: ", error);
-        }
-    });
+    var queryString = $("#search_form").serialize();
+    window.location.href = "movie-list.html?" + queryString;
 }
 
 /**
