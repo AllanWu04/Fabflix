@@ -18,13 +18,13 @@ function handleSingleMovieResult(resultData) {
 
     // Back to home hyperlink
     jQuery(document).ready(function() {
-        let link1 = jQuery('<a>', {
+        let link = jQuery('<a>', {
             text: 'Home',
             class: 'btn btn-link',
             href: 'home.html'
         });
 
-        jQuery("#HomeButton").append(link1);
+        jQuery("#HomeButton").append(link);
     });
 
     // Back to movie list hyperlink
