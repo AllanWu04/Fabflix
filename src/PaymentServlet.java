@@ -64,8 +64,8 @@ public class PaymentServlet extends HttpServlet {
                 int userId = Integer.parseInt(currentUser.getUsername());
                 for (Map.Entry<String, Integer> item : cartItems.entrySet()) {
                     String movieId = item.getKey();
-                    insertSale.setString(1, movieId);
                     insertSale.setInt(2, userId);
+                    insertSale.setString(1, movieId);
                 }
                 insertSale.executeUpdate();
                 session.setAttribute("sessionItems", new HashMap<String, Integer>());
