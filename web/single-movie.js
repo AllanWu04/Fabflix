@@ -41,6 +41,17 @@ function handleSingleMovieResult(resultData) {
         });
     });
 
+    // Checkout hyperlink
+    jQuery(document).ready(function() {
+        let link = jQuery('<a>', {
+            text: 'Checkout',
+            class: 'btn btn-link',
+            href: 'checkout.html'
+        });
+
+        jQuery("#CheckoutButton").append(link);
+    });
+
     let single_movieHeader = jQuery("#movieTitle_header");
     single_movieHeader.text(resultData['movieTitle']);
 
@@ -126,7 +137,7 @@ $(document).on('click', '.AddToCartButton', function() {
 
     $.ajax({
         type: "POST",
-        url: "api/checkout",
+        url: "checkout",
         data: {
             movieId: movieId,
             modify: "add"

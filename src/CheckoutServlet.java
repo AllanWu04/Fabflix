@@ -12,11 +12,10 @@ import javax.naming.NamingException;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-@WebServlet(name = "CheckoutServlet", urlPatterns = "/api/checkout")
+@WebServlet(name = "CheckoutServlet", urlPatterns = "/checkout")
 public class CheckoutServlet extends HttpServlet {
     // Create a dataSource which registered in web.
     private DataSource dataSource;
@@ -44,6 +43,7 @@ public class CheckoutServlet extends HttpServlet {
         for (Map.Entry<String, Integer> item : sessionItems.entrySet()) {
             JsonObject itemJson = new JsonObject();
             itemJson.addProperty("movieId", item.getKey());
+            itemJson.addProperty("movieTitle", item.getKey());
             itemJson.addProperty("quant", item.getValue());
             itemJson.addProperty("price", 15); //Price of each movie
             totalItems.add(itemJson);
@@ -68,18 +68,24 @@ public class CheckoutServlet extends HttpServlet {
             session.setAttribute("sessionItems", sessionItems);
         }
         synchronized (sessionItems) {
-            int quant = Integer.parseInt(request.getParameter("quant"));
             if (modify.equals("add")){ //Add Movie to The Cart First Time
                 sessionItems.put(movieId, sessionItems.getOrDefault(movieId, 0) + 1);
+
             }else if (modify.equals("delete")){//Clicked Delete Button
                 sessionItems.remove(movieId);
+
             }else if (modify.equals("update")){//Clicked + or - button
+                int quant = Integer.parseInt(request.getParameter("quant"));
+
                 if (quant == 0){
                     sessionItems.remove(movieId);
+
                 }else{
                     sessionItems.put(movieId, quant);
+
                 }
             }
+            response.setStatus(200);
         }
         request.getServletContext().log("getting" + sessionItems.size() + " items");
         for (Map.Entry<String, Integer> item : sessionItems.entrySet()) {
