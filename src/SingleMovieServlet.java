@@ -37,30 +37,29 @@ public class SingleMovieServlet extends HttpServlet {
 
             String query = "SELECT m.title, m.year, m.director, r.rating, " +
                     "(" +
-                    "SELECT GROUP_CONCAT(CONCAT(lim_g.id, '::', lim_g.`name`) SEPARATOR ',,') " +
-                    "FROM (" +
-                    "SELECT g.id, g.`name` " +
-                    "FROM genres g " +
-                    "JOIN genres_in_movies gm ON g.id = gm.genreId " +
-                    "WHERE gm.movieId = m.id " +
-                    "ORDER BY g.`name` ASC " +
-                    ") AS lim_g " +
+                    "SELECT GROUP_CONCAT(CONCAT(lim_g.id, '::', lim_g.`name`) ORDER BY lim_g.`name` ASC SEPARATOR ',,') " +
+                    "FROM ( " +
+                        "SELECT g.id, g.`name` " +
+                        "FROM genres g " +
+                        "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                        "WHERE gm.movieId = m.id " +
+                        ") AS lim_g " +
                     ") as genres, " +
 
                     "(" +
-                    "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) SEPARATOR ',,') " +
+                    "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) ORDER BY s.appearances DESC, s.name ASC SEPARATOR ',,') " +
                     "FROM ( " +
-                    "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
-                    "FROM stars s " +
-                    "JOIN stars_in_movies sm ON s.id = sm.starId " +
-                    "WHERE s.id IN ( " +
-                    "SELECT sm.starId " +
-                    "FROM stars_in_movies sm " +
-                    "WHERE sm.movieId = m.id " +
-                    ") " +
-                    "GROUP BY s.id, s.name " +
-                    "ORDER BY appearances DESC, s.`name` ASC " +
-                    ") AS s " +
+                        "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
+                        "FROM stars s " +
+                        "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                        "WHERE s.id IN ( " +
+                            "SELECT sm.starId " +
+                            "FROM stars_in_movies sm " +
+                            "WHERE sm.movieId = m.id " +
+                            ") " +
+                        "GROUP BY s.id, s.name " +
+                        "ORDER BY appearances DESC, s.`name` ASC " +
+                        ") AS s " +
                     ") AS stars " +
 
                     "FROM movies m " +
@@ -72,7 +71,7 @@ public class SingleMovieServlet extends HttpServlet {
                     "LEFT JOIN stars s ON sm.starID = s.id " +
 
                     "WHERE m.id = ?" +
-                    "GROUP BY m.title, m.year, m.director, r.rating";
+                    "GROUP BY m.title, m.year, m.director, r.rating; ";
 
             try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
                 // parameter for WHERE clause

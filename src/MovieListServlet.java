@@ -130,7 +130,7 @@ public class MovieListServlet extends HttpServlet {
 
         return "SELECT m.id, m.title, m.`year`, m.director, rating, " +
                 "(" +
-                "SELECT GROUP_CONCAT(CONCAT(lim_g.id, '::', lim_g.`name`) SEPARATOR ',,') " +
+                "SELECT GROUP_CONCAT(CONCAT(lim_g.id, '::', lim_g.`name`) ORDER BY lim_g.`name` ASC SEPARATOR ',,') " +
                 "FROM (" +
                 "SELECT g.id, g.`name` " +
                 "FROM genres g " +
@@ -141,7 +141,7 @@ public class MovieListServlet extends HttpServlet {
                 ") AS lim_g " +
                 ") as genres, " +
                 "(" +
-                "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) SEPARATOR ',,') " +
+                "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) ORDER BY s.appearances DESC, s.`name` ASC SEPARATOR ',,') " +
                 "FROM ( " +
                 "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
                 "FROM stars s " +
