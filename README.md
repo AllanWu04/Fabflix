@@ -1,4 +1,5 @@
 P1----------------
+
 Link to demo video: https://youtu.be/1Zo6QBW62PU
 
 Contributions:
@@ -10,7 +11,8 @@ Kyle made the Git repository. Created the DB server and with the help of Allan d
 We both helped make the video and worked on frontend visuals.
 
 P2---------------
-Link to demo video:
+
+Link to demo video: https://youtu.be/D2KHPyMuWW4
 
 Contributions:
 
