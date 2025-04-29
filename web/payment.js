@@ -64,3 +64,12 @@ jQuery(document).ready(function() {
 
     jQuery("#CheckoutButton").append(link);
 });
+
+$.ajax({
+    url: 'payment',
+    type: 'GET',
+    dataType: 'json',
+    success: function(response) {
+        $('#totalCost').html("Total: $" + parseFloat(response.total).toFixed(2));
+    }
+});
