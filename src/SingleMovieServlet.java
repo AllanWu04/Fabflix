@@ -90,6 +90,7 @@ public class SingleMovieServlet extends HttpServlet {
                         // Create a JsonObject based on the data we retrieve from resultSet
                         JsonObject jsonObject = new JsonObject();
 
+                        jsonObject.addProperty("movieId", movieId);
                         jsonObject.addProperty("movieTitle", movieTitle);
                         jsonObject.addProperty("movieYear", movieYear);
                         jsonObject.addProperty("movieDirector", movieDirector);

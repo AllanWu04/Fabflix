@@ -27,6 +27,17 @@ function submitSearchForm(formSubmitEvent) {
     window.location.href = "movie-list.html?genre=&prefix=&" + queryString + "&page=1&numRows=10&ratingSort=DESC&titleSort=ASC&sortPriority=rating";
 }
 
+// Checkout hyperlink
+jQuery(document).ready(function() {
+    let link = jQuery('<a>', {
+        text: 'Checkout',
+        class: 'btn btn-link',
+        href: 'checkout.html'
+    });
+
+    jQuery("#CheckoutButton").append(link);
+});
+
 /**
  * Once this .js is loaded, following scripts will be executed by the browser
  */

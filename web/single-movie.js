@@ -140,10 +140,10 @@ $(document).on('click', '.AddToCartButton', function() {
         url: "checkout",
         data: {
             movieId: movieId,
-            modify: "add"
+            action: "add"
         },
         success: function() {
-            let successMessage = "\"" + movieTitle + "\" added to cart.";
+            let successMessage = "Successfully added \"" + movieTitle + "\" to cart.";
             displayMessage(successMessage, "success");
         },
         error: function() {

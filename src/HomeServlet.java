@@ -45,11 +45,11 @@ public class HomeServlet extends HttpServlet {
         session.setAttribute("year", null);
         session.setAttribute("director", null);
         session.setAttribute("star", null);
-        session.setAttribute("page", null);
-        session.setAttribute("numRows", null);
-        session.setAttribute("ratingSort", null);
-        session.setAttribute("titleSort", null);
-        session.setAttribute("sortPriority", null);
+        session.setAttribute("page", 1);
+        session.setAttribute("numRows", 10);
+        session.setAttribute("ratingSort", "DESC");
+        session.setAttribute("titleSort", "ASC");
+        session.setAttribute("sortPriority", "rating");
 
         // Output stream to STDOUT
         PrintWriter out = response.getWriter();
