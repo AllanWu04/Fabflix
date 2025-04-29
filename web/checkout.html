@@ -46,8 +46,8 @@
 <body>
 
 <nav class="navbar justify-content-center">
-    <div id="HomeButton"></div>
-    <div id="MovieListButton" class="btn btn-link">Movie List</div>
+    <div id="HomeButton" class="border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black;"></div>
+    <div id="MovieListButton" class="btn btn-link border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black;">Movie List</div>
 </nav>
 
 <div class="d-flex justify-content-center align-items-center m-5">
@@ -67,17 +67,13 @@
             <th style="text-decoration: underline;">Title</th>
             <th style="text-decoration: underline;">Price</th>
             <th style="text-decoration: underline;">Quantity</th>
-            <th style="text-decoration: underline;">Add</th>
-            <th style="text-decoration: underline;">Remove</th>
-            <th style="text-decoration: underline;">Remove All</th>
+            <th style="text-decoration: underline;">Edit</th>
+            <th style="text-decoration: underline;">Total</th>
         </tr>
         </thead>
         <tbody id="cart"></tbody>
     </table>
     <br>
-    <div class="p-3" style="background-color: #8094ac; border: #000000 2px solid;">
-        <p id="totalCost">Total: </p>
-    </div>
 
     <button id="purchase" style="background-color: #8094ac; margin-top: 20px;">Proceed to Payment</button>
 </div>

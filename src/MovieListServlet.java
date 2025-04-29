@@ -39,7 +39,12 @@ public class MovieListServlet extends HttpServlet {
             if(! where.isEmpty()) {
                 where += "AND ";
             }
-            where += "m.year = " + session.getAttribute("year") + " ";
+
+            if(((String)(session.getAttribute("year"))).matches("\\d+"))
+                where += "m.year = " + session.getAttribute("year") + " ";
+            else {
+                where += "m.year = -1 ";
+            }
         }
 
         if (session.getAttribute("director")  != null && !((String)(session.getAttribute("director"))).isEmpty()) {
