@@ -93,7 +93,7 @@ function handleMovieListResult(resultData) {
     }
 
     if (resultData.length === 0) {
-        movie_listTableBodyElement.append("<tr><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th></tr>");
+        movie_listTableBodyElement.append("<tr><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th><th>N/A</th></tr>");
     }
 }
 // Back to home hyperlink
@@ -107,19 +107,30 @@ jQuery(document).ready(function() {
     jQuery("#HomeButton").append(link1);
 });
 
+// Checkout hyperlink
+jQuery(document).ready(function() {
+    let link = jQuery('<a>', {
+        text: 'Checkout',
+        class: 'btn btn-link',
+        href: 'checkout.html'
+    });
+
+    jQuery("#CheckoutButton").append(link);
+});
+
 $(document).on('click', '.AddToCartButton', function() {
     let movieId = $(this).data('id');
     let movieTitle = $(this).data('title');
 
     $.ajax({
         type: "POST",
-        url: "api/checkout",
+        url: "checkout",
         data: {
             movieId: movieId,
-            modify: "add"
+            action: "add"
         },
         success: function() {
-            let successMessage = "\"" + movieTitle + "\" added to cart.";
+            let successMessage = "Successfully added \"" + movieTitle + "\" to cart.";
             displayMessage(successMessage, "success");
         },
         error: function() {

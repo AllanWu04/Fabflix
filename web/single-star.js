@@ -41,6 +41,16 @@ function handleSingleStarResult(resultData) {
         });
     });
 
+    // Checkout hyperlink
+    jQuery(document).ready(function() {
+        let link = jQuery('<a>', {
+            text: 'Checkout',
+            class: 'btn btn-link',
+            href: 'checkout.html'
+        });
+
+        jQuery("#CheckoutButton").append(link);
+    });
 
     let starNameHeader = jQuery("#starName_header");
     if(resultData['starBirthYear'] == null) {
@@ -50,7 +60,7 @@ function handleSingleStarResult(resultData) {
         starNameHeader.text(resultData['starName'] + " (" + resultData['starBirthYear'] + ")");
     }
 
-    // Populate the movie_list table
+    // Populate the star table
     // Find the empty table body by id "movie_list_table_body"
 
     let single_starTableBody = jQuery("#single_star_table_body");
@@ -85,19 +95,20 @@ function handleSingleStarResult(resultData) {
     single_starTableBody.append(rowHTML);
 }
 
+
 $(document).on('click', '.AddToCartButton', function() {
     let movieId = $(this).data('id');
     let movieTitle = $(this).data('title');
 
     $.ajax({
         type: "POST",
-        url: "api/checkout",
+        url: "checkout",
         data: {
             movieId: movieId,
-            modify: "add"
+            action: "add"
         },
         success: function() {
-            let successMessage = "\"" + movieTitle + "\" added to cart.";
+            let successMessage = "Successfully added \"" + movieTitle + "\" to cart.";
             displayMessage(successMessage, "success");
         },
         error: function() {

@@ -18,13 +18,13 @@ function handleSingleMovieResult(resultData) {
 
     // Back to home hyperlink
     jQuery(document).ready(function() {
-        let link1 = jQuery('<a>', {
+        let link = jQuery('<a>', {
             text: 'Home',
             class: 'btn btn-link',
             href: 'home.html'
         });
 
-        jQuery("#HomeButton").append(link1);
+        jQuery("#HomeButton").append(link);
     });
 
     // Back to movie list hyperlink
@@ -39,6 +39,17 @@ function handleSingleMovieResult(resultData) {
                 });
             }
         });
+    });
+
+    // Checkout hyperlink
+    jQuery(document).ready(function() {
+        let link = jQuery('<a>', {
+            text: 'Checkout',
+            class: 'btn btn-link',
+            href: 'checkout.html'
+        });
+
+        jQuery("#CheckoutButton").append(link);
     });
 
     let single_movieHeader = jQuery("#movieTitle_header");
@@ -126,13 +137,13 @@ $(document).on('click', '.AddToCartButton', function() {
 
     $.ajax({
         type: "POST",
-        url: "api/checkout",
+        url: "checkout",
         data: {
             movieId: movieId,
-            modify: "add"
+            action: "add"
         },
         success: function() {
-            let successMessage = "\"" + movieTitle + "\" added to cart.";
+            let successMessage = "Successfully added \"" + movieTitle + "\" to cart.";
             displayMessage(successMessage, "success");
         },
         error: function() {

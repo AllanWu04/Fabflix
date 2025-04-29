@@ -38,9 +38,14 @@ public class ParamServlet extends HttpServlet {
             url += session.getAttribute("year").toString();
         }
 
-        url += "&start=";
-        if (session.getAttribute("start") != null && ! session.getAttribute("start").toString().isEmpty()) {
-            url += session.getAttribute("start").toString();
+        url += "&director=";
+        if (session.getAttribute("director") != null && ! session.getAttribute("director").toString().isEmpty()) {
+            url += session.getAttribute("director").toString();
+        }
+
+        url += "&star=";
+        if (session.getAttribute("star") != null && ! session.getAttribute("star").toString().isEmpty()) {
+            url += session.getAttribute("star").toString();
         }
 
         url += "&ratingSort=";
@@ -68,7 +73,7 @@ public class ParamServlet extends HttpServlet {
         }
 
         url += "&page=";
-        if (session.getAttribute("page") != null) {
+        if (session.getAttribute("page") != null ) {
             url += (Integer) session.getAttribute("page");
         }
 
