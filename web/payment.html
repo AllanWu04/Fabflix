@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fabflix</title>
+    <style>
+        body {
+            font-family: 'Lucida Console', monospace;
+            background-color: #212121;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-weight: bold;
+            color: #162439;
+        }
+
+        form {
+            display: inline-block;
+            background-color: #8094ac;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        form div {
+            margin: 10px 0;
+        }
+
+        form input {
+            padding: 10px;
+            width: auto;
+            border: none;
+            border-radius: 4px;
+            background-color: #f0f0f0;
+            color: #212121;
+        }
+
+        #totalCost {
+            font-weight: bold;
+            font-size: 18px;
+            color: #ffffff;
+            background-color: #8094ac;
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+
+        #invalid_info {
+            color: #ff4d4d;
+            margin-bottom: 10px;
+        }
+
+        button[type="submit"] {
+            background-color: #5e6e7e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 4px;
+            align-self: center;
+        }
+
+    </style>
+</head>
+
+<body>
+<nav class="navbar" style="display: flex; justify-content: center; align-items: center;">
+    <div id="HomeButton" class="border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black; width: 100px; height: 40px; display: flex; justify-content: center; align-items: center; text-align: center;"></div>
+    <div id="MovieListButton" class="btn btn-link" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black; width: 100px; height: 40px; display: flex; justify-content: center; align-items: center; text-align: center;">Movie List</div>
+    <div id="CheckoutButton" class="border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black; width: 100px; height: 40px; display: flex; justify-content: center; align-items: center; text-align: center;"></div>
+</nav>
+
+
+<div class="d-flex justify-content-center align-items-center m-5">
+    <div class="p-3" style="background-color: #8094ac; border: #000000 2px solid;">
+        <h1>Payment Information</h1>
+    </div>
+</div>
+
+<div id="content" style="display: flex; flex-direction: column; align-items: center;">
+    <div id="invalid_info"></div>
+
+    <form id="payment_info" method="POST">
+        <div>
+            <input name="CardNumber" type="text" placeholder="Card Number" required>
+        </div>
+        <div>
+            <input name="FirstName" type="text" placeholder="First Name" required>
+        </div>
+        <div>
+            <input name="LastName" type="text" placeholder="Last Name" required>
+        </div>
+        <div>
+            <input name="Date" type="date" placeholder="mm/dd/yyyy" required>
+        </div>
+        <div>
+            <p id="totalCost">Total Price: </p>
+        </div>
+        <div>
+            <button type="submit">Place Order</button>
+        </div>
+    </form>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+<script src="payment.js"></script>
+</body>
+</html>
+

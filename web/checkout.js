@@ -137,6 +137,17 @@ jQuery(document).ready(function() {
     jQuery("#HomeButton").append(link);
 });
 
+// Back to home hyperlink
+jQuery(document).ready(function() {
+    let link = jQuery('<a>', {
+        text: 'Checkout',
+        class: 'btn btn-link',
+        href: 'checkout.html'
+    });
+
+    jQuery("#CheckoutButton").append(link);
+});
+
 // Back to movie list hyperlink
 jQuery(document).ready(function() {
     $.ajax({
