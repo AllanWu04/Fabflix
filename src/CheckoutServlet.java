@@ -144,8 +144,8 @@ public class CheckoutServlet extends HttpServlet {
 
                 String query = "SELECT m.id, m.title " + // , m.price " +
                         "FROM movies m " +
-                        "WHERE m.id IN " + movies +
-                        "ORDER BY title; ";
+                        "WHERE m.id IN " + movies + " " +
+                        "ORDER BY m.title; ";
 
                 // get query and perform the query
                 try (ResultSet resultSet = Statement.executeQuery(query)) {
