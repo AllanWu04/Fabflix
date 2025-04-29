@@ -57,18 +57,18 @@ public class PaymentServlet extends HttpServlet {
             ResultSet resultSet = prepStatement.executeQuery();
             boolean success = false; //Check if credit card exist
             if (resultSet.next()) {//There is an entry in the table; valid credit card info
+                success = true;
                 String sale_query = "INSERT INTO sales (customerId, movieId, saleDate) VALUES (?, ?, CURDATE());";
                 PreparedStatement insertSale = connection.prepareStatement(sale_query);
                 User currentUser = (User) session.getAttribute("user");
                 int userId = Integer.parseInt(currentUser.getUsername());
                 for (Map.Entry<String, Integer> item : cartItems.entrySet()) {
                     String movieId = item.getKey();
-                    insertSale.setInt(2, userId);
-                    insertSale.setString(1, movieId);
+                    insertSale.setInt(1, userId);
+                    insertSale.setString(2, movieId);
                 }
                 insertSale.executeUpdate();
                 session.setAttribute("sessionItems", new HashMap<String, Integer>()); //After successful payment, clear cart
-                success = true;
             }
             if (success){
                 responseJsonObject.addProperty("status", "success");
