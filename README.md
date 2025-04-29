@@ -1,3 +1,4 @@
+P1----------------
 Link to demo video: https://youtu.be/1Zo6QBW62PU
 
 Contributions:
@@ -7,6 +8,17 @@ Allan did all of the setup except the Git repository. This includes creating the
 Kyle made the Git repository. Created the DB server and with the help of Allan downloaded the IDE and Tomcat. Created the main project structure, including the Tomcat integration, XML files, etc. Worked on MovieListServlet.java, index.html, movie-list.js, SingleMovieServlet.java, single-movie.html, and single-movie.js.
 
 We both helped make the video and worked on frontend visuals.
+
+P2---------------
+Link to demo video:
+
+Contributions:
+
+Allan completed the login, login filter, main page UI, confirmation, shopping cart, and payment.
+
+Kyle completed the extended project 1, pagination, sorting, jumping, session storage. Kyle fixed bugs in shopping cart and payment.
+
+Both Allan and Kyle helped to connect the different pieces.
 
 Using LIKE in MySQL:
 
