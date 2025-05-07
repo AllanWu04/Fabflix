@@ -12,13 +12,12 @@ import jakarta.servlet.http.HttpSession;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.Statement;
-import java.sql.ResultSet;
+import java.sql.*;
 
-import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @WebServlet(name = "ConfirmationServlet", urlPatterns = "/api/confirmation")
@@ -36,8 +35,8 @@ public class ConfirmationServlet extends HttpServlet {
         response.setContentType("application/json"); // Response mime type
         HttpSession session = request.getSession();
 
-        Map<String, Integer> cartItems = (HashMap<String, Integer>) (session.getAttribute("cartItems"));
-        Map<String, Double> itemPrices = (HashMap<String, Double>) (session.getAttribute("itemPrices"));
+        Map<String, Integer> cartItems = (HashMap<String, Integer>) (session.getAttribute("cartItems")); //Id and Amount
+        Map<String, Double> itemPrices = (HashMap<String, Double>) (session.getAttribute("itemPrices")); //Id and Price
 
         PrintWriter out = response.getWriter();
 
@@ -47,21 +46,23 @@ public class ConfirmationServlet extends HttpServlet {
             result.addProperty("status", "No cart items error");
             result.addProperty("message", "No cart items found");
         }else{
+            ArrayList<String> movieids = new ArrayList<>(cartItems.keySet());
+            StringBuilder query = new StringBuilder("SELECT m.id, m.title FROM movies m WHERE m.id IN (");
+            for (int i = 0; i < movieids.size(); i++) {
+                query.append("?");
+                if (i < movieids.size() - 1) {
+                    query.append(",");
+                }
+            }
+            query.append(") ORDER BY m.title;");
             try (Connection connection = dataSource.getConnection();
-                 Statement Statement = connection.createStatement()) {
-
-                String movies = cartItems.keySet().stream()
-                        .map(id -> "'" + id + "'")
-                        .collect(Collectors.joining(",", "(", ")"));
-                System.out.println("movies: " + movies);
-                String query = "SELECT m.id, m.title " + // , m.price " +
-                        "FROM movies m " +
-                        "WHERE m.id IN " + movies + " " +
-                        "ORDER BY m.title; ";
-
+                PreparedStatement statement = connection.prepareStatement(query.toString())) {
                 // get query and perform the query
-                try (ResultSet resultSet = Statement.executeQuery(query)) {
+                for (int i = 0; i < cartItems.size(); i++) {
+                    statement.setString(i + 1, movieids.get(i));
+                }
 
+                try (ResultSet resultSet = statement.executeQuery()) {
                     JsonArray jsonArray = new JsonArray();
 
                     while (resultSet.next()) {
