@@ -13,11 +13,9 @@ import jakarta.servlet.http.HttpSession;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.Statement;
-import java.sql.ResultSet;
+import java.sql.*;
 
-import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -119,10 +117,21 @@ public class CheckoutServlet extends HttpServlet {
         PrintWriter out = response.getWriter();
 
         synchronized (cartItems) { synchronized (itemPrices) {
+            ArrayList<String> movieids = new ArrayList<>(cartItems.keySet());
+            StringBuilder query = new StringBuilder("SELECT m.id, m.title FROM movies m WHERE m.id IN (");
+            for (int i = 0; i < movieids.size(); i++) {
+                query.append("?");
+                if (i < movieids.size() - 1) {
+                    query.append(",");
+                }
+            }
+            query.append(") ORDER BY m.title;");
 
             try (Connection connection = dataSource.getConnection();
-                 Statement Statement = connection.createStatement()) {
-
+                 PreparedStatement statement = connection.prepareStatement(query.toString())) {
+                for (int i = 0; i < movieids.size(); i++) {
+                    statement.setString(i + 1, movieids.get(i));
+                }
                 if(cartItems.isEmpty()) {
                     JsonArray jsonArray = new JsonArray();
 
@@ -138,17 +147,8 @@ public class CheckoutServlet extends HttpServlet {
                     return;
                 }
 
-                String movies = cartItems.keySet().stream()
-                        .map(id -> "'" + id + "'")
-                        .collect(Collectors.joining(",", "(", ")"));
-
-                String query = "SELECT m.id, m.title " + // , m.price " +
-                        "FROM movies m " +
-                        "WHERE m.id IN " + movies + " " +
-                        "ORDER BY m.title; ";
-
                 // get query and perform the query
-                try (ResultSet resultSet = Statement.executeQuery(query)) {
+                try (ResultSet resultSet = statement.executeQuery()) {
 
                     JsonArray jsonArray = new JsonArray();
 

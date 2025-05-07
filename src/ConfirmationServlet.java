@@ -58,7 +58,7 @@ public class ConfirmationServlet extends HttpServlet {
             try (Connection connection = dataSource.getConnection();
                 PreparedStatement statement = connection.prepareStatement(query.toString())) {
                 // get query and perform the query
-                for (int i = 0; i < cartItems.size(); i++) {
+                for (int i = 0; i < movieids.size(); i++) {
                     statement.setString(i + 1, movieids.get(i));
                 }
 
