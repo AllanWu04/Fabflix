@@ -1,5 +1,5 @@
 import com.google.gson.JsonObject;
-
+import org.jasypt.util.password.StrongPasswordEncryptor;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import jakarta.servlet.ServletConfig;
@@ -58,7 +58,7 @@ public class LoginServlet extends HttpServlet {
                 customerId = resultSet.getString("id");
                 String customerName = resultSet.getString("email");
                 String customerPassword = resultSet.getString("password");
-                success = (customerPassword.equals(password) && customerName.equals(username));
+                success = new StrongPasswordEncryptor().checkPassword(password, customerPassword) && username.equals(customerName);
             }
             if (success) {
                 request.getSession().setAttribute("user", new User(customerId));
