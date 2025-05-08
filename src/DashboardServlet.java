@@ -55,20 +55,19 @@ public class DashboardServlet extends HttpServlet {
             boolean success = false; //Check if passwords are the same
             String customerId = "";
             if (resultSet.next()) {
-                customerId = resultSet.getString("id");
                 String customerName = resultSet.getString("email");
                 String customerPassword = resultSet.getString("password");
                 success = new StrongPasswordEncryptor().checkPassword(password, customerPassword) && username.equals(customerName);
             }
             if (success) {
-                request.getSession().setAttribute("user", new User(customerId));
-
+                request.getSession().setAttribute("user", new Employee(customerId));
+                /*
                 request.getSession().setAttribute("page", 1);
                 request.getSession().setAttribute("numRows", 20);
                 request.getSession().setAttribute("titleSort", "ASC");
                 request.getSession().setAttribute("ratingSort", "DESC");
                 request.getSession().setAttribute("sortPriority", "rating");
-
+                */
                 responseJsonObject.addProperty("status", "success");
                 responseJsonObject.addProperty("message", "success");
             }else{

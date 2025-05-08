@@ -14,7 +14,7 @@ function handleLoginResult(resultDataString) {
 
     // If login succeeds, it will redirect the user to home.html
     if (resultDataJson["status"] === "success") {
-        window.location.replace("employee.html");
+        window.location.replace("employee-home.html");
     } else {
         // If login fails, the web page will display
         // error messages on <div> with id "login_error_message"
@@ -38,7 +38,7 @@ function submitLoginForm(formSubmitEvent) {
     formSubmitEvent.preventDefault();
 
     $.ajax(
-        "api/dash", {
+        "api/dashboard", {
             method: "POST",
             data: login_form.serialize(),
             success: handleLoginResult
