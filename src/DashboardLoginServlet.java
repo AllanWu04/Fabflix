@@ -13,7 +13,7 @@ import java.io.PrintWriter;
 import java.sql.*;
 
 @WebServlet(name = "DashboardServlet", urlPatterns = "/api/dashboard")
-public class DashboardServlet extends HttpServlet {
+public class DashboardLoginServlet extends HttpServlet {
     /**
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
@@ -60,7 +60,7 @@ public class DashboardServlet extends HttpServlet {
                 success = new StrongPasswordEncryptor().checkPassword(password, customerPassword) && username.equals(customerName);
             }
             if (success) {
-                request.getSession().setAttribute("user", new Employee(customerId));
+                request.getSession().setAttribute("employee", new Employee(customerId));
                 /*
                 request.getSession().setAttribute("page", 1);
                 request.getSession().setAttribute("numRows", 20);

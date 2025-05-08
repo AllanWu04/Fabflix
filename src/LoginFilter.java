@@ -28,13 +28,24 @@ public class LoginFilter implements Filter {
             chain.doFilter(request, response);
             return;
         }
-
+        //If the link we are trying to go to contains employee in url
+        if (httpRequest.getRequestURI().contains("employee")) {
+            if (httpRequest.getSession().getAttribute("employee") == null) {
+                httpResponse.sendRedirect("_dashboard.html");
+                return;
+            }else{
+                chain.doFilter(request, response);
+                return;
+            }
+        }
         // Redirect to login page if the "user" attribute doesn't exist in session
         if (httpRequest.getSession().getAttribute("user") == null) {
             httpResponse.sendRedirect("login.html");
-        } else {
+        }else{
             chain.doFilter(request, response);
         }
+        // Redirect to employee login page if the "employee" attribute doesn't exist in session
+
     }
 
     private boolean isUrlAllowedWithoutLogin(String requestURI) {
