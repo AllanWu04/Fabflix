@@ -48,14 +48,14 @@ public class MetaDataServlet extends HttpServlet {
                 while (resultSet.next()) {
                     JsonObject tableObj = new JsonObject();
                     String tableName = resultSet.getString("TABLE_NAME");
+                    tableObj.addProperty("table", tableName);
                     System.out.println("This is the current table: " + tableName + "\n");
                     // Create a JsonObject based on the data we retrieve from resultSet
                     JsonArray columnsArray = new JsonArray();
-                    ResultSet columns = metaData.getColumns(null, null, tableName, "%");
+                    ResultSet columns = metaData.getColumns(null, null, tableName, null);
                     while (columns.next()) { //Get column data from table
                         String columnName = columns.getString("COLUMN_NAME");
                         String columnType = columns.getString("TYPE_NAME");
-
                         JsonObject columnObj = new JsonObject();
                         columnObj.addProperty("name", columnName);
                         columnObj.addProperty("type", columnType);
