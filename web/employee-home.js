@@ -5,7 +5,7 @@ function handleMetaData(resultData){
     for (let i = 0; i < resultData.length; i++){
         let tableName = resultData[i]["table"];
         let columns = resultData[i]["columns"];
-
+        //Table heading
         let tableHtml = `
             <div class="container mb-4">
                 <table class="table table-striped table-bordered table-dark">
@@ -23,13 +23,13 @@ function handleMetaData(resultData){
                     <tbody>`;
 
         for (let j = 0; j < columns.length; j++) {
-            if (j % 2 === 1) {
+            if (j % 2 === 1) {//Odd rows
                 tableHtml += `
                     <tr style="color:#000000; background-color: #8fb2d1;">
                         <td>${columns[j]["name"]}</td>
                         <td>${columns[j]["type"]}</td>
                     </tr>`;
-            }else{
+            }else{//Even rows
                 tableHtml += `
                     <tr style="color:#000000; background-color: #9aacc3;">
                         <td>${columns[j]["name"]}</td>

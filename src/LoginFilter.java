@@ -33,14 +33,19 @@ public class LoginFilter implements Filter {
             if (httpRequest.getSession().getAttribute("employee") == null) {
                 httpResponse.sendRedirect("_dashboard.html");
                 return;
-            }else{
+            }
+            else{
                 chain.doFilter(request, response);
                 return;
             }
         }
         // Redirect to login page if the "user" attribute doesn't exist in session
         if (httpRequest.getSession().getAttribute("user") == null) {
-            httpResponse.sendRedirect("login.html");
+            if (httpRequest.getSession().getAttribute("employee") != null) { //Occurs when u login to employee without going to user first or u login to employee then go to user
+                chain.doFilter(request, response);
+            }else{
+                httpResponse.sendRedirect("login.html");
+            }
         }else{
             chain.doFilter(request, response);
         }
