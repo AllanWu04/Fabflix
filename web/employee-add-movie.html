@@ -2,9 +2,108 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+          integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>Add Movie Star</title>
+    <style>
+        body {
+            background-color: #212121;
+            font-family: 'Lucida Console', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            font-weight: bold;
+            color: #162439;
+        }
+
+        #title-container {
+            background-color: #8094ac;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #add_movie {
+            background-color: #8094ac;
+            border: #000000 2px solid;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #000000;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+
+        button[type="submit"] {
+            background-color: #162439;
+            color: white;
+            padding: 10px 20px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #4c5c6a;
+        }
+
+        #movie_error_message {
+            color: red;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-
+<div>
+    <div id="title-container">
+        <h1>Add Movie</h1>
+    </div>
+    <form id="add_movie" method="POST">
+        <div class="movieName">
+            <input name="movieName" type="text" placeholder="Movie Title" required>
+        </div>
+        <div class="year">
+            <input name="year" type="text" placeholder="Year" required>
+        </div>
+        <div class="director">
+            <input name="director" type="text" placeholder="Director" required>
+        </div>
+        <div class="starName">
+            <input name="starName" type="text" placeholder="Star Name" required>
+        </div>
+        <div class="birthYear">
+            <input name="birthyear" type="text" placeholder="Birth Year">
+        </div>
+        <div class="genre">
+            <input name="genre" type="text" placeholder="Genre Type" required>
+        </div>
+        <div class="add_to_db">
+            <button type="submit">Add to Database</button>
+        </div>
+        <div id="movie_error_message"></div>
+    </form>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+<script src="employee-add-movie.js"></script>
 </body>
 </html>
