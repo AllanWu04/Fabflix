@@ -155,6 +155,12 @@ target/
 
 ## moviedb script
 createtable.sql
+movie-data.sql
+
+##xml data
+actors63.xml
+casts124.xml
+mains243.xml
 
 ### Maven ###
 pom.xml.tag
