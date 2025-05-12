@@ -62,3 +62,30 @@ function submitStarForm(formSubmitEvent) {
 
 // Bind the submit action of the form to a handler function
 add_star.submit(submitStarForm);
+
+jQuery(document).ready(function() {
+    let link = jQuery('<a>', {
+        text: 'AddMovieStar',
+        class: 'btn btn-link',
+        href: 'employee-add-star.html'
+    });
+    jQuery("#AddStarButton").append(link);
+});
+
+jQuery(document).ready(function() {
+    let link = jQuery('<a>', {
+        text: 'AddMovie',
+        class: 'btn btn-link',
+        href: 'employee-add-movie.html'
+    });
+    jQuery("#AddMovieButton").append(link);
+});
+
+jQuery(document).ready(function() {
+    let link = jQuery('<a>', {
+        text: 'MovieHome',
+        class: 'btn btn-link',
+        href: 'home.html'
+    });
+    jQuery("#MovieHomeButton").append(link);
+});

@@ -65,6 +65,15 @@ jQuery(document).ready(function() {
     jQuery("#AddMovieButton").append(link);
 });
 
+jQuery(document).ready(function() {
+    let link = jQuery('<a>', {
+        text: 'MovieHome',
+        class: 'btn btn-link',
+        href: 'home.html'
+    });
+    jQuery("#MovieHomeButton").append(link);
+});
+
 jQuery.ajax({
     method: "GET",
     url: "api/metadata",

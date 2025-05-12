@@ -7,7 +7,7 @@
           integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <title>Add Movie Star</title>
     <style>
-        body {
+        #style-form {
             background-color: #212121;
             font-family: 'Lucida Console', monospace;
             display: flex;
@@ -76,23 +76,30 @@
     </style>
 </head>
 <body>
-<div>
-    <div id="title-container">
-        <h1>Add MovieStar</h1>
+<nav class="navbar justify-content-center" style="background-color: #212121; font-family: 'Lucida Console', monospace;">
+    <div id="AddStarButton" class="d-flex justify content-center align-items-center border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black;"></div>
+    <div id="MovieHomeButton" class="d-flex justify content-center align-items-center border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black;"></div>
+    <div id="AddMovieButton" class="d-flex justify content-center align-items-center border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black;"></div>
+</nav>
+<div id="style-form">
+    <div>
+        <div id="title-container">
+            <h1>Add MovieStar</h1>
+        </div>
+        <form id="add_star" method="POST">
+            <div class="name">
+                <input name="starname" type="text" placeholder="Star Name" required>
+            </div>
+            <div class="birthYear">
+                <input name="birthyear" type="text" placeholder="Birth Year">
+            </div>
+            <div class="add_to_db">
+                <button type="submit">Add to Database</button>
+            </div>
+            <div id="messageContainer" style="display: none; text-align: center; margin-top: 10px"></div>
+            <div id="star_error_message"></div>
+        </form>
     </div>
-    <form id="add_star" method="POST">
-        <div class="name">
-            <input name="starname" type="text" placeholder="Star Name" required>
-        </div>
-        <div class="birthYear">
-            <input name="birthyear" type="text" placeholder="Birth Year">
-        </div>
-        <div class="add_to_db">
-            <button type="submit">Add to Database</button>
-        </div>
-        <div id="messageContainer" style="display: none; text-align: center; margin-top: 10px"></div>
-        <div id="star_error_message"></div>
-    </form>
 </div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
