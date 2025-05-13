@@ -19,7 +19,7 @@ import org.xml.sax.helpers.DefaultHandler;
 public class starParser extends DefaultHandler {
 
     private HashSet<Star> stars;
-    private HashSet<Pair<Movie, Star>> InMovies;
+    private HashSet<Pair<String, Star>> InMovies;
 
     private String tempVal;
     private String tempDir;
@@ -73,7 +73,7 @@ public class starParser extends DefaultHandler {
         return stars;
     }
 
-    public HashSet<Pair<Movie, Star>> getInMovies() {
+    public HashSet<Pair<String, Star>> getInMovies() {
         return InMovies;
     }
 
@@ -160,7 +160,7 @@ public class starParser extends DefaultHandler {
 
             // add relationship if both star and movie exist
             if (! tempStar.getName().isBlank() && ! tempMovie.getTitle().isBlank()) {
-                InMovies.add(new Pair<>(tempMovie, tempStar));
+                InMovies.add(new Pair<>(tempMovie.getTitle() +"::" + tempMovie.getDirector(), tempStar));
             }
         }
     }
