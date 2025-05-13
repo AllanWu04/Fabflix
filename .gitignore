@@ -158,9 +158,8 @@ createtable.sql
 movie-data.sql
 
 ##xml data
-actors63.xml
-casts124.xml
-mains243.xml
+src/parser/casts124.xml
+src/parser/mains243.xml
 
 ### Maven ###
 pom.xml.tag

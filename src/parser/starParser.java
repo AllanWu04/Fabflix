@@ -52,7 +52,7 @@ public class starParser extends DefaultHandler {
             SAXParser sp = spf.newSAXParser();
 
             // set encoding
-            FileInputStream fis = new FileInputStream("casts124.xml");
+            FileInputStream fis = new FileInputStream("src/parser/casts124.xml");
             InputStreamReader isr = new InputStreamReader(fis, "ISO-8859-1");
             InputSource inputSource = new InputSource(isr);
             inputSource.setEncoding("ISO-8859-1");
