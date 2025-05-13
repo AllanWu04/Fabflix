@@ -41,6 +41,16 @@ Link to demo video:
 
 Files with PreparedStatement:
 
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/CheckoutServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/ConfirmationServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/DashboardLoginServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/LoginServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/MovieListServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleMovieServlet.java
+https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleStarServlet.java
 
 INCONSISTENCY REPORT:
 
