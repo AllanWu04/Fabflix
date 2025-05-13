@@ -37,7 +37,7 @@ In our browsing by title query, we used the 'LIKE' operator and put a wildcard "
 
 P3----------------
 
-Link to demo video: 
+Link to demo video: https://youtu.be/lZs-6tnfqsg
 
 Files with PreparedStatement:
 
