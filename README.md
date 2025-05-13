@@ -34,3 +34,67 @@ In our MovieListServlet, we make queries to our MySQL database that use the 'LIK
 In all of the search fields, we use the 'LIKE' operator and surround the input field value with wildcards "%" to find results whose columns contain that input substring. Examples: "WHERE m.title LIKE '%foo%'", "WHERE m.director LIKE '%foo%'", "WHERE m.star LIKE '%foo%'". We could not use the 'LIKE' operator for the year search field because it had to be exact as a requirement (The '=' operator was better for exact matching results than the 'LIKE' operator.) 
 
 In our browsing by title query, we used the 'LIKE' operator and put a wildcard "%" after the title prefix letter. Examples: "WHERE m.title LIKE 'A%'", "WHERE m.title LIKE '9%'". We only put the wildcard after the prefix because we want all results starting with that alpha-numeric character. Also, for the "*" option, we used 'REGEXP' to search for titles beginning with non-alpha-numeric characters. Example: "WHERE m.title REGEXP '^[^a-zA-z0-9]'". where the first "^" signifies we are looking at the start of the title, the second "^" signifies not/opposite, and the different intervals within the square brackets are the characters selected to be ignored (in combination with the "^" before them).
+
+P3----------------
+
+Link to demo video: 
+
+Files with PreparedStatement:
+
+
+INCONSISTENCY REPORT:
+
+******* movieParser Data *******
+
+Number of Movies - 12062
+Number of Genres - 124
+Number of Movies in Genres - 9817
+Errors - 26
+	ERROR: "<year>19yy</year>"
+	ERROR: "<t></t>"
+	ERROR: "<year>19yy</year>"
+	ERROR: "<t></t>"
+	ERROR: "<year>199x</year>"
+	ERROR: "<year>199x</year>"
+	ERROR: "<t></t>"
+	ERROR: "<cat></cat>"
+	ERROR: "<cat></cat>"
+	ERROR: "<cat></cat>"
+	ERROR: "<t></t>"
+	ERROR: "<t></t>"
+	ERROR: "<year>199x</year>"
+	ERROR: "<year>199x</year>"
+	ERROR: "<year>196x</year>"
+	ERROR: "<year>19yy</year>"
+	ERROR: "<year>19yy</year>"
+	ERROR: "<t> </t>"
+	ERROR: "<year>19yy</year>"
+	ERROR: "<t></t>"
+	ERROR: "<year>199x</year>"
+	ERROR: "<t></t>"
+	ERROR: "<year>19yy</year>"
+	ERROR: "<year>19yy</year>"
+	ERROR: "<year>19yy</year>"
+	ERROR: "<year>19yy</year>"
+
+********************************
+******* starParser Data *******
+
+Number of Stars - 17545
+Number of Stars in Movies - 46541
+Errors - 3
+	ERROR: <a>""</a>
+	ERROR: <a>""</a>
+	ERROR: <a>""</a>
+
+*******************************
+Movies | in: 12062 dup: 0 fail: 0
+Genres | in: 108 dup: 16 fail: 0
+Stars | in: 17545 dup: 0 fail: 0
+GenresInMovies | in: 9817 dup: 0 fail: 0
+StarInMovies | in: 15269 dup: 24830 fail: 0
+Total rows inserted: 54801
+Total duplicate rows: 24846
+Total failed insertions: 0
+
+Contributions:
