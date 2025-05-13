@@ -56,55 +56,69 @@ INCONSISTENCY REPORT:
 
 ******* movieParser Data *******
 
-Number of Movies - 12062
-Number of Genres - 124
-Number of Movies in Genres - 9817
-Errors - 26
-	ERROR: "<year>19yy</year>"
-	ERROR: "<t></t>"
-	ERROR: "<year>19yy</year>"
-	ERROR: "<t></t>"
-	ERROR: "<year>199x</year>"
-	ERROR: "<year>199x</year>"
-	ERROR: "<t></t>"
-	ERROR: "<cat></cat>"
-	ERROR: "<cat></cat>"
-	ERROR: "<cat></cat>"
-	ERROR: "<t></t>"
-	ERROR: "<t></t>"
-	ERROR: "<year>199x</year>"
-	ERROR: "<year>199x</year>"
-	ERROR: "<year>196x</year>"
-	ERROR: "<year>19yy</year>"
-	ERROR: "<year>19yy</year>"
-	ERROR: "<t> </t>"
-	ERROR: "<year>19yy</year>"
-	ERROR: "<t></t>"
-	ERROR: "<year>199x</year>"
-	ERROR: "<t></t>"
-	ERROR: "<year>19yy</year>"
-	ERROR: "<year>19yy</year>"
-	ERROR: "<year>19yy</year>"
-	ERROR: "<year>19yy</year>"
+Number of Movies - 12062  
+Number of Genres - 124  
+Number of Movies in Genres - 9817  
+Errors - 26  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<t></t>"  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<t></t>"  
+	ERROR: "<year>199x</year>"  
+	ERROR: "<year>199x</year>"  
+	ERROR: "<t></t>"  
+	ERROR: "<cat></cat>"  
+	ERROR: "<cat></cat>"  
+	ERROR: "<cat></cat>"  
+	ERROR: "<t></t>"  
+	ERROR: "<t></t>"  
+	ERROR: "<year>199x</year>"  
+	ERROR: "<year>199x</year>"  
+	ERROR: "<year>196x</year>"  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<t> </t>"  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<t></t>"  
+	ERROR: "<year>199x</year>"  
+	ERROR: "<t></t>"  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<year>19yy</year>"  
+	ERROR: "<year>19yy</year>"  
 
 ********************************
 ******* starParser Data *******
 
-Number of Stars - 17545
-Number of Stars in Movies - 46541
-Errors - 3
-	ERROR: <a>""</a>
-	ERROR: <a>""</a>
-	ERROR: <a>""</a>
+Number of Stars - 17545  
+Number of Stars in Movies - 46541  
+Errors - 3  
+	ERROR: <a>""</a>  
+	ERROR: <a>""</a>  
+	ERROR: <a>""</a>  
 
 *******************************
-Movies | in: 12062 dup: 0 fail: 0
-Genres | in: 108 dup: 16 fail: 0
-Stars | in: 17545 dup: 0 fail: 0
-GenresInMovies | in: 9817 dup: 0 fail: 0
-StarInMovies | in: 15269 dup: 24830 fail: 0
-Total rows inserted: 54801
-Total duplicate rows: 24846
-Total failed insertions: 0
+Movies | in: 12062 dup: 0 fail: 0  
+Genres | in: 108 dup: 16 fail: 0  
+Stars | in: 17545 dup: 0 fail: 0  
+GenresInMovies | in: 9817 dup: 0 fail: 0  
+StarInMovies | in: 15269 dup: 24830 fail: 0  
+Total rows inserted: 54801  
+Total duplicate rows: 24846  
+Total failed insertions: 0  
+
+XML Parser Optimizations:
+
+We decided to use the SAX XML parser. 
+
+One optimization we made was sanitizing the parsed data while reading the file. This reduced the number of times we needed to read the data and got rid of bad data. Compared to the method offered in class, where the data is first parsed, then stored, and finally sanitized, we combined these steps into one.
+
+Our second optimization was using a HashSet to store the data. Using a HashSet would help reduce the number of duplicates from the XML files. By doing this, we do not need to insert as many rows, making our data insertion quicker.
+
+Lastly, we optimized our parsing by using multi-threading. There were two threads, each reading an XML file, parsing the data, and inserting the Movies or Stars. Once these threads finished, three more threads (dependent on the Movies and Stars data) began to insert Genres, stars_in_movies, and movies_in_genres. By using multi-threading, independent steps such as parsing and inserting some data happen concurrently, reducing runtime.
 
 Contributions:
+
+Kyle did the XML parser, some of the PreparedStatements, set up HTTPS, and fixed some database schema.
+
+Allan did the dashboard, password encryption, some of the PreparedStatements, wrote MYSQL Procedures, and recaptcha.
