@@ -1,12 +1,15 @@
 package parser;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public class Star {
+    private String id;
     private String name;
     private int birthYear;
 
     public Star() {
+        this.id = UUID.randomUUID().toString();
         this.name = "";
         this.birthYear = -1;
     }
@@ -23,6 +26,8 @@ public class Star {
     public void setBirthYear(int birthYear) {
         this.birthYear = birthYear;
     }
+
+    public String getId() { return id; }
 
     public String getName() {
         return name;

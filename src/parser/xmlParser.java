@@ -1,6 +1,8 @@
 package parser;
 
 import java.sql.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -41,10 +43,11 @@ public class xmlParser {
                         int fail = 0;
 
                         for (Movie m : mp.getMovies()) {
-                            try (PreparedStatement statement = connection.prepareStatement("INSERT INTO movies (id, title, year, director) VALUES (UUID(), ?, ?, ?); ")) {
-                                statement.setString(1, m.getTitle());
-                                statement.setInt(2, m.getYear());
-                                statement.setString(3, m.getDirector());
+                            try (PreparedStatement statement = connection.prepareStatement("INSERT INTO movies (id, title, year, director) VALUES (?, ?, ?, ?); ")) {
+                                statement.setString(1, m.getId());
+                                statement.setString(2, m.getTitle());
+                                statement.setInt(3, m.getYear());
+                                statement.setString(4, m.getDirector());
 
                                 int result = statement.executeUpdate();
                                 if (result == 1) {
@@ -165,16 +168,17 @@ public class xmlParser {
                         int fail = 0;
 
                         for (Star s : sp.getStars()) {
-                            try (PreparedStatement statement = connection.prepareStatement("INSERT INTO stars (id, name, birthYear) VALUES (UUID(), ?, ?); ")) {
-                                statement.setString(1, s.getName());
+                            try (PreparedStatement statement = connection.prepareStatement("INSERT INTO stars (id, name, birthYear) VALUES (?, ?, ?); ")) {
+                                statement.setString(1, s.getId());
+                                statement.setString(2, s.getName());
 
                                 int year = s.getBirthYear();
                                 if (year == -1) {
-                                    statement.setNull(2, Types.INTEGER);
+                                    statement.setNull(3, Types.INTEGER);
                                 }
 
                                 else {
-                                    statement.setInt(2, year);
+                                    statement.setInt(3, year);
                                 }
 
                                 int result = statement.executeUpdate();
@@ -310,28 +314,20 @@ public class xmlParser {
                         int dup = 0;
                         int fail = 0;
 
-                        for (Pair<Movie, Star> pair : sp.getInMovies()) {
-                            try (PreparedStatement statement = connection.prepareStatement("INSERT INTO stars_in_movies (movieId, starId) " +
-                                    "SELECT m.id, s.id " +
-                                    "FROM movies m, stars s " +
-                                    "WHERE m.title = ? AND m.director = ? AND s.name = ? AND s.birthYear = ? " +
-                                    "LIMIT 1; ")) {
+                        HashMap<String, Movie> movieIds= mp.getMovieIds();
+                        for (Pair<String, Star> pair : sp.getInMovies()) {
+                            try (PreparedStatement statement = connection.prepareStatement("INSERT INTO stars_in_movies (movieId, starId) VALUES(?, ?); ")) {
+                                Movie movie = movieIds.get(pair.getKey());
 
-                                Movie movie = pair.getKey();
+                                if (movie == null) {
+                                    continue;
+                                }
+
+                                String movieId = movie.getId();
                                 Star star = pair.getValue();
 
-                                statement.setString(1, movie.getTitle());
-                                statement.setString(2, movie.getDirector());
-                                statement.setString(3, star.getName());
-
-                                int year = star.getBirthYear();
-                                if (year == -1) {
-                                    statement.setNull(4, Types.INTEGER);
-                                }
-
-                                else {
-                                    statement.setInt(4, year);
-                                }
+                                statement.setString(1, movieId);
+                                statement.setString(2, star.getId());
 
                                 int result = statement.executeUpdate();
 

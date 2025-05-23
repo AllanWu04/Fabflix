@@ -4,7 +4,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
@@ -19,6 +21,7 @@ import org.xml.sax.helpers.DefaultHandler;
 public class movieParser extends DefaultHandler {
     private HashSet<Movie> movies;
     private HashSet<String> genres;
+    private HashMap<String, Movie> movieIds;
     private HashSet<Pair<String, Movie>> InGenres;
 
     private String tempVal;
@@ -33,6 +36,7 @@ public class movieParser extends DefaultHandler {
         movies = new HashSet<>();
         genres = new HashSet<>();
         InGenres = new HashSet<>();
+        movieIds = new HashMap<>();
         errors = new ArrayList<>();
     }
 
@@ -52,7 +56,7 @@ public class movieParser extends DefaultHandler {
             SAXParser sp = spf.newSAXParser();
 
             // set encoding
-            FileInputStream fis = new FileInputStream("mains243.xml");
+            FileInputStream fis = new FileInputStream("src/parser/mains243.xml");
             InputStreamReader isr = new InputStreamReader(fis, "ISO-8859-1");
             InputSource inputSource = new InputSource(isr);
             inputSource.setEncoding("ISO-8859-1");
@@ -80,6 +84,8 @@ public class movieParser extends DefaultHandler {
     public HashSet<Pair<String, Movie>> getInGenres() {
         return InGenres;
     }
+
+    public HashMap<String, Movie> getMovieIds() { return movieIds; }
 
     public ArrayList<String> getErrors() {
         return errors;
@@ -192,6 +198,10 @@ public class movieParser extends DefaultHandler {
 
             else if (qName.equalsIgnoreCase("cats")) {
                 movies.add(tempMovie);
+
+                if (! movieIds.containsKey(tempMovie.getTitle() + "::" + tempMovie.getDirector())) {
+                    movieIds.put(tempMovie.getTitle() + "::" + tempMovie.getDirector(), tempMovie);
+                }
             }
         }
     }
