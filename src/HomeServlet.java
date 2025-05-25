@@ -39,6 +39,7 @@ public class HomeServlet extends HttpServlet {
         response.setContentType("application/json"); // Response mime type
 
         HttpSession session = request.getSession();
+        session.setAttribute("query", null);
         session.setAttribute("genre", null);
         session.setAttribute("prefix", null);
         session.setAttribute("title", null);

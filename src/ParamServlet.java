@@ -19,37 +19,42 @@ public class ParamServlet extends HttpServlet {
         String url = "movie-list.html?";
 
         url += "genre=";
-        if (session.getAttribute("genre") != null && ! session.getAttribute("genre").toString().isEmpty()) {
+        if (session.getAttribute("genre") != null && ! session.getAttribute("genre").toString().isBlank()) {
             url += session.getAttribute("genre").toString();
         }
 
         url += "&prefix=";
-        if (session.getAttribute("prefix") != null && ! session.getAttribute("prefix").toString().isEmpty()) {
+        if (session.getAttribute("prefix") != null && ! session.getAttribute("prefix").toString().isBlank()) {
             url += session.getAttribute("prefix").toString();
         }
 
+        url += "&query=";
+        if (session.getAttribute("query") != null && ! session.getAttribute("query").toString().isBlank()) {
+            url += session.getAttribute("query").toString();
+        }
+
         url += "&title=";
-        if (session.getAttribute("title") != null && ! session.getAttribute("title").toString().isEmpty()) {
+        if (session.getAttribute("title") != null && ! session.getAttribute("title").toString().isBlank()) {
             url += session.getAttribute("title").toString();
         }
 
         url += "&year=";
-        if (session.getAttribute("year") != null && ! session.getAttribute("year").toString().isEmpty()) {
+        if (session.getAttribute("year") != null && ! session.getAttribute("year").toString().isBlank()) {
             url += session.getAttribute("year").toString();
         }
 
         url += "&director=";
-        if (session.getAttribute("director") != null && ! session.getAttribute("director").toString().isEmpty()) {
+        if (session.getAttribute("director") != null && ! session.getAttribute("director").toString().isBlank()) {
             url += session.getAttribute("director").toString();
         }
 
         url += "&star=";
-        if (session.getAttribute("star") != null && ! session.getAttribute("star").toString().isEmpty()) {
+        if (session.getAttribute("star") != null && ! session.getAttribute("star").toString().isBlank()) {
             url += session.getAttribute("star").toString();
         }
 
         url += "&ratingSort=";
-        if (session.getAttribute("ratingSort") != null && ! session.getAttribute("ratingSort").toString().isEmpty()) {
+        if (session.getAttribute("ratingSort") != null && ! session.getAttribute("ratingSort").toString().isBlank()) {
             url += session.getAttribute("ratingSort").toString();
         }
         else {
@@ -57,7 +62,7 @@ public class ParamServlet extends HttpServlet {
         }
 
         url += "&titleSort=";
-        if (session.getAttribute("titleSort") != null && ! session.getAttribute("titleSort").toString().isEmpty()) {
+        if (session.getAttribute("titleSort") != null && ! session.getAttribute("titleSort").toString().isBlank()) {
             url += session.getAttribute("titleSort").toString();
         }
         else {
@@ -65,7 +70,7 @@ public class ParamServlet extends HttpServlet {
         }
 
         url += "&sortPriority=";
-        if (session.getAttribute("sortPriority") != null && ! session.getAttribute("sortPriority").toString().isEmpty()) {
+        if (session.getAttribute("sortPriority") != null && ! session.getAttribute("sortPriority").toString().isBlank()) {
             url += session.getAttribute("sortPriority").toString();
         }
         else {

@@ -166,7 +166,7 @@ $("#pageNumber").val(page)
 jQuery.ajax({
     dataType: "json",
     method: "GET",
-    url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
+    url: "movie-list?" + "genre=" + urlParams.get('genre') + "&prefix=" + urlParams.get('prefix') + "&query=" + urlParams.get('query') + "&title=" + urlParams.get('title') + "&year=" + urlParams.get('year') + "&director=" + urlParams.get('director') + "&star=" + urlParams.get('star') + "&page=" + page + "&numRows=" + numRows + "&ratingSort=" + urlParams.get('ratingSort') + "&titleSort=" + urlParams.get('titleSort') + "&sortPriority=" + urlParams.get('sortPriority'),
     success: (resultData) => handleMovieListResult(resultData),
 });
 

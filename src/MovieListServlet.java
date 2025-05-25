@@ -22,63 +22,77 @@ import parser.Pair;
 public class MovieListServlet extends HttpServlet {
 
     private static Pair<String, ArrayList<Pair<String, String>>> getMoviesQuery(HttpSession session) {
-        String query = "";
-        ArrayList<Pair<String, String>> values = new ArrayList<>();
         String where = "";
+        ArrayList<Pair<String, String>> values = new ArrayList<>();
+        String inputQuery = (String)session.getAttribute("query");
 
+        if (inputQuery != null) {
+            String[] tokens = inputQuery.split("\\s+");
+            String boolQuery = "";
+            for (String token : tokens) {
+                if (!token.isBlank()) {
+                    boolQuery += "+" + token + "* ";
+                }
+            }
 
-        if (session.getAttribute("prefix") != null && !((String)(session.getAttribute("prefix"))).isEmpty()) {
-            where += "m.title COLLATE utf8mb4_general_ci LIKE ? ";
-            values.add(new Pair<>("s",session.getAttribute("prefix") + "%"));
+            where += "MATCH(m.title) AGAINST (? IN BOOLEAN MODE) ";
+            values.add(new Pair<>("s", boolQuery.trim()));
         }
 
         else {
-            if (session.getAttribute("title") != null && !((String)(session.getAttribute("title"))).isEmpty()) {
+            if (session.getAttribute("prefix") != null && !((String)(session.getAttribute("prefix"))).isEmpty()) {
                 where += "m.title COLLATE utf8mb4_general_ci LIKE ? ";
-                values.add(new Pair<>("s", "%" + session.getAttribute("title") + "%"));
-            }
-        }
-
-        if (session.getAttribute("year") != null && !((String)(session.getAttribute("year"))).isEmpty()) {
-            if (!where.isEmpty()) {
-                where += "AND ";
-            }
-
-            if (((String) (session.getAttribute("year"))).matches("\\d+")) {
-                where += "m.year = ? ";
-                values.add(new Pair<>("i", session.getAttribute("year").toString()));
+                values.add(new Pair<>("s",session.getAttribute("prefix") + "%"));
             }
 
             else {
-                where += "m.year = -1 ";
+                if (session.getAttribute("title") != null && !((String)(session.getAttribute("title"))).isEmpty()) {
+                    where += "m.title COLLATE utf8mb4_general_ci LIKE ? ";
+                    values.add(new Pair<>("s", "%" + session.getAttribute("title") + "%"));
+                }
             }
-        }
 
-        if (session.getAttribute("director")  != null && !((String)(session.getAttribute("director"))).isEmpty()) {
-            if(! where.isEmpty()) {
-                where += "AND ";
+            if (session.getAttribute("year") != null && !((String)(session.getAttribute("year"))).isEmpty()) {
+                if (!where.isEmpty()) {
+                    where += "AND ";
+                }
+
+                if (((String) (session.getAttribute("year"))).matches("\\d+")) {
+                    where += "m.year = ? ";
+                    values.add(new Pair<>("i", session.getAttribute("year").toString()));
+                }
+
+                else {
+                    where += "m.year = -1 ";
+                }
             }
-            where += "m.director COLLATE utf8mb4_general_ci LIKE ? ";
-            values.add(new Pair<>("s", "%" + session.getAttribute("director") + "%"));
-        }
-        if(session.getAttribute("star") != null && !((String)(session.getAttribute("star"))).isEmpty()) {
-            if(! where.isEmpty()) {
-                where += "AND ";
+
+            if (session.getAttribute("director")  != null && !((String)(session.getAttribute("director"))).isEmpty()) {
+                if(! where.isEmpty()) {
+                    where += "AND ";
+                }
+                where += "m.director COLLATE utf8mb4_general_ci LIKE ? ";
+                values.add(new Pair<>("s", "%" + session.getAttribute("director") + "%"));
             }
-            where += "m.id IN ( " +
-                    "SELECT sm.movieId " +
-                    "FROM stars_in_movies sm " +
-                    "INNER JOIN stars s ON sm.starId = s.id " +
-                    "WHERE s.name COLLATE utf8mb4_general_ci LIKE ?) ";
-            values.add(new Pair<>("s", "%" +session.getAttribute("star") + "%"));
+            if(session.getAttribute("star") != null && !((String)(session.getAttribute("star"))).isEmpty()) {
+                if(! where.isEmpty()) {
+                    where += "AND ";
+                }
+                where += "m.id IN ( " +
+                        "SELECT sm.movieId " +
+                        "FROM stars_in_movies sm " +
+                        "INNER JOIN stars s ON sm.starId = s.id " +
+                        "WHERE s.name COLLATE utf8mb4_general_ci LIKE ?) ";
+                values.add(new Pair<>("s", "%" +session.getAttribute("star") + "%"));
+            }
+
+            if (session.getAttribute("prefix") != null && ((String) (session.getAttribute("prefix"))).compareTo("*") == 0) {
+                where = "WHERE m.title REGEXP '^[^a-zA-Z0-9]' ";
+            }
         }
 
         if (!where.isEmpty()) {
             where = "WHERE " + where;
-        }
-
-        if (session.getAttribute("prefix") != null && ((String) (session.getAttribute("prefix"))).compareTo("*") == 0) {
-            where = "WHERE m.title REGEXP '^[^a-zA-Z0-9]' ";
         }
 
         String orderInner = "ORDER BY ";
@@ -103,6 +117,8 @@ public class MovieListServlet extends HttpServlet {
 
         String limit = " LIMIT " + numRows;
         String offset = " OFFSET " + ((page - 1) * numRows);
+
+        String query;
 
         if (session.getAttribute("genre") != null && !((String)(session.getAttribute("genre"))).isEmpty()) {
             query = "SELECT m.id, m.title, m.`year`, m.director, rating, " +
@@ -205,9 +221,11 @@ public class MovieListServlet extends HttpServlet {
         response.setContentType("application/json"); // Response mime type
 
         HttpSession session = request.getSession();
-        if (request.getParameter("genre") != null && !request.getParameter("genre").isEmpty()) {
-            session.setAttribute("genre", request.getParameter("genre"));
 
+        if (request.getParameter("query") != null && !request.getParameter("query").isBlank()) {
+            System.out.println("QUERY");
+            session.setAttribute("query", request.getParameter("query"));
+            session.setAttribute("genre", null);
             session.setAttribute("prefix", null);
             session.setAttribute("title", null);
             session.setAttribute("year", null);
@@ -215,66 +233,88 @@ public class MovieListServlet extends HttpServlet {
             session.setAttribute("star", null);
         }
 
-        else if (request.getParameter("prefix") != null && !request.getParameter("prefix").isEmpty()) {
-            session.setAttribute("prefix", request.getParameter("prefix"));
+        else if (session.getAttribute("query") == null) {
+            System.out.println("ELSE");
+            if (request.getParameter("genre") != null && !request.getParameter("genre").isEmpty()) {
+                session.setAttribute("genre", request.getParameter("genre"));
 
-            session.setAttribute("genre", null);
-            session.setAttribute("title", null);
-            session.setAttribute("year", null);
-            session.setAttribute("director", null);
-            session.setAttribute("star", null);
-        }
-
-        else {
-            boolean search = false;
-            if (request.getParameter("title") != null && !request.getParameter("title").isEmpty()) {
-                session.setAttribute("title", request.getParameter("title"));
-                search = true;
-            }
-
-            if (request.getParameter("year") != null && !request.getParameter("year").isEmpty()) {
-                session.setAttribute("year", request.getParameter("year"));
-                search = true;
-            }
-
-            if (request.getParameter("director") != null && !request.getParameter("director").isEmpty()) {
-                session.setAttribute("director", request.getParameter("director"));
-                search = true;
-            }
-
-            if (request.getParameter("star") != null && !request.getParameter("star").isEmpty()) {
-                session.setAttribute("star", request.getParameter("star"));
-                search = true;
-            }
-
-            if(search) {
-                session.setAttribute("genre", null);
                 session.setAttribute("prefix", null);
+                session.setAttribute("title", null);
+                session.setAttribute("year", null);
+                session.setAttribute("director", null);
+                session.setAttribute("star", null);
+            }
+
+            else if (request.getParameter("prefix") != null && !request.getParameter("prefix").isEmpty()) {
+                session.setAttribute("prefix", request.getParameter("prefix"));
+
+                session.setAttribute("genre", null);
+                session.setAttribute("title", null);
+                session.setAttribute("year", null);
+                session.setAttribute("director", null);
+                session.setAttribute("star", null);
+            }
+
+            else {
+                boolean search = false;
+                if (request.getParameter("title") != null && !request.getParameter("title").isEmpty()) {
+                    session.setAttribute("title", request.getParameter("title"));
+                    search = true;
+                }
+
+                if (request.getParameter("year") != null && !request.getParameter("year").isEmpty()) {
+                    session.setAttribute("year", request.getParameter("year"));
+                    search = true;
+                }
+
+                if (request.getParameter("director") != null && !request.getParameter("director").isEmpty()) {
+                    session.setAttribute("director", request.getParameter("director"));
+                    search = true;
+                }
+
+                if (request.getParameter("star") != null && !request.getParameter("star").isEmpty()) {
+                    session.setAttribute("star", request.getParameter("star"));
+                    search = true;
+                }
+
+                if(search) {
+                    session.setAttribute("genre", null);
+                    session.setAttribute("prefix", null);
+                }
+
+                else {
+                    PrintWriter out = response.getWriter();
+                    out.write(new JsonArray().toString());
+                    out.close();
+                    response.setStatus(200);
+
+                    return;
+                }
             }
         }
 
-        if (request.getParameter("ratingSort") != null && !request.getParameter("ratingSort").isEmpty()) {
+        if (request.getParameter("ratingSort") != null && !request.getParameter("ratingSort").isBlank()) {
             session.setAttribute("ratingSort", request.getParameter("ratingSort"));
         }
-        else if (session.getAttribute("ratingSort") == null || session.getAttribute("ratingSort").toString().isEmpty()) {
+        else if (session.getAttribute("ratingSort") == null || session.getAttribute("ratingSort").toString().isBlank()) {
             session.setAttribute("ratingSort", "DESC");
         }
 
-        if (request.getParameter("titleSort") != null && !request.getParameter("titleSort").isEmpty()) {
+        if (request.getParameter("titleSort") != null && !request.getParameter("titleSort").isBlank()) {
             session.setAttribute("titleSort", request.getParameter("titleSort"));
         }
-        else if (session.getAttribute("titleSort") == null || session.getAttribute("titleSort").toString().isEmpty()) {
+        else if (session.getAttribute("titleSort") == null || session.getAttribute("titleSort").toString().isBlank()) {
             session.setAttribute("titleSort", "ASC");
         }
 
-        if (request.getParameter("sortPriority") != null && !request.getParameter("sortPriority").isEmpty()) {
+        if (request.getParameter("sortPriority") != null && !request.getParameter("sortPriority").isBlank()) {
             session.setAttribute("sortPriority", request.getParameter("sortPriority"));
         }
-        else if (session.getAttribute("sortPriority") == null || session.getAttribute("sortPriority").toString().isEmpty()) {
+        else if (session.getAttribute("sortPriority") == null || session.getAttribute("sortPriority").toString().isBlank()) {
             session.setAttribute("sortPriority", "rating");
         }
 
-        if (request.getParameter("page") != null && !request.getParameter("page").isEmpty()) {
+        if (request.getParameter("page") != null && !request.getParameter("page").isBlank()) {
             try {
                 int page = Integer.parseInt(request.getParameter("page"));
                 session.setAttribute("page", page);
@@ -285,11 +325,11 @@ public class MovieListServlet extends HttpServlet {
             }
 
         }
-        else if (session.getAttribute("page") == null || session.getAttribute("page").toString().isEmpty()) {
+        else if (session.getAttribute("page") == null || session.getAttribute("page").toString().isBlank()) {
             session.setAttribute("page", 1);
         }
 
-        if (request.getParameter("numRows") != null && !request.getParameter("numRows").isEmpty()) {
+        if (request.getParameter("numRows") != null && !request.getParameter("numRows").isBlank()) {
             try {
                 int numRows = Integer.parseInt(request.getParameter("numRows"));
                 session.setAttribute("numRows", numRows);
@@ -299,7 +339,7 @@ public class MovieListServlet extends HttpServlet {
                 session.setAttribute("numRows", 10);
             }
         }
-        else if (session.getAttribute("numRows") == null || session.getAttribute("numRows").toString().isEmpty()) {
+        else if (session.getAttribute("numRows") == null || session.getAttribute("numRows").toString().isBlank()) {
             session.setAttribute("numRows", 10);
         }
 
