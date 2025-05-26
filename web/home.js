@@ -27,15 +27,15 @@ function submitSearchForm(formSubmitEvent) {
     window.location.href = "movie-list.html?genre=&prefix=&" + queryString + "&page=1&numRows=10&ratingSort=DESC&titleSort=ASC&sortPriority=rating";
 }
 
-let cached = {}
-
 function handleLookup(query, doneCallback) {
     console.log("autocomplete initiated")
 
-    if (cached[query]) {
-        console.log("Using cached result: " + cached[query]);
-        doneCallback({ suggestions: cached[query]});
-        return
+    const stored = sessionStorage.getItem("autocomplete_" + query);
+    if (stored) {
+        const suggestions = JSON.parse(stored);
+        console.log("Using cached result from sessionStorage:", suggestions);
+        doneCallback({ suggestions: suggestions });
+        return;
     }
 
     console.log("sending AJAX request to backend Java Servlet")
@@ -64,7 +64,8 @@ function handleLookupAjaxSuccess(data, query, doneCallback) {
     // parse the string into JSON
     var jsonData = JSON.parse(data);
     console.log("Lookup ajax successful: " + jsonData)
-    cached[query] = jsonData;
+
+    sessionStorage.setItem("autocomplete_" + query, JSON.stringify(jsonData));
 
     // call the callback function provided by the autocomplete library
     // add "{suggestions: jsonData}" to satisfy the library response format according to
