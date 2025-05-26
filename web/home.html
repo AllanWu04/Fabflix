@@ -20,16 +20,35 @@
             color: #162439;
         }
 
+        .autocomplete-suggestions {
+            position: absolute !important;
+            z-index: 10000 !important;
+            background: white;
+            border: 1px solid #ccc;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .autocomplete-suggestion {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .autocomplete-selected {
+            background-color: #f0f0f0;
+        }
     </style>
 
     <title>Fabflix-Home</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.devbridge-autocomplete/1.4.11/jquery.autocomplete.min.js"></script>
 </head>
 <body>
 
 <nav class="navbar justify-content-center">
     <div id="CheckoutButton" class="d-flex justify content-center align-items-center border" style="background-color: #8094ac; margin-right: 20px; border: 2px solid black;"></div>
-    <form id="search_form" method="GET">
-        <input type="text" name="query" placeholder="Main Search">
+    <form id="search_form" method="GET" style="position: relative">
+        <input type="text" name="query" id="autocomplete" class="autocomplete-searchbox form-control" placeholder="Main Search">
         <input type="text" name="title" placeholder="Title">
         <input type="text" name="year" placeholder="Year">
         <input type="text" name="director" placeholder="Director">
@@ -66,8 +85,6 @@
 <footer class="text-center p-3 small" style="color: #9aacc3">
     Created by Allan Wu and Kyle Yee
 </footer>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
 
