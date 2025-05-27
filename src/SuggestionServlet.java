@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
@@ -13,6 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import parser.Pair;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
@@ -20,6 +22,24 @@ import javax.sql.DataSource;
 
 @WebServlet(name = "SuggestionServlet", urlPatterns = "/suggestion")
 public class SuggestionServlet extends HttpServlet {
+
+    private static int getThreshold(String token) {
+        int len = token.length();
+        if (len <= 3) {
+            return 0;
+        }
+
+        else if (len <= 6)  {
+            return 1;
+        }
+
+        else if (len <=10) {
+            return 2;
+        }
+
+        return 3;
+    }
+
     private static final long serialVersionUID = 1L;
 
     // Create a dataSource which registered in web.
@@ -47,13 +67,10 @@ public class SuggestionServlet extends HttpServlet {
                 return;
             }
 
-            // Output stream to STDOUT
-            PrintWriter out = response.getWriter();
-
-            String query = "SELECT id, title FROM movies WHERE MATCH(title) AGAINST(? IN BOOLEAN MODE) ORDER BY title LIMIT 10; ";
+            String where = "";
+            ArrayList<Pair<String, String>> values = new ArrayList<>();
 
             String[] tokens = input.split("\\s+");
-
             String boolQuery = "";
             for (String token : tokens) {
                 if (!token.isBlank()) {
@@ -61,9 +78,41 @@ public class SuggestionServlet extends HttpServlet {
                 }
             }
 
-            try (Connection connection = dataSource.getConnection(); PreparedStatement statement = connection.prepareStatement(query)) {
-                statement.setString(1, boolQuery);
+            if (!boolQuery.isEmpty()) {
+                where += " (MATCH(m.title) AGAINST (? IN BOOLEAN MODE) ";
+                values.add(new Pair<>("s", boolQuery.trim()));
+            }
 
+            for (String token : tokens) {
+                if (!token.isBlank()) {
+                    int threshold = getThreshold(token);
+
+                    where += " OR m.title COLLATE utf8mb4_general_ci LIKE ? ";
+                    values.add(new Pair<>("s", "%" + token.trim() + "%"));
+
+                    where += " OR edth(LOWER(m.title), ?, ?) ";
+                    values.add(new Pair<>("s", token));
+                    values.add(new Pair<>("i", String.valueOf(threshold)));
+                }
+            }
+
+            where += " WHERE " + where + ") ";
+
+            // Output stream to STDOUT
+            PrintWriter out = response.getWriter();
+
+            String query = "SELECT id, title FROM movies " + where + " ORDER BY title LIMIT 10 ";
+
+            try (Connection connection = dataSource.getConnection(); PreparedStatement statement = connection.prepareStatement(query)) {
+                for (int i = 1; i <= values.size(); ++i) {
+                    if (values.get(i - 1).getKey().equals("s")) {
+                        statement.setString(i, values.get(i - 1).getValue());
+                    }
+
+                    else {
+                        statement.setInt(i, Integer.parseInt(values.get(i - 1).getValue()));
+                    }
+                }
 
                 // get query and perform the query
                 try (ResultSet resultSet = statement.executeQuery()) {
