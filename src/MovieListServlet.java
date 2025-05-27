@@ -54,22 +54,18 @@ public class MovieListServlet extends HttpServlet {
             if (!boolQuery.isEmpty()) {
                 where += " (MATCH(m.title) AGAINST (? IN BOOLEAN MODE) ";
                 values.add(new Pair<>("s", boolQuery.trim()));
+
+                int threshold = getThreshold(inputQuery);
+
+                where += " OR m.title COLLATE utf8mb4_general_ci LIKE ? ";
+                values.add(new Pair<>("s", "%" + inputQuery.trim() + "%"));
+
+                where += " OR edth(LOWER(m.title), ?, ?) ";
+                values.add(new Pair<>("s", inputQuery));
+                values.add(new Pair<>("i", String.valueOf(threshold)));
+
+                where += ") ";
             }
-
-            for (String token : tokens) {
-                if (!token.isBlank()) {
-                    int threshold = getThreshold(token);
-
-                    where += " OR m.title COLLATE utf8mb4_general_ci LIKE ? ";
-                    values.add(new Pair<>("s", "%" + token.trim() + "%"));
-
-                    where += " OR edth(LOWER(m.title), ?, ?) ";
-                    values.add(new Pair<>("s", token));
-                    values.add(new Pair<>("i", String.valueOf(threshold)));
-                }
-            }
-
-            where += ") ";
         }
 
         else {

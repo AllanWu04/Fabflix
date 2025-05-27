@@ -25,6 +25,7 @@ public class SuggestionServlet extends HttpServlet {
 
     private static int getThreshold(String token) {
         int len = token.length();
+
         if (len <= 3) {
             return 0;
         }
@@ -79,24 +80,19 @@ public class SuggestionServlet extends HttpServlet {
             }
 
             if (!boolQuery.isEmpty()) {
-                where += " (MATCH(m.title) AGAINST (? IN BOOLEAN MODE) ";
+                where += " MATCH(m.title) AGAINST (? IN BOOLEAN MODE) ";
                 values.add(new Pair<>("s", boolQuery.trim()));
+                where += " OR m.title COLLATE utf8mb4_general_ci LIKE ? ";
+                values.add(new Pair<>("s", "%" + input.trim() + "%"));
+
+                int threshold = getThreshold(input);
+
+                where += " OR edth(LOWER(m.title), ?, ?) ";
+                values.add(new Pair<>("s", input.trim()));
+                values.add(new Pair<>("i", String.valueOf(threshold)));
+
+                where += " WHERE(" + where + ") ";
             }
-
-            for (String token : tokens) {
-                if (!token.isBlank()) {
-                    int threshold = getThreshold(token);
-
-                    where += " OR m.title COLLATE utf8mb4_general_ci LIKE ? ";
-                    values.add(new Pair<>("s", "%" + token.trim() + "%"));
-
-                    where += " OR edth(LOWER(m.title), ?, ?) ";
-                    values.add(new Pair<>("s", token));
-                    values.add(new Pair<>("i", String.valueOf(threshold)));
-                }
-            }
-
-            where += " WHERE " + where + ") ";
 
             // Output stream to STDOUT
             PrintWriter out = response.getWriter();
