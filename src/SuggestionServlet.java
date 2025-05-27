@@ -80,14 +80,14 @@ public class SuggestionServlet extends HttpServlet {
             }
 
             if (!boolQuery.isEmpty()) {
-                where += " MATCH(m.title) AGAINST (? IN BOOLEAN MODE) ";
+                where += " MATCH(title) AGAINST (? IN BOOLEAN MODE) ";
                 values.add(new Pair<>("s", boolQuery.trim()));
-                where += " OR m.title COLLATE utf8mb4_general_ci LIKE ? ";
+                where += " OR title COLLATE utf8mb4_general_ci LIKE ? ";
                 values.add(new Pair<>("s", "%" + input.trim() + "%"));
 
                 int threshold = getThreshold(input);
 
-                where += " OR edth(LOWER(m.title), ?, ?) ";
+                where += " OR edth(LOWER(title), ?, ?) ";
                 values.add(new Pair<>("s", input.trim()));
                 values.add(new Pair<>("i", String.valueOf(threshold)));
 
