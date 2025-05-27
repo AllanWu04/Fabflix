@@ -74,7 +74,7 @@ public class SuggestionServlet extends HttpServlet {
             String[] tokens = input.split("\\s+");
             String boolQuery = "";
             for (String token : tokens) {
-                if (!token.isBlank()) {
+                if (token.length() > 0) {
                     boolQuery += "+" + token + "* ";
                 }
             }
@@ -82,6 +82,7 @@ public class SuggestionServlet extends HttpServlet {
             if (!boolQuery.isEmpty()) {
                 where += " MATCH(title) AGAINST (? IN BOOLEAN MODE) ";
                 values.add(new Pair<>("s", boolQuery.trim()));
+
                 where += " OR title COLLATE utf8mb4_general_ci LIKE ? ";
                 values.add(new Pair<>("s", "%" + input.trim() + "%"));
 

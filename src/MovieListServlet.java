@@ -46,7 +46,7 @@ public class MovieListServlet extends HttpServlet {
             String[] tokens = inputQuery.split("\\s+");
             String boolQuery = "";
             for (String token : tokens) {
-                if (!token.isBlank()) {
+                if (token.length() > 0) {
                     boolQuery += "+" + token + "* ";
                 }
             }
