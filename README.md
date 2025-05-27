@@ -129,6 +129,14 @@ Link to demo video:
 
 Contributions:
 
+Allan Wu: 
+
+Did Task 2-4; Ensured servlets used jdbc pooling, created Master/Slave instances, created load balancer with writing operations done only by master instance.
+
+Kyle Yee: 
+
+Did Task1 and extra credit. This entails doing the full text search, autocomplete, and fuzzy search. Also added files to master and slave instances.
+
 Connection Pooling:
 
 Include the filename/path of all code/configuration files in GitHub of using JDBC Connection Pooling.
