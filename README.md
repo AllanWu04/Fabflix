@@ -122,3 +122,45 @@ Contributions:
 Kyle did the XML parser, some of the PreparedStatements, set up HTTPS, and fixed some database schema.
 
 Allan did the dashboard, password encryption, some of the PreparedStatements, wrote MYSQL Procedures, and recaptcha.
+
+P4----------------
+
+Link to demo video: 
+
+Contributions:
+
+Connection Pooling:
+
+Include the filename/path of all code/configuration files in GitHub of using JDBC Connection Pooling.
+	
+[context.xml](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/web/META-INF/context.xml)  
+[AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
+[AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
+[CheckoutServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/CheckoutServlet.java)  
+[ConfirmationServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/ConfirmationServlet.java)  
+[DashboardLoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/DashboardLoginServlet.java)  
+[HomeServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/HomeServlet.java)   [LoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/LoginServlet.java)  [MetaDataServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/MetaDataServlet.java)  
+[PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
+[SingleMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleMovieServlet.java)  
+[SingleStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleStarServlet.java)  
+[SuggestionServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SuggestionServlet.java)  
+
+Explain how Connection Pooling is utilized in the Fabflix code.
+	
+Inside our codebase, we have a context.xml file that has a pre-established pool of database connections. As opening and closing database connections is an expensive operation in terms of consuming resources and efficiency, connection pooling allows for servlets to reuse these connections. This will allow our servlets to smoothly connect to the database.
+
+Explain how Connection Pooling works with two backend SQL.
+	
+In our Fabflix web-application, we incorporated Master and Slave instances that works for our backend SQL. Each of these SQL backends has its own connection pool that consist of a max of 100 connections. Additionally, the maximum 	number of idle connections allowed is 30. Also, if connections take more than 10,000 ms, then the connection will fail. The Master Instance is in charge of the write operations to our database. The read operations on the other 	hand are decided by the load balancer, randomly selecting between Master or Slave instance. An example of a write operation would be when we are inserting a movie from the employee dashboard since we are inserting a new movie into 	the database. An example of a read operation would be a select query from the database to show movie list.
+
+Master/Slave:
+
+Include the filename/path of all code/configuration files in GitHub of routing queries to Master/Slave SQL.
+
+[AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
+[AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
+[PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
+
+How read/write requests were routed to Master/Slave SQL?
+	
+For the Master Instance, it has the ability to perform read and write operations through either the local or master connection. For the Slave Instance, when a write operation is initiated, it will utilize the Master connection to perform the operation. The Slave Instance can use either the master or local connection to perform read operations.
