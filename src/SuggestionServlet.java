@@ -91,7 +91,7 @@ public class SuggestionServlet extends HttpServlet {
                 values.add(new Pair<>("s", input.trim()));
                 values.add(new Pair<>("i", String.valueOf(threshold)));
 
-                where += " WHERE(" + where + ") ";
+                where = " WHERE(" + where + ") ";
             }
 
             // Output stream to STDOUT
