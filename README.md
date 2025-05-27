@@ -125,7 +125,7 @@ Allan did the dashboard, password encryption, some of the PreparedStatements, wr
 
 P4----------------
 
-Link to demo video: 
+Link to demo video: https://youtu.be/suAMLeX-0zM
 
 Contributions:
 
