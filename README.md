@@ -172,3 +172,6 @@ Include the filename/path of all code/configuration files in GitHub of routing q
 How read/write requests were routed to Master/Slave SQL?
 	
 For the Master Instance, it has the ability to perform read and write operations through either the local or master connection. For the Slave Instance, when a write operation is initiated, it will utilize the Master connection to perform the operation. The Slave Instance can use either the master or local connection to perform read operations.
+
+Fuzzy Search Extra Credit:
+We used the flamingo library and upload the toolkit tar onto our linux ubuntu instances. From there, we followed the libraries instructions and confirmed that the user defined functions were added to our mysql. Once this was confirmed, we were able to change our suggestion query and search query to include our Fulltext search (MATCH AGAINST...), substring search (LIKE...), and the LEDA algorithm (edth(...)). We put all of these into the WHERE clause and linked them with OR, to get suggestions from all of these searches as described in the writeup.
