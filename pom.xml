@@ -78,7 +78,7 @@
             </goals>
             <configuration>
               <sources>
-                <source>src/common</source>
+                <source>src/main/java/common</source>
               </sources>
             </configuration>
           </execution>
@@ -108,7 +108,7 @@
     <profile>
       <id>movies</id>
       <properties>
-        <endpointDir>src/movies</endpointDir>
+        <endpointDir>src/main/java/movies</endpointDir>
         <excludes>**/login.html, **/login.js</excludes>
       </properties>
     </profile>
