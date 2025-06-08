@@ -45,9 +45,10 @@
       <scope>runtime</scope>
     </dependency>
   </dependencies>
+
   <build>
     <finalName>2025-spring-cs-122b-fabflix-and-chill</finalName>
-    <sourceDirectory>src</sourceDirectory>
+    <sourceDirectory>${endpointDir}</sourceDirectory>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -62,8 +63,61 @@
         <version>3.4.0</version>
         <configuration>
           <warSourceDirectory>web</warSourceDirectory>
+          <warSourceExcludes>${excludes}</warSourceExcludes>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>add-source</goal>
+            </goals>
+            <configuration>
+              <sources>
+                <source>src/common</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>login</id>
+      <properties>
+        <endpointDir>src/login</endpointDir>
+        <excludes>**/checkout.html, **/checkout.js,
+          **/confirmation.html, **/confirmation.js,
+          **/employee-add-movie.html, **/employee-add-movie.js,
+          **/employee-add-star.html, **/employee-add-star.js,
+          **/employee-home.html, **/employee-home.js,
+          **/home.html, **/home.js,
+          **/movie-list.html, **/movie-list.js,
+          **/payment.html, **/payment.js,
+          **/single-movie.html, **/single-movie.js,
+          **/single-star.html, **/single-star.js
+        </excludes>
+      </properties>
+    </profile>
+    <profile>
+      <id>movies</id>
+      <properties>
+        <endpointDir>src/movies</endpointDir>
+        <excludes>**/login.html, **/login.js</excludes>
+      </properties>
+    </profile>
+    <profile>
+      <id>default</id>
+      <properties>
+        <endpointDir>src</endpointDir>
+        <excludes/>
+      </properties>
+    </profile>
+  </profiles>
 </project>
