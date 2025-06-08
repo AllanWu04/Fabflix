@@ -115,7 +115,7 @@
     <profile>
       <id>default</id>
       <properties>
-        <endpointDir>src</endpointDir>
+        <endpointDir>src/main/java</endpointDir>
         <excludes/>
       </properties>
     </profile>
