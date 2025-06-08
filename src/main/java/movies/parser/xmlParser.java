@@ -1,8 +1,7 @@
-package main.java.parser;
+package movies.parser;
 
 import java.sql.*;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 

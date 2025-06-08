@@ -1,4 +1,4 @@
-package main.java.parser;
+package movies.parser;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -48,11 +48,11 @@ public class starParser extends DefaultHandler {
 
         try {
 
-            //get a new instance of parser
+            //get a new instance of movies.parser
             SAXParser sp = spf.newSAXParser();
 
             // set encoding
-            FileInputStream fis = new FileInputStream("src/parser/casts124.xml");
+            FileInputStream fis = new FileInputStream("src/movies.parser/casts124.xml");
             InputStreamReader isr = new InputStreamReader(fis, "ISO-8859-1");
             InputSource inputSource = new InputSource(isr);
             inputSource.setEncoding("ISO-8859-1");

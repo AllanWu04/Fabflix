@@ -1,11 +1,12 @@
-package main.java.login;
+package login;
 
 import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 
-import main.java.common.JwtUtil;
+import common.JwtUtil;
+import common.User;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

@@ -1,4 +1,4 @@
-package main.java.login;
+package common;
 
 public class User {
     private final String username;

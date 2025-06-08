@@ -1,4 +1,4 @@
-package main.java.movies;
+package movies;
 
 import com.google.gson.JsonObject;
 
@@ -15,7 +15,7 @@ import java.sql.*;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import main.java.login.User;
+import common.User;
 
 import java.util.HashMap;
 import java.util.Map;

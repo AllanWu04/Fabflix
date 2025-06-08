@@ -1,4 +1,4 @@
-package main.java.parser;
+package movies.parser;
 
 import java.util.Objects;
 

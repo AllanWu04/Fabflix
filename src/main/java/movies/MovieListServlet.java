@@ -1,4 +1,4 @@
-package main.java.movies;
+package movies;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -17,7 +17,7 @@ import java.io.PrintWriter;
 import java.sql.*;
 import java.util.ArrayList;
 
-import main.java.parser.Pair;
+import movies.parser.Pair;
 
 @WebServlet(name = "movies.MovieListServlet", urlPatterns = "/movie-list")
 public class MovieListServlet extends HttpServlet {

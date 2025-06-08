@@ -1,4 +1,4 @@
-package main.java.movies;
+package movies;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -20,7 +20,7 @@ public class RecaptchaVerifyUtils {
 
         // Add Request Header
         conn.setRequestMethod("POST");
-        conn.setRequestProperty("login.User-Agent", "Mozilla/5.0");
+        conn.setRequestProperty("common.User-Agent", "Mozilla/5.0");
         conn.setRequestProperty("Accept-Language", "en-US,en;q=0.5");
 
         // Data will be sent to the server.

@@ -1,4 +1,4 @@
-package main.java.movies;
+package movies;
 
 import com.google.gson.JsonObject;
 import org.jasypt.util.password.StrongPasswordEncryptor;

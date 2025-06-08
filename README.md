@@ -109,7 +109,7 @@ Total failed insertions: 0
 
 XML Parser Optimizations:
 
-We decided to use the SAX XML parser. 
+We decided to use the SAX XML movies.parser. 
 
 One optimization we made was sanitizing the parsed data while reading the file. This reduced the number of times we needed to read the data and got rid of bad data. Compared to the method offered in class, where the data is first parsed, then stored, and finally sanitized, we combined these steps into one.
 
@@ -119,7 +119,7 @@ Lastly, we optimized our parsing by using multi-threading. There were two thread
 
 Contributions:
 
-Kyle did the XML parser, some of the PreparedStatements, set up HTTPS, and fixed some database schema.
+Kyle did the XML movies.parser, some of the PreparedStatements, set up HTTPS, and fixed some database schema.
 
 Allan did the dashboard, password encryption, some of the PreparedStatements, wrote MYSQL Procedures, and recaptcha.
 
