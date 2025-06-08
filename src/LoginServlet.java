@@ -30,11 +30,13 @@ public class LoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String username = request.getParameter("username"); //Null
         String password = request.getParameter("password"); //Null
-        String gRecaptchaResponse = request.getParameter("g-recaptcha-response");
+        //String gRecaptchaResponse = request.getParameter("g-recaptcha-response");
         PrintWriter out = response.getWriter();
         /* This example only allows username/password to be test/test
         /  in the real project, you should talk to the database to verify username/password
         */
+
+        /*
         try{
             RecaptchaVerifyUtils.verify(gRecaptchaResponse);
         }catch (Exception e){
@@ -45,6 +47,7 @@ public class LoginServlet extends HttpServlet {
             out.close();
             return;
         }
+         */
         JsonObject responseJsonObject = new JsonObject();
         try (Connection connection = dataSource.getConnection();
              Statement Statement = connection.createStatement()){
@@ -58,7 +61,7 @@ public class LoginServlet extends HttpServlet {
                 customerId = resultSet.getString("id");
                 String customerName = resultSet.getString("email");
                 String customerPassword = resultSet.getString("password");
-                success = new StrongPasswordEncryptor().checkPassword(password, customerPassword) && username.equals(customerName);
+                success = password.equals(customerPassword) && username.equals(customerName);
             }
             if (success) {
                 request.getSession().setAttribute("user", new User(customerId));
