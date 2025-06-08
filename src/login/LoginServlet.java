@@ -1,5 +1,7 @@
+package login;
+
 import com.google.gson.JsonObject;
-import org.jasypt.util.password.StrongPasswordEncryptor;
+
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import jakarta.servlet.ServletConfig;
@@ -12,7 +14,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
 
-@WebServlet(name = "LoginServlet", urlPatterns = "/api/login")
+@WebServlet(name = "login.LoginServlet", urlPatterns = "/api/login")
 public class LoginServlet extends HttpServlet {
     /**
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
@@ -38,7 +40,7 @@ public class LoginServlet extends HttpServlet {
 
         /*
         try{
-            RecaptchaVerifyUtils.verify(gRecaptchaResponse);
+            movies.RecaptchaVerifyUtils.verify(gRecaptchaResponse);
         }catch (Exception e){
             JsonObject error = new JsonObject();
             error.addProperty("message","Failed to verify recaptcha");

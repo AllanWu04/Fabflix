@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
@@ -13,10 +15,12 @@ import java.sql.*;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import login.User;
+
 import java.util.HashMap;
 import java.util.Map;
 
-@WebServlet(name = "PaymentServlet", urlPatterns = "/payment")
+@WebServlet(name = "movies.PaymentServlet", urlPatterns = "/payment")
 public class PaymentServlet extends HttpServlet {
     private DataSource dataSource;
 

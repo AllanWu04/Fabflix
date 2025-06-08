@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonObject;
 import org.jasypt.util.password.StrongPasswordEncryptor;
 import javax.naming.InitialContext;

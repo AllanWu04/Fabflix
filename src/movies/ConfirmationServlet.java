@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -17,10 +19,8 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 
-@WebServlet(name = "ConfirmationServlet", urlPatterns = "/api/confirmation")
+@WebServlet(name = "movies.ConfirmationServlet", urlPatterns = "/api/confirmation")
 public class ConfirmationServlet extends HttpServlet {
     private DataSource dataSource;
 

@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -19,7 +21,7 @@ import java.sql.ResultSet;
 
 import java.sql.SQLException;
 
-@WebServlet(name = "HomeServlet", urlPatterns = "/home")
+@WebServlet(name = "movies.HomeServlet", urlPatterns = "/home")
 public class HomeServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;

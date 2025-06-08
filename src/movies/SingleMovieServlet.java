@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
@@ -12,8 +14,8 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
 
-@WebServlet(name = "SingleStarServlet", urlPatterns = "/movie-list/single-star")
-public class SingleStarServlet extends HttpServlet {
+@WebServlet(name = "movies.SingleMovieServlet", urlPatterns = "/movie-list/single-movie")
+public class SingleMovieServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     // Create a dataSource which registered in web.
@@ -28,41 +30,75 @@ public class SingleStarServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        response.setContentType("application/json"); // Response mime type
-        String starId = request.getParameter("id");
+        response.setContentType("application/json");
+        String movieId = request.getParameter("id");
 
-        // Output stream to STDOUT
         PrintWriter out = response.getWriter();
 
-        // Get a connection from dataSource and let resource manager close the connection after usage.
         try (Connection connection = dataSource.getConnection()) {
 
-            // prepare query for single star and hyperlinking movies the star is in
-            String query = "SELECT s.name, s.birthYear, " +
-                    "(SELECT GROUP_CONCAT(DISTINCT CONCAT(m.id, '::', m.title, '::', m.year, '::', m.director) ORDER BY m.year DESC, m.title ASC SEPARATOR ',,') " +
-                    "FROM stars_in_movies sm, movies m " +
-                    "WHERE sm.movieId = m.id AND s.id = sm.starId " +
-                    ") AS movies " +
-                    "FROM stars s " +
-                    "WHERE s.id = ?; ";
+            String query = "SELECT m.title, m.year, m.director, r.rating, " +
+                    "(" +
+                    "SELECT GROUP_CONCAT(CONCAT(lim_g.id, '::', lim_g.`name`) ORDER BY lim_g.`name` ASC SEPARATOR ',,') " +
+                    "FROM ( " +
+                        "SELECT g.id, g.`name` " +
+                        "FROM genres g " +
+                        "JOIN genres_in_movies gm ON g.id = gm.genreId " +
+                        "WHERE gm.movieId = m.id " +
+                        ") AS lim_g " +
+                    ") as genres, " +
+
+                    "(" +
+                    "SELECT GROUP_CONCAT(CONCAT(s.id, '::', s.name) ORDER BY s.appearances DESC, s.name ASC SEPARATOR ',,') " +
+                    "FROM ( " +
+                        "SELECT s.id, s.name, COUNT(sm.movieId) AS appearances " +
+                        "FROM stars s " +
+                        "JOIN stars_in_movies sm ON s.id = sm.starId " +
+                        "WHERE s.id IN ( " +
+                            "SELECT sm.starId " +
+                            "FROM stars_in_movies sm " +
+                            "WHERE sm.movieId = m.id " +
+                            ") " +
+                        "GROUP BY s.id, s.name " +
+                        "ORDER BY appearances DESC, s.`name` ASC " +
+                        ") AS s " +
+                    ") AS stars " +
+
+                    "FROM movies m " +
+
+                    "LEFT JOIN ratings r ON m.id = r.movieID " +
+                    "LEFT JOIN genres_in_movies gm ON m.id = gm.movieID " +
+                    "LEFT JOIN genres g ON gm.genreID = g.id " +
+                    "LEFT JOIN stars_in_movies sm ON m.id = sm.movieId " +
+                    "LEFT JOIN stars s ON sm.starID = s.id " +
+
+                    "WHERE m.id = ?" +
+                    "GROUP BY m.title, m.year, m.director, r.rating; ";
 
             try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
                 // parameter for WHERE clause
-                preparedStatement.setString(1, starId);
+                preparedStatement.setString(1, movieId);
 
                 // perform the query
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     if(resultSet.next()) {
-                        String starName = resultSet.getString("s.name");
-                        String starBirthYear = resultSet.getString("s.birthYear");
-                        String starMovies = resultSet.getString("movies");
+                        String movieTitle = resultSet.getString("m.title");
+                        String movieYear = resultSet.getString("m.year");
+                        String movieDirector = resultSet.getString("m.director");
+                        String movieGenres = resultSet.getString("genres");
+                        String movieStars = resultSet.getString("stars");
+                        String movieRating = resultSet.getString("r.rating");
 
                         // Create a JsonObject based on the data we retrieve from resultSet
                         JsonObject jsonObject = new JsonObject();
 
-                        jsonObject.addProperty("starName", starName);
-                        jsonObject.addProperty("starBirthYear", starBirthYear);
-                        jsonObject.addProperty("starMovies", starMovies);
+                        jsonObject.addProperty("movieId", movieId);
+                        jsonObject.addProperty("movieTitle", movieTitle);
+                        jsonObject.addProperty("movieYear", movieYear);
+                        jsonObject.addProperty("movieDirector", movieDirector);
+                        jsonObject.addProperty("movieGenres", movieGenres);
+                        jsonObject.addProperty("movieStars", movieStars);
+                        jsonObject.addProperty("movieRating", movieRating);
 
                         // Log to localhost log
                         request.getServletContext().log("getting " + jsonObject.size() + " results");
@@ -73,6 +109,7 @@ public class SingleStarServlet extends HttpServlet {
                         // Set response status to 200 (OK)
                         response.setStatus(200);
                     }
+
                     else {
                         JsonObject jsonObject = new JsonObject();
                         jsonObject.addProperty("errorMessage", "Movie not found");

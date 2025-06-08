@@ -4,9 +4,9 @@ Link to demo video: https://youtu.be/1Zo6QBW62PU
 
 Contributions:
 
-Allan did all of the setup except the Git repository. This includes creating the DB, helping download the AWS, IDE and Tomcat, and helped setting up AWS. Worked on the SingleStarServlet.java, single-star.html, and single-star.js.
+Allan did all of the setup except the Git repository. This includes creating the DB, helping download the AWS, IDE and Tomcat, and helped setting up AWS. Worked on the movies.SingleStarServlet.java, single-star.html, and single-star.js.
 
-Kyle made the Git repository. Created the DB server and with the help of Allan downloaded the IDE and Tomcat. Created the main project structure, including the Tomcat integration, XML files, etc. Worked on MovieListServlet.java, index.html, movie-list.js, SingleMovieServlet.java, single-movie.html, and single-movie.js.
+Kyle made the Git repository. Created the DB server and with the help of Allan downloaded the IDE and Tomcat. Created the main project structure, including the Tomcat integration, XML files, etc. Worked on movies.MovieListServlet.java, index.html, movie-list.js, movies.SingleMovieServlet.java, single-movie.html, and single-movie.js.
 
 We both helped make the video and worked on frontend visuals.
 
@@ -24,7 +24,7 @@ Both Allan and Kyle helped to connect the different pieces.
 
 Using LIKE in MySQL:
 
-In our MovieListServlet, we make queries to our MySQL database that use the 'LIKE' operator as a result of the following actions:
+In our movies.MovieListServlet, we make queries to our MySQL database that use the 'LIKE' operator as a result of the following actions:
   - Search fields (Excluding year)
       - Title
       - Director
@@ -41,16 +41,16 @@ Link to demo video: https://youtu.be/lZs-6tnfqsg
 
 Files with PreparedStatement:
 
-[AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
-[AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
-[CheckoutServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/CheckoutServlet.java)  
-[ConfirmationServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/ConfirmationServlet.java)  
-[DashboardLoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/DashboardLoginServlet.java)  
-[LoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/LoginServlet.java)  
-[MovieListServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/MovieListServlet.java)  
-[PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
-[SingleMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleMovieServlet.java)  
-[SingleStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleStarServlet.java)  
+[movies.AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
+[movies.AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
+[movies.CheckoutServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/CheckoutServlet.java)  
+[movies.ConfirmationServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/ConfirmationServlet.java)  
+[movies.DashboardLoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/DashboardLoginServlet.java)  
+[login.LoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/LoginServlet.java)  
+[movies.MovieListServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/MovieListServlet.java)  
+[movies.PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
+[movies.SingleMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleMovieServlet.java)  
+[movies.SingleStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleStarServlet.java)  
 
 INCONSISTENCY REPORT:
 
@@ -142,16 +142,16 @@ Connection Pooling:
 Include the filename/path of all code/configuration files in GitHub of using JDBC Connection Pooling.
 	
 [context.xml](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/web/META-INF/context.xml)  
-[AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
-[AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
-[CheckoutServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/CheckoutServlet.java)  
-[ConfirmationServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/ConfirmationServlet.java)  
-[DashboardLoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/DashboardLoginServlet.java)  
-[HomeServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/HomeServlet.java)   [LoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/LoginServlet.java)  [MetaDataServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/MetaDataServlet.java)  
-[PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
-[SingleMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleMovieServlet.java)  
-[SingleStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleStarServlet.java)  
-[SuggestionServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SuggestionServlet.java)  
+[movies.AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
+[movies.AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
+[movies.CheckoutServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/CheckoutServlet.java)  
+[movies.ConfirmationServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/ConfirmationServlet.java)  
+[movies.DashboardLoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/DashboardLoginServlet.java)  
+[movies.HomeServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/HomeServlet.java)   [login.LoginServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/LoginServlet.java)  [movies.MetaDataServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/MetaDataServlet.java)  
+[movies.PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
+[movies.SingleMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleMovieServlet.java)  
+[movies.SingleStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SingleStarServlet.java)  
+[movies.SuggestionServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/SuggestionServlet.java)  
 
 Explain how Connection Pooling is utilized in the Fabflix code.
 	
@@ -165,9 +165,9 @@ Master/Slave:
 
 Include the filename/path of all code/configuration files in GitHub of routing queries to Master/Slave SQL.
 
-[AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
-[AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
-[PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
+[movies.AddMovieServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddMovieServlet.java)  
+[movies.AddStarServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/AddStarServlet.java)  
+[movies.PaymentServlet.java](https://github.com/uci-jherold2-2025spring-cs122b/2025-spring-cs-122b-fabflix-and-chill/blob/main/src/PaymentServlet.java)  
 
 How read/write requests were routed to Master/Slave SQL?
 	

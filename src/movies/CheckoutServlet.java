@@ -1,3 +1,4 @@
+package movies;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -18,9 +19,8 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 
-@WebServlet(name = "CheckoutServlet", urlPatterns = "/checkout")
+@WebServlet(name = "movies.CheckoutServlet", urlPatterns = "/checkout")
 public class CheckoutServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;

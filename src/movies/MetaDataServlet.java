@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -8,15 +10,13 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
-import java.util.ArrayList;
 
-@WebServlet(name = "MetaDataServlet", urlPatterns = "/api/metadata")
+@WebServlet(name = "movies.MetaDataServlet", urlPatterns = "/api/metadata")
 public class MetaDataServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;

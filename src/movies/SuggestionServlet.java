@@ -1,3 +1,5 @@
+package movies;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
@@ -20,7 +22,7 @@ import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
 
-@WebServlet(name = "SuggestionServlet", urlPatterns = "/suggestion")
+@WebServlet(name = "movies.SuggestionServlet", urlPatterns = "/suggestion")
 public class SuggestionServlet extends HttpServlet {
 
     private static int getThreshold(String token) {

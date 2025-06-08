@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -17,7 +19,7 @@ import java.util.ArrayList;
 
 import parser.Pair;
 
-@WebServlet(name = "MovieListServlet", urlPatterns = "/movie-list")
+@WebServlet(name = "movies.MovieListServlet", urlPatterns = "/movie-list")
 public class MovieListServlet extends HttpServlet {
 
     private static int getThreshold(String token) {

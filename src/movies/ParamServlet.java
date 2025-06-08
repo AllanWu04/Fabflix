@@ -1,3 +1,5 @@
+package movies;
+
 import com.google.gson.JsonObject;
 
 import jakarta.servlet.annotation.WebServlet;
