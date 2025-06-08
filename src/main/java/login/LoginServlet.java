@@ -1,9 +1,11 @@
-package movies;
+package main.java.login;
 
 import com.google.gson.JsonObject;
-import org.jasypt.util.password.StrongPasswordEncryptor;
+
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
+
+import main.java.common.JwtUtil;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -13,9 +15,14 @@ import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
+import java.text.DateFormat;
+import java.util.Date;
+import java.text.SimpleDateFormat;
+import java.util.HashMap;
+import java.util.Map;
 
-@WebServlet(name = "DashboardServlet", urlPatterns = "/api/dashboard")
-public class DashboardLoginServlet extends HttpServlet {
+@WebServlet(name = "login.LoginServlet", urlPatterns = "/api/login")
+public class LoginServlet extends HttpServlet {
     /**
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
@@ -32,13 +39,16 @@ public class DashboardLoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String username = request.getParameter("username"); //Null
         String password = request.getParameter("password"); //Null
-        String gRecaptchaResponse = request.getParameter("g-recaptcha-response");
+
+        //String gRecaptchaResponse = request.getParameter("g-recaptcha-response");
         PrintWriter out = response.getWriter();
         /* This example only allows username/password to be test/test
         /  in the real project, you should talk to the database to verify username/password
         */
+
+        /*
         try{
-            RecaptchaVerifyUtils.verify(gRecaptchaResponse);
+            movies.RecaptchaVerifyUtils.verify(gRecaptchaResponse);
         }catch (Exception e){
             JsonObject error = new JsonObject();
             error.addProperty("message","Failed to verify recaptcha");
@@ -47,38 +57,53 @@ public class DashboardLoginServlet extends HttpServlet {
             out.close();
             return;
         }
+         */
         JsonObject responseJsonObject = new JsonObject();
         try (Connection connection = dataSource.getConnection();
              Statement Statement = connection.createStatement()){
-            String query = "SELECT * FROM employees WHERE email = ?;";
+            String query = "SELECT * FROM customers WHERE email = ?;";
             PreparedStatement prepStatement = connection.prepareStatement(query);
             prepStatement.setString(1, username);
             ResultSet resultSet = prepStatement.executeQuery();
+
             boolean success = false; //Check if passwords are the same
             String customerId = "";
             if (resultSet.next()) {
+                customerId = resultSet.getString("id");
                 String customerName = resultSet.getString("email");
                 String customerPassword = resultSet.getString("password");
-                success = new StrongPasswordEncryptor().checkPassword(password, customerPassword) && username.equals(customerName);
+                success = password.equals(customerPassword) && username.equals(customerName);
             }
             if (success) {
-                request.getSession().setAttribute("employee", new Employee(customerId));
-                /*
+                String subject = username;
+                Map<String, Object> claims = new HashMap<>();
+
+                DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                claims.put("loginTime", dateFormat.format(new Date()));
+
+                String token = JwtUtil.generateToken(subject, claims);
+                JwtUtil.updateJwtCookie(request, response, token);
+
+                request.getSession().setAttribute("user", new User(customerId));
+
                 request.getSession().setAttribute("page", 1);
                 request.getSession().setAttribute("numRows", 20);
                 request.getSession().setAttribute("titleSort", "ASC");
                 request.getSession().setAttribute("ratingSort", "DESC");
                 request.getSession().setAttribute("sortPriority", "rating");
-                */
+
                 responseJsonObject.addProperty("status", "success");
                 responseJsonObject.addProperty("message", "success");
             }else{
-                responseJsonObject.addProperty("status", "failed");
+                responseJsonObject.addProperty("status", "fail");
+                request.getServletContext().log("Login Failed");
                 responseJsonObject.addProperty("message", "Invalid username/password");
             }
+
             out.write(responseJsonObject.toString());
             //Ok status
             response.setStatus(200);
+
         } catch (SQLException e){
             // Handle SQL errors
             // Write error message JSON object to output

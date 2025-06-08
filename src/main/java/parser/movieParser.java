@@ -1,4 +1,4 @@
-package parser;
+package main.java.parser;
 
 import java.io.FileInputStream;
 import java.io.IOException;

@@ -1,4 +1,4 @@
-package movies;
+package main.java.movies;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -16,7 +16,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import parser.Pair;
+import main.java.parser.Pair;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;

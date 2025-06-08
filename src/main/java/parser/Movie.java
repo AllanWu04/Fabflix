@@ -1,4 +1,4 @@
-package parser;
+package main.java.parser;
 
 import java.util.Objects;
 import java.util.UUID;

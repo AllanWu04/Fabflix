@@ -1,4 +1,4 @@
-package common;
+package main.java.common;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.Claims;

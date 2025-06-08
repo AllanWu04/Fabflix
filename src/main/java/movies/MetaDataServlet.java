@@ -1,30 +1,23 @@
-package movies;
+package main.java.movies;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
-
-import io.jsonwebtoken.Claims;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.Statement;
-import java.sql.ResultSet;
+import java.sql.*;
 
-import java.sql.SQLException;
-
-@WebServlet(name = "movies.HomeServlet", urlPatterns = "/home")
-public class HomeServlet extends HttpServlet {
+@WebServlet(name = "movies.MetaDataServlet", urlPatterns = "/api/metadata")
+public class MetaDataServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
@@ -41,61 +34,35 @@ public class HomeServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         response.setContentType("application/json"); // Response mime type
-
-        HttpSession session = request.getSession();
-        session.setAttribute("query", null);
-        session.setAttribute("genre", null);
-        session.setAttribute("prefix", null);
-        session.setAttribute("title", null);
-        session.setAttribute("year", null);
-        session.setAttribute("director", null);
-        session.setAttribute("star", null);
-        session.setAttribute("page", 1);
-        session.setAttribute("numRows", 10);
-        session.setAttribute("ratingSort", "DESC");
-        session.setAttribute("titleSort", "ASC");
-        session.setAttribute("sortPriority", "rating");
-
         // Output stream to STDOUT
         PrintWriter out = response.getWriter();
 
-        Integer accessCount = (Integer) session.getAttribute("accessCount");
-
-        if (accessCount == null) {
-            accessCount = 0;
-        }
-        else {
-            accessCount++;
-        }
-
-        session.setAttribute("accessCount", accessCount);
-
-        Claims claims = (Claims) request.getAttribute("claims");
-        String loginTime = claims.get("loginTime", String.class);
-        System.out.println("HomeServlet: user " + claims.getSubject() + ", login time: " + loginTime + ", accessCount: " + accessCount);
-
-
         // Get a connection from dataSource and let resource manager close the connection after usage.
-        try (Connection connection = dataSource.getConnection();
-             Statement Statement = connection.createStatement()) {
-
+        try (Connection connection = dataSource.getConnection()) {
+            DatabaseMetaData metaData = connection.getMetaData();
             JsonArray jsonArray = new JsonArray();
 
             // get query and perform the query
-            try (ResultSet resultSet = Statement.executeQuery("SELECT g.id, g.name FROM genres g")) {
-
+            try (ResultSet resultSet = metaData.getTables(null, null, null, new String[]{"TABLE"})) {
                 // Iterate through each row of resultSet
                 while (resultSet.next()) {
-                    String genreId = resultSet.getString("g.id");
-                    String genreName = resultSet.getString("g.name");
-
+                    JsonObject tableObj = new JsonObject();
+                    String tableName = resultSet.getString("TABLE_NAME");
+                    tableObj.addProperty("table", tableName);
+                    System.out.println("This is the current table: " + tableName + "\n");
                     // Create a JsonObject based on the data we retrieve from resultSet
-                    JsonObject jsonObject = new JsonObject();
-
-                    jsonObject.addProperty("genreId", genreId);
-                    jsonObject.addProperty("genreName", genreName);
-
-                    jsonArray.add(jsonObject);
+                    JsonArray columnsArray = new JsonArray();
+                    ResultSet columns = metaData.getColumns(null, null, tableName, null);
+                    while (columns.next()) { //Get column data from table
+                        String columnName = columns.getString("COLUMN_NAME");
+                        String columnType = columns.getString("TYPE_NAME");
+                        JsonObject columnObj = new JsonObject();
+                        columnObj.addProperty("name", columnName);
+                        columnObj.addProperty("type", columnType);
+                        columnsArray.add(columnObj);
+                    }
+                    tableObj.add("columns", columnsArray);
+                    jsonArray.add(tableObj);
                 }
 
                 // Log to localhost log

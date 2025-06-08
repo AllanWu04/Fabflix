@@ -1,4 +1,4 @@
-package movies;
+package main.java.movies;
 
 import com.google.gson.JsonObject;
 

@@ -1,4 +1,4 @@
-package movies;
+package main.java.movies;
 
 import com.google.gson.JsonObject;
 
@@ -13,9 +13,10 @@ import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
+import java.util.Random;
 
-@WebServlet(name = "movies.AddMovieServlet", urlPatterns = "/api/addMovie")
-public class AddMovieServlet extends HttpServlet {
+@WebServlet(name = "movies.AddStarServlet", urlPatterns = "/api/addStar")
+public class AddStarServlet extends HttpServlet {
     /**
      * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
      */
@@ -30,13 +31,11 @@ public class AddMovieServlet extends HttpServlet {
     }
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String movieTitle = request.getParameter("movieName");
-        String movieYear = request.getParameter("year");
-        String movieDirector = request.getParameter("director");
-        String movieStar = request.getParameter("starName");
-        String movieStarBirth = request.getParameter("birthyear");
-        String movieGenre = request.getParameter("genre");
-
+        String starName = request.getParameter("starname"); //Null
+        String birthYear = request.getParameter("birthyear"); //Null
+        String starId = "nm";
+        //System.out.println(starName);
+        //System.out.println(birthYear);
         PrintWriter out = response.getWriter();
         /* This example only allows username/password to be test/test
         /  in the real project, you should talk to the database to verify username/password
@@ -44,22 +43,20 @@ public class AddMovieServlet extends HttpServlet {
         JsonObject responseJsonObject = new JsonObject();
         try (Connection connection = dataSource.getConnection();
              Statement Statement = connection.createStatement()){
-            String query = "CALL add_movie(?, ?, ?, ?, ?, ?);";
+            String query = "INSERT INTO stars (id, name, birthyear) VALUES (?, ?, ?);";
             PreparedStatement prepStatement = connection.prepareStatement(query);
-            prepStatement.setString(1, movieTitle);
-            prepStatement.setInt(2, Integer.parseInt(movieYear));
-            prepStatement.setString(3, movieDirector);
-            prepStatement.setString(4, movieStar);
-            if (movieStarBirth == null || movieStarBirth.isEmpty()) {
-                prepStatement.setNull(5, java.sql.Types.INTEGER);
+            Random rand = new Random();
+            int randomNum = rand.nextInt(90000000) + 10000000;
+            starId += Integer.toString(randomNum);
+            prepStatement.setString(1, starId);
+            prepStatement.setString(2, starName);
+            if (birthYear != null && !birthYear.isEmpty()) {
+                prepStatement.setInt(3, Integer.parseInt(birthYear));
             }else{
-                prepStatement.setInt(5, Integer.parseInt(movieStarBirth));
+                prepStatement.setNull(3, java.sql.Types.INTEGER);
             }
-            prepStatement.setString(6, movieGenre);
-            ResultSet rs = prepStatement.executeQuery();
-            if (rs.next()) {
-                responseJsonObject.addProperty("info", rs.getString("status"));
-            }
+            prepStatement.executeUpdate();
+            responseJsonObject.addProperty("starId", starId);
             responseJsonObject.addProperty("status", "success");
             responseJsonObject.addProperty("message", "success");
             out.write(responseJsonObject.toString());
@@ -69,7 +66,6 @@ public class AddMovieServlet extends HttpServlet {
             // Handle SQL errors
             // Write error message JSON object to output
             System.out.println("We are getting an sql exception.");
-            System.out.println(e.getMessage());
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("errorMessage", e.getMessage());
             out.write(jsonObject.toString());

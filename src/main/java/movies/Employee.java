@@ -1,9 +1,9 @@
-package login;
+package main.java.movies;
 
-public class User {
+public class Employee {
     private final String username;
 
-    public User(String username) {
+    public Employee(String username) {
         this.username = username;
     }
 
