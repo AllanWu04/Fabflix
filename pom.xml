@@ -91,7 +91,7 @@
     <profile>
       <id>login</id>
       <properties>
-        <endpointDir>src/login</endpointDir>
+        <endpointDir>src/main/java/login</endpointDir>
         <excludes>**/checkout.html, **/checkout.js,
           **/confirmation.html, **/confirmation.js,
           **/employee-add-movie.html, **/employee-add-movie.js,
