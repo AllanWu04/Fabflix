@@ -5,6 +5,8 @@ import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
+
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -56,6 +58,22 @@ public class HomeServlet extends HttpServlet {
 
         // Output stream to STDOUT
         PrintWriter out = response.getWriter();
+
+        Integer accessCount = (Integer) session.getAttribute("accessCount");
+
+        if (accessCount == null) {
+            accessCount = 0;
+        }
+        else {
+            accessCount++;
+        }
+
+        session.setAttribute("accessCount", accessCount);
+
+        Claims claims = (Claims) request.getAttribute("claims");
+        String loginTime = claims.get("loginTime", String.class);
+        System.out.println("HomeServlet: user " + claims.getSubject() + ", login time: " + loginTime + ", accessCount: " + accessCount);
+
 
         // Get a connection from dataSource and let resource manager close the connection after usage.
         try (Connection connection = dataSource.getConnection();

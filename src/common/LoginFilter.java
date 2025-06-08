@@ -1,5 +1,6 @@
 package common;
 
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,6 +31,19 @@ public class LoginFilter implements Filter {
             chain.doFilter(request, response);
             return;
         }
+
+        String token = JwtUtil.getCookieValue(httpRequest, "jwtToken");
+        Claims claims = JwtUtil.validateToken(token);
+
+        if (claims != null) {
+            httpRequest.setAttribute("claims", claims);
+
+            chain.doFilter(request, response);
+        } else {
+            httpResponse.sendRedirect("login.html");
+            return;
+        }
+
         //If the link we are trying to go to contains employee in url
         if (httpRequest.getRequestURI().contains("employee")) {
             if (httpRequest.getSession().getAttribute("employee") == null) {

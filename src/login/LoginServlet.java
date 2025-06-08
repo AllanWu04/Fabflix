@@ -4,6 +4,8 @@ import com.google.gson.JsonObject;
 
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
+
+import common.JwtUtil;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -13,6 +15,11 @@ import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
+import java.text.DateFormat;
+import java.util.Date;
+import java.text.SimpleDateFormat;
+import java.util.HashMap;
+import java.util.Map;
 
 @WebServlet(name = "login.LoginServlet", urlPatterns = "/api/login")
 public class LoginServlet extends HttpServlet {
@@ -32,6 +39,7 @@ public class LoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String username = request.getParameter("username"); //Null
         String password = request.getParameter("password"); //Null
+
         //String gRecaptchaResponse = request.getParameter("g-recaptcha-response");
         PrintWriter out = response.getWriter();
         /* This example only allows username/password to be test/test
@@ -57,6 +65,7 @@ public class LoginServlet extends HttpServlet {
             PreparedStatement prepStatement = connection.prepareStatement(query);
             prepStatement.setString(1, username);
             ResultSet resultSet = prepStatement.executeQuery();
+
             boolean success = false; //Check if passwords are the same
             String customerId = "";
             if (resultSet.next()) {
@@ -66,6 +75,15 @@ public class LoginServlet extends HttpServlet {
                 success = password.equals(customerPassword) && username.equals(customerName);
             }
             if (success) {
+                String subject = username;
+                Map<String, Object> claims = new HashMap<>();
+
+                DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                claims.put("loginTime", dateFormat.format(new Date()));
+
+                String token = JwtUtil.generateToken(subject, claims);
+                JwtUtil.updateJwtCookie(request, response, token);
+
                 request.getSession().setAttribute("user", new User(customerId));
 
                 request.getSession().setAttribute("page", 1);
@@ -77,12 +95,15 @@ public class LoginServlet extends HttpServlet {
                 responseJsonObject.addProperty("status", "success");
                 responseJsonObject.addProperty("message", "success");
             }else{
-                responseJsonObject.addProperty("status", "failed");
+                responseJsonObject.addProperty("status", "fail");
+                request.getServletContext().log("Login Failed");
                 responseJsonObject.addProperty("message", "Invalid username/password");
             }
+
             out.write(responseJsonObject.toString());
             //Ok status
             response.setStatus(200);
+
         } catch (SQLException e){
             // Handle SQL errors
             // Write error message JSON object to output
