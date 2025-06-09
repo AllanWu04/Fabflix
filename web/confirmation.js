@@ -41,7 +41,7 @@ jQuery(document).ready(function () {
 // Back to movie list hyperlink
 jQuery(document).ready(function() {
     $.ajax({
-        url: 'param',
+        url: 'api/param',
         type: 'GET',
         dataType: 'json',
         success: function(response) {

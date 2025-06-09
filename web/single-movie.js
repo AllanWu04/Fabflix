@@ -30,7 +30,7 @@ function handleSingleMovieResult(resultData) {
     // Back to movie list hyperlink
     jQuery(document).ready(function() {
         $.ajax({
-            url: 'param',
+            url: 'api/param',
             type: 'GET',
             dataType: 'json',
             success: function(response) {
@@ -137,7 +137,7 @@ $(document).on('click', '.AddToCartButton', function() {
 
     $.ajax({
         type: "POST",
-        url: "checkout",
+        url: "api/checkout",
         data: {
             movieId: movieId,
             action: "add"
@@ -174,6 +174,6 @@ function displayMessage(message, type) {
 jQuery.ajax({
     dataType: "json", // Setting return data type
     method: "GET", // Setting request method
-    url: `movie-list/single-movie?id=${new URL(window.location.href).searchParams.get('id')}`, // Setting request url, which is mapped by SingleMovieServlet in SingleMovieServlet.java
+    url: `api/movie-list/single-movie?id=${new URL(window.location.href).searchParams.get('id')}`, // Setting request url, which is mapped by SingleMovieServlet in SingleMovieServlet.java
     success: (resultData) => handleSingleMovieResult(resultData)// Setting callback function to handle data returned successfully by the SingleMovieServlet
 });

@@ -20,7 +20,7 @@ import common.User;
 import java.util.HashMap;
 import java.util.Map;
 
-@WebServlet(name = "movies.PaymentServlet", urlPatterns = "/payment")
+@WebServlet(name = "movies.PaymentServlet", urlPatterns = "/api/payment")
 public class PaymentServlet extends HttpServlet {
     private DataSource dataSource;
 

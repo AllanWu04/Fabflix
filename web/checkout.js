@@ -34,7 +34,7 @@ function handleCheckout(resultData){
 function addMovie(movieId, movieTitle) {
     $.ajax({
         type: "POST",
-        url: "checkout",
+        url: "api/checkout",
         data: {
             movieId: movieId,
             action: "add"
@@ -42,7 +42,7 @@ function addMovie(movieId, movieTitle) {
         success: function() {
             jQuery.ajax({
                 method: "GET",
-                url: "checkout",
+                url: "api/checkout",
                 success: function(resultData){
                     handleCheckout(resultData);
                 }
@@ -61,7 +61,7 @@ function addMovie(movieId, movieTitle) {
 function removeMovie(movieId, movieTitle) {
     $.ajax({
         type: "POST",
-        url: "checkout",
+        url: "api/checkout",
         data: {
             movieId: movieId,
             action: "remove"
@@ -69,7 +69,7 @@ function removeMovie(movieId, movieTitle) {
         success: function() {
             jQuery.ajax({
                 method: "GET",
-                url: "checkout",
+                url: "api/checkout",
                 success: function(resultData){
                     handleCheckout(resultData);
                 }
@@ -88,7 +88,7 @@ function removeMovie(movieId, movieTitle) {
 function deleteMovie(movieId, movieTitle){
     $.ajax({
         type: "POST",
-        url: "checkout",
+        url: "api/checkout",
         data: {
             movieId: movieId,
             action: "delete"
@@ -96,7 +96,7 @@ function deleteMovie(movieId, movieTitle){
         success: function() {
             jQuery.ajax({
                 method: "GET",
-                url: "checkout",
+                url: "api/checkout",
                 success: function(resultData){
                     handleCheckout(resultData);
                 }
@@ -122,7 +122,7 @@ jQuery(document).on("click", "#purchase", function(event){
 jQuery.ajax({
     dataType: "json", // Setting return data type
     method: "GET", // Setting request method
-    url: "checkout",
+    url: "api/checkout",
     success: (resultData) => handleCheckout(resultData) // Setting callback function to handle data returned successfully by the MovieListServlet
 });
 
@@ -151,7 +151,7 @@ jQuery(document).ready(function() {
 // Back to movie list hyperlink
 jQuery(document).ready(function() {
     $.ajax({
-        url: 'param',
+        url: 'api/param',
         type: 'GET',
         dataType: 'json',
         success: function(response) {
