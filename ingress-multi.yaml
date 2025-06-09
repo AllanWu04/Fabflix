@@ -28,10 +28,10 @@ spec:
                 name: fabflix-login-service
                 port:
                   number: 8080
-          - path: /
+          - path: /2025-spring-cs-122b-fabflix-and-chill
             pathType: Prefix                  # All other requests matching '/' go here
             backend:
               service:
-                name: fabflix-star-service     # Name of the Service receiving traffic
+                name: fabflix-movie-service     # Name of the Service receiving traffic
                 port:
                   number: 8080                # Service port to forward traffic to

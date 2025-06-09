@@ -19,7 +19,7 @@ import java.util.ArrayList;
 
 import movies.parser.Pair;
 
-@WebServlet(name = "movies.MovieListServlet", urlPatterns = "/movie-list")
+@WebServlet(name = "movies.MovieListServlet", urlPatterns = "/api/movie-list")
 public class MovieListServlet extends HttpServlet {
 
     private static int getThreshold(String token) {

@@ -46,7 +46,7 @@ function handleLookup(query, doneCallback) {
         "method": "GET",
         // generate the request url from the query.
         // escape the query string to avoid errors caused by special characters
-        "url": "suggestion?query=" + escape(query),
+        "url": "api/suggestion?query=" + escape(query),
         "success": function(data) {
             // pass the data, query, and doneCallback function into the success handler
             handleLookupAjaxSuccess(data, query, doneCallback)
@@ -134,7 +134,7 @@ jQuery(document).ready(function() {
 jQuery.ajax({
     dataType: "json", // Setting return data type
     method: "GET", // Setting request method
-    url: `home`, // Setting request url, which is mapped by SingleMovieServlet in SingleMovieServlet.java
+    url: `api/home`, // Setting request url, which is mapped by SingleMovieServlet in SingleMovieServlet.java
     success: (resultData) => handleGenreResult(resultData)// Setting callback function to handle data returned successfully by the HomeServlet
 });
 

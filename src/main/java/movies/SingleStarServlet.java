@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.*;
 
-@WebServlet(name = "movies.SingleStarServlet", urlPatterns = "/movie-list/single-star")
+@WebServlet(name = "movies.SingleStarServlet", urlPatterns = "/api/movie-list/single-star")
 public class SingleStarServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 

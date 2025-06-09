@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-@WebServlet(name = "movies.CheckoutServlet", urlPatterns = "/checkout")
+@WebServlet(name = "movies.CheckoutServlet", urlPatterns = "/api/checkout")
 public class CheckoutServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;

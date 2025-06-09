@@ -12,7 +12,7 @@ jQuery("#payment_info").submit(function (event) {
         event.preventDefault();
         jQuery.ajax({
             method: "POST",
-            url: "payment",
+            url: "api/payment",
             data: payment_info.serialize(),
             success: handlePaymentResult
         })
@@ -44,7 +44,7 @@ jQuery(document).ready(function() {
 // Back to movie list hyperlink
 jQuery(document).ready(function() {
     $.ajax({
-        url: 'param',
+        url: 'api/param',
         type: 'GET',
         dataType: 'json',
         success: function(response) {
@@ -66,7 +66,7 @@ jQuery(document).ready(function() {
 });
 
 $.ajax({
-    url: 'payment',
+    url: 'api/payment',
     type: 'GET',
     dataType: 'json',
     success: function(response) {

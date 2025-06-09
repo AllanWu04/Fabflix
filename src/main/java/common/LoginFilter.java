@@ -11,7 +11,7 @@ import java.util.ArrayList;
 /**
  * Servlet Filter implementation class common.LoginFilter
  */
-@WebFilter(filterName = "common.LoginFilter", urlPatterns = "/*")
+@WebFilter(filterName = "common.LoginFilter", urlPatterns = "/api/*")
 public class LoginFilter implements Filter {
     private final ArrayList<String> allowedURIs = new ArrayList<>();
 
@@ -90,5 +90,4 @@ public class LoginFilter implements Filter {
     public void destroy() {
         // ignored.
     }
-
 }

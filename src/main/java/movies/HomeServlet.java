@@ -23,7 +23,7 @@ import java.sql.ResultSet;
 
 import java.sql.SQLException;
 
-@WebServlet(name = "movies.HomeServlet", urlPatterns = "/home")
+@WebServlet(name = "movies.HomeServlet", urlPatterns = "/api/home")
 public class HomeServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
